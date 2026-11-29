@@ -31,9 +31,11 @@ Cuando una herramienta está activa puedes ajustar propiedades por tile antes de
 - **Opacity**: 0–255 (lo transparente que aparece el tile).
 - **Rotation**: 0–360 grados.
 - **Hue**: 0–360 (desplazamiento de color).
-- **Saturation**: 0–200 (intensidad de color).
+- **Saturation**: 0–100 %. Al 0 % el tile se ve en escala de grises. Al 100 % sus colores alcanzan la máxima saturación con la misma luminosidad. El valor inicial refleja la saturación del tile seleccionado. Los tiles y presets anteriores conservan su aspecto.
 - **Lighting**: -255 a 255 (brillo).
 - **Flip H / Flip V**: voltea el tile horizontal o verticalmente.
+
+Cuando no hay un tile seleccionado en la paleta ni en el mapa, los controles de propiedades se deshabilitan y los valores numéricos muestran una raya (—).
 
 Si un deslizador tiene un valor distinto del predeterminado, su etiqueta aparece en el color de acento; haz clic en ella para restablecer solo esa propiedad. El botón de flecha circular de la cabecera del panel las restablece todas, y **Apply to Selection** (junto a la vista previa) aplica los valores actuales a los tiles seleccionados.
 

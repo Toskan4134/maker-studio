@@ -31,9 +31,11 @@ When a tool is active you can adjust per-tile properties before painting. These 
 - **Opacity**: 0--255 (how transparent the tile appears).
 - **Rotation**: 0--360 degrees.
 - **Hue**: 0--360 (color shift).
-- **Saturation**: 0--200 (color intensity).
+- **Saturation**: 0–100%. At 0%, the tile is grayscale. At 100%, its colors reach their maximum saturation at the same lightness. The starting value reflects the selected tile. Existing tiles and presets keep their previous appearance.
 - **Lighting**: -255 to 255 (brightness).
 - **Flip H / Flip V**: Flip the tile horizontally or vertically.
+
+When no tile is selected in the palette or on the map, the property controls are disabled and numeric values show an em dash (—).
 
 A slider whose value differs from its default shows its label in the accent colour; click the label to reset just that property. The circular-arrow button in the panel header resets them all, and **Apply to Selection** (next to the preview) applies the current values to the selected tiles.
 
