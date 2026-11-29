@@ -25,6 +25,8 @@ Supporter includes the following features. You can also use them during the free
 
 Map and event editing are part of the editor. The Supporter title, badges and Discord role require a Supporter license.
 
+Ask the assistant to preview a map with its connected edges and reference images. It can add, adjust or remove those connections and reference layers. With the project open, changes appear in the editor and can be undone through the MCP.
+
 ## Get and activate a license
 
 [Visit the Maker Studio store](https://store.toskan.es/products/maker-studio/)

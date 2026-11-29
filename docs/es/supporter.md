@@ -25,6 +25,8 @@ Supporter incluye estas funciones. También puedes usarlas durante la prueba gra
 
 La edición de mapas y eventos forma parte del editor. El título, las insignias y el rol de Discord requieren una licencia Supporter.
 
+Pide al asistente que previsualice un mapa con sus bordes conectados e imágenes de referencia. Puede añadir, ajustar o eliminar esas conexiones y capas de referencia. Con el proyecto abierto, los cambios aparecen en el editor y se pueden deshacer desde el MCP.
+
 ## Obtener y activar la licencia
 
 [Visita la tienda de Maker Studio](https://store.toskan.es/products/maker-studio/)
