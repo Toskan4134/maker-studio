@@ -50,6 +50,8 @@ Haz clic en **Presets** en la cabecera del popup de configuración de sombra par
 
 ## Contorno de selección
 
+En el juego, las sombras se proyectan sobre el suelo transitable de las capas nativas. El tile que origina la sombra o bloquea el paso por completo, junto con las capas nativas superiores, queda por delante.
+
 Hacer clic en la sub-fila de una sombra en el panel de capas muestra un contorno cian alrededor de esa sombra en el lienzo, y resalta la propia fila en el panel. Este contorno solo es visible para la sombra seleccionada actualmente y no aparece en el juego. Pulsa `Ctrl+D` para deseleccionar.
 
 ## Interacción con el modo Dim

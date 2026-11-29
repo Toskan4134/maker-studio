@@ -50,6 +50,8 @@ Click **Presets** in the shadow configuration popup header to open the preset ma
 
 ## Selection Outline
 
+In-game, shadows fall over passable native ground. A shadow source or fully impassable tile and the native layers above it stay in front.
+
 Clicking a shadow's sub-row in the Layer Panel displays a cyan outline around that shadow on the canvas, and highlights the row itself in the panel. This outline is visible only for the currently selected shadow and does not appear in-game. Press `Ctrl+D` to deselect.
 
 ## Dim Mode Interaction
