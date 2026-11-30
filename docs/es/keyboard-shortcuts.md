@@ -82,6 +82,23 @@ pantalla que esté abierta. Un dígito más allá del final de la lista (un tile
 prioridades) simplemente no hace nada. Los diez se pueden reasignar en Ayuda → Atajos de teclado, en
 *Editor de tilesets*.
 
+## Editor de sellos
+
+Mientras el editor de sellos (paleta de tiles → Sellos) está abierto y el foco no está en un campo de texto. La mayoría de teclas reutilizan las acciones del editor de mapas, así que al reasignarlas cambian también aquí.
+
+| Tecla por defecto | Acción |
+|-------------|--------|
+| B | **Pincel**: pone tiles en la capa seleccionada o repinta los borrados |
+| N | Activar/desactivar **Excluir tiles** (dejar tiles fuera de la sombra) — *Editor de sellos → Herramienta Sin sombra* |
+| E | **Goma**; el clic derecho borra un tile con cualquier herramienta |
+| 1–8 | Seleccionar la capa del sello |
+| ↑ / ↓ | Seleccionar la capa superior / inferior |
+| Ctrl+N | Añadir una capa |
+| + / - | Acercar / alejar (también Ctrl+rueda) |
+| Ctrl+0 | Ajustar el sello a la ventana |
+| Ctrl+Z / Ctrl+Y | Deshacer / rehacer dentro del editor |
+| Ctrl+Enter | Guardar |
+
 ## Crear y reabrir
 
 | Atajo | Acción |
@@ -126,7 +143,7 @@ Si pulsas **Ctrl+R** mientras hay un diálogo o el simulador abierto, un aviso n
 |-------------|--------|
 | Ctrl+A | Seleccionar todo |
 | Ctrl+D | Deseleccionar (tiles, cualquier sombra seleccionada y evento[s] seleccionado[s]) |
-| Ctrl+Shift+D | Quitar la selección de la Paleta de tiles — descarta la estampa y el autotile actuales, dejando nada elegido. No toca la selección del mapa. |
+| Ctrl+Shift+D | Quitar la selección de la Paleta de tiles — descarta la estampa y el autotile actuales y deselecciona un sello de la paleta, dejando nada elegido. No toca la selección del mapa. |
 | Ctrl+C | Copiar las casillas seleccionadas de las capas de tiles seleccionadas |
 | Ctrl+V | Mostrar la vista previa de pegado: una capa copiada va a la capa activa; varias conservan sus capas. Haz clic para colocarla. Las casillas vacías solo borran con Edit → Advanced Clipboard → Empty Cells Erase on Paste. |
 | Ctrl+X | Cortar las casillas seleccionadas de las capas de tiles seleccionadas |
@@ -209,7 +226,7 @@ Usa el atajo configurado para **Guardar**, **Ctrl+S** por defecto, para aplicar 
 
 Con una pestaña enfocada, pulsa **Alt+Shift+←** o **Alt+Shift+→** para moverla una posición. Estos controles son fijos.
 
-En las listas de Actores, Clases, Habilidades, Objetos, Armas, Armaduras, Enemigos, Tropas y Estados, **F4** y **F5** son controles fijos para seleccionar el registro anterior o siguiente con el foco en la lista. En Windows, WebView2 puede interceptar F5 antes de que llegue a la lista. Si ocurre, haz clic en el registro para seleccionarlo. Con el foco en la lista funcionan los atajos configurados para Copiar, Cortar, Pegar, Duplicar y Eliminar. Deshacer y Rehacer, **Ctrl+Z** y **Ctrl+Y** de forma predeterminada, funcionan también en los formularios de las pestañas de XP, incluido Sistema. El buscador y el editor de comandos de evento conservan sus propios atajos.
+En las listas de Actores, Clases, Habilidades, Sellos, Armas, Armaduras, Enemigos, Tropas y Estados, **F4** y **F5** son controles fijos para seleccionar el registro anterior o siguiente con el foco en la lista. En Windows, WebView2 puede interceptar F5 antes de que llegue a la lista. Si ocurre, haz clic en el registro para seleccionarlo. Con el foco en la lista funcionan los atajos configurados para Copiar, Cortar, Pegar, Duplicar y Eliminar. Deshacer y Rehacer, **Ctrl+Z** y **Ctrl+Y** de forma predeterminada, funcionan también en los formularios de las pestañas de XP, incluido Sistema. El buscador y el editor de comandos de evento conservan sus propios atajos.
 
 En Tilesets, Eventos comunes, Animaciones, Interruptores y Variables, haz clic en una fila para darle el foco; a partir de ahí estas teclas
 actúan sobre todo el registro — un historial de deshacer por lista. Consulta

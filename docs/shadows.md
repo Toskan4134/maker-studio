@@ -15,7 +15,7 @@ The shadow system generates dynamic shadows from selected tiles. Shadows are com
 Click a shadow's sub-row in the Layer Panel to select it, then open the configuration popup. Available settings:
 
 - **Name**: Custom label for the shadow. Shown in the Layer Panel. Leave blank to keep the default `Shadow N`. When generating from a disconnected selection, the name is suffixed `(1)`, `(2)`, ... per piece.
-- **Direction** (0--360°): Compass angle the shadow points away from the source. The popup shows an 8-button compass grid (N/NE/E/SE/S/SW/W/NW) plus a free-angle slider. `180°` (south, downward) is the default.
+- **Direction** (0--360°): Compass angle the shadow points away from the source. Drag the handle in the round pad freely: its angle sets the direction and its distance from the centre the height (hold Shift to snap to 45°). The slider below gives an exact angle. `180°` (south, downward) is the default.
 - **Height** (0--2): Length of the shadow as a multiplier of the source tile height. `0` lays the shadow flat, `1` matches source height, `2` doubles it.
 - **Tint**: Colour the silhouette is filled with. Default black. Use a colder colour for dusk shadows, warmer for sunset, etc.
 - **3D shadow**: When checked, a second copy of the shadow is generated anchored at the sprite's top edge (instead of the base) and merged into the same bitmap. Use **2nd Offset X / Y** to position it manually — there's no automatic placement because the editor can't tell from a sprite where its "top" cast should land. Set the second offset so the two shadows form the cast you want.
@@ -27,6 +27,24 @@ Diagonal directions automatically shear (skew) the silhouette so the cast leans,
 ## Disconnected Selections
 
 If your selection has multiple separated groups of tiles (gaps between them), the editor automatically splits them into separate shadow layers — one per connected group. Each shadow gets its own bounds and entry in the Layer Panel.
+
+## Stamps
+
+An **stamp** is a reusable piece (a tree, a house, a fence) made of tiles on several layers, with its own shadow. Use stamps when a piece spans layers or you place it many times.
+
+1. In the Tile Palette, open the **Stamps** tab and click **New stamp**. The palette switches back to **Tiles** and a bar appears: select the whole stamp (a tree, a house… any size) in the palette, or select it in the map with the layers it uses selected in the Layers panel, then click **Use palette selection** or **Use map selection**. An autotile picked in the palette (a bush, a hedge…) also works: it becomes a one-tile stamp that, like the brush, joins the same autotile next to it when painted.
+2. The editor opens with the stamp at its real size. Give it a name; **Re-select tiles** hides the editor and selects the stamp's tiles in the palette, scrolled into view, so you can adjust and take them again. The bar above the stamp has undo/redo, the **Brush** (B) and **Eraser** (E, or right-click a tile), and the zoom (click the percentage to fit; Ctrl+scroll also zooms). Erased tiles stay faintly visible while the Brush is active; paint over them to bring them back.
+3. **Layers** (right, top) lists each layer with its number, colour and tile count. Select one (or press 1–8), then click or drag over tiles to put them on it. Each tile shows its layer number in that layer's colour, like terrain tags in the Tileset Editor; the selected layer stays bright and the others fade. The eye hides a layer while you work, **+** adds one and the bin deletes a layer, moving its tiles to the layer below.
+4. **Shadow** (right, bottom): turn the switch on and adjust the shadow like any other; the preview under the tiles updates as you change it. **Exclude tiles** switches the markers to ✕ (left out) and • (casts the shadow), and clicks toggle tiles between the two; **Include all** puts them all back. See [Keyboard Shortcuts](keyboard-shortcuts.md#stamp-editor).
+5. Save. In the **Stamps** tab click the stamp to select it — it becomes your palette selection and is highlighted in the list. Then use any map tool as you would with a multi-tile selection: the **Brush** paints it (a click places one copy, dragging extends the pattern from where you started), **Fill** fills an area with it, and **Rectangle**, **Ellipse** and **Line** draw shapes with it. Every piece lands on its own layer (Layer 1 on the layer active when you start, each higher one above it), and each action is one undo step. Each copy casts its own shadow; a one-tile stamp (such as an autotile) painted over an area casts one shadow per connected area: the area's outline stretched one stamp height in the shadow's direction, starting one tile below the outline like the stamp's own shadow, so it follows the area's outline, has the same length for any area size and shows the same in the editor and in the game. Painting over or next to an area of the same stamp recasts the whole area as one shadow. Painting a stamp over another replaces the old one's shadow. The **Eraser** and the other tools work normally. Picking tiles in the palette or Ctrl+Shift+D deselects the stamp. If the stamp needs layers that don't exist above the active one, you are asked first — the same dialog as pasting extra layers, with **Remember my choice**; paint again after answering. To be asked again, turn on **Ask Before Adding Layers for Stamps** in the warnings menu.
+
+With **Auto-select stamps** enabled (the default), picking matching tiles in the palette selects the saved stamp. When several stamps match, use **Stamp options** to choose a variant. The editor remembers your choice.
+
+Stamps are saved as global presets — layers and shadow together — so they are available in all your projects. Each stamp in the list has **Edit** and **Delete** buttons; deleting a stamp doesn't touch copies already placed on maps. Renaming a stamp in the editor replaces it. To make a variant, capture the same tiles as a new stamp and give it a different name.
+
+## Shadows Follow Their Tiles
+
+If you erase or paint over the tiles that cast a shadow, the shadow is rebuilt from the tiles that remain and disappears when none are left. When painting next to an autotile changes its shape, its shadow follows the new shape. Undo restores both. When you generate a shadow from a map selection, every layer selected in the Layers panel contributes to the silhouette.
 
 ## Migrating Old Shadows
 
@@ -46,7 +64,7 @@ Click **Presets** in the shadow configuration popup header to open the preset ma
 - Toggle any shadow's visibility from the Layer Panel.
 - Adjust overall opacity per shadow.
 - Click a shadow's sub-row to display a cyan selection outline on the canvas, making it easy to identify which shadow is which.
-- Shadows never compound opacity where they overlap -- overlapping shadows maintain uniform density rather than stacking.
+- Shadows never compound opacity where they overlap: only the darkest one shows there, in the editor and in the game.
 
 ## Selection Outline
 

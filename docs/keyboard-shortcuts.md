@@ -82,6 +82,23 @@ time, and whichever surface is open owns them. A digit past the end of the list 
 most six priorities) simply does nothing. All ten are rebindable in Help → Keyboard Shortcuts under
 *Tileset Editor*.
 
+## Stamp Editor
+
+While the stamp editor (Tile Palette → Stamps) is open and focus is not in a text field. Most keys reuse the map editor's actions, so rebinding those changes them here too.
+
+| Default Key | Action |
+|-------------|--------|
+| B | **Brush**: put tiles on the selected layer, or paint erased tiles back |
+| N | Toggle **Exclude tiles** (keep tiles out of the shadow) — *Stamp Editor → No Shadow tool* |
+| E | **Eraser**; right-click erases a tile with any tool |
+| 1–8 | Select the stamp layer |
+| ↑ / ↓ | Select the layer above / below |
+| Ctrl+N | Add a layer |
+| + / - | Zoom in / out (also Ctrl+scroll) |
+| Ctrl+0 | Fit the stamp to the window |
+| Ctrl+Z / Ctrl+Y | Undo / redo inside the editor |
+| Ctrl+Enter | Save |
+
 ## Creating and reopening
 
 | Shortcut | Action |
@@ -126,7 +143,7 @@ If you press **Ctrl+R** while a dialog or the simulator is open, a native warnin
 |-------------|--------|
 | Ctrl+A | Select all |
 | Ctrl+D | Deselect (tiles, any selected shadow, and selected event[s]) |
-| Ctrl+Shift+D | Clear the Tile Palette selection — drops the current stamp and autotile, leaving nothing picked. Does not touch a selection on the map. |
+| Ctrl+Shift+D | Clear the Tile Palette selection — drops the current stamp and autotile, and deselects a palette stamp, leaving nothing picked. Does not touch a selection on the map. |
 | Ctrl+C | Copy selected cells from the selected tile layers |
 | Ctrl+V | Preview the paste: one copied layer goes to the active layer, several keep their own layers. Click to place it. Empty cells erase only with Edit → Advanced Clipboard → Empty Cells Erase on Paste. |
 | Ctrl+X | Cut selected cells from the selected tile layers |
