@@ -139,4 +139,4 @@ Maker Studio guarda un registro por ejecución en `%APPDATA%/maker-studio/logs/`
 
 ## Créditos
 
-Gracias a **DPertierra** por contribuir al desarrollo de Maker Studio.
+Gracias a **DPertierra** y **ZikSanchez** por contribuir al desarrollo de Maker Studio.

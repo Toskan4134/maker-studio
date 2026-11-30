@@ -95,4 +95,4 @@ release per app version — the plugin buttons at the top download the current o
 
 ## Credits
 
-Thanks to **DPertierra** for helping develop Maker Studio.
+Thanks to **DPertierra** and **ZikSanchez** for helping develop Maker Studio.

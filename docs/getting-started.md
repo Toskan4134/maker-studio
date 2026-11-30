@@ -139,4 +139,4 @@ Maker Studio writes a session log to `%APPDATA%/maker-studio/logs/` on Windows (
 
 ## Credits
 
-Thanks to **DPertierra** for contributing to Maker Studio's development.
+Thanks to **DPertierra** and **ZikSanchez** for contributing to Maker Studio's development.
