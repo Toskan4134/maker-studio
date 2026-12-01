@@ -39,6 +39,11 @@ module MakerStudio
 
   module_function
 
+  # RGSS1 raises on blend types outside 0..2.
+  def safe_blend_type(blend)
+    (0..2).include?(blend) ? blend : 0
+  end
+
   def group_viewport_z(group_z)
     group_z < 0 ? GRAPHIC_GROUP_BELOW_VIEWPORT_Z : GRAPHIC_GROUP_ABOVE_VIEWPORT_Z
   end
@@ -190,7 +195,9 @@ module MakerStudio
         sprite.bitmap = bmp
         sprite.z = group_z
         sprite.opacity = (layer["opacity"] || 255).to_i
-        sprite.blend_type = (config["blendType"] || 0).to_i
+        # Legacy maps store 3, which the editor draws as Normal; RGSS1 raises on anything but 0..2.
+        blend = (config["blendType"] || 0).to_i
+        sprite.blend_type = safe_blend_type(blend)
 
         zoom = (config["zoom"] || 1.0).to_f
         zoom = 0.1 if zoom < 0.1

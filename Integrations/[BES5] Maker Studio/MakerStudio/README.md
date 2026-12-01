@@ -113,7 +113,7 @@ Visual effect ranges are also configurable (opacity, rotation, saturation, hue, 
     000_Settings.rb               - Configuration constants
     001_Core/
       001_DataStore.rb            - Extended-layer loading + bundled MakerStudio::JSON parser
-      003_TileEffects.rb          - Saturation helper (CSS-filter baking lives in the renderer)
+      002_TileEffects.rb          - Saturation helper (CSS-filter baking lives in the renderer)
     002_Integration/
       001_Hooks.rb                - Debug menu (aliases pbDebugMenu), lifecycle, editor launcher
       002_OverlayRenderer.rb      - Overlay sprite renderer (extended layers + native extras + shadows)

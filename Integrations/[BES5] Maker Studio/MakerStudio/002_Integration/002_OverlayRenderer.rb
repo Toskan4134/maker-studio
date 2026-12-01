@@ -46,17 +46,8 @@ module MakerStudio
   @blanked_cells        = {}   # map_id => { "x,y,layer" => original_tile_id }
   # Plain native tiles blanked because they sat ABOVE a native-extra autotile
   # at the same cell (see blank_covered_plain_tiles). Kept separate from
-  # @blanked_cells so collision can yield ONLY these (demoted-priority blanks
-  # must stay collision-invisible — their covering ground tile decides).
+  # @blanked_cells so collision can yield the native tiles redrawn as overlays.
   @covered_plain_cells  = {}   # map_id => { "x,y,layer" => original_tile_id }
-  # Per-map "ground cap": { map_id => { (y*w + x) => cap_layer } }. cap_layer =
-  # the highest UNIFIED layer (native 0-2, then NATIVE_LAYERS+ext_id) holding a
-  # priority-0 (ground) tile at the cell; absent = -1. An OVERLAY tile renders
-  # overhead (above the player) iff its own priority >= 1 AND its layer is above
-  # the cap — so a ground tile on a higher layer covers everything beneath it,
-  # while each tile keeps its own priority. (Plain native priority tiles are
-  # composited by the engine CustomTilemap and not affected — see file header.)
-  @cell_band_cache      = {}
 
   module_function
 
@@ -80,7 +71,6 @@ module MakerStudio
   #---------------------------------------------------------------------------
   def load_extended_layers_for_map(map_id, map)
     @extended_data_cache[map_id] = DataStore.get_extended_data(map_id, map.width, map.height, map)
-    @cell_band_cache.delete(map_id) if @cell_band_cache
   end
 
   def get_extended_data_for(map_id)
@@ -96,7 +86,6 @@ module MakerStudio
     @extended_data_cache = {}
     @blanked_cells = {}
     @covered_plain_cells = {}
-    @cell_band_cache = {}
   end
 
   # The Overlay bound to the active Spriteset_Map (set on creation). Lets the
@@ -243,6 +232,12 @@ module MakerStudio
     # filters: hue-rotate(deg), saturate(%), brightness(1 + lighting/255). RGSS
     # hue_change / Rec.601 desaturation / additive tone do NOT match those, so
     # we replicate the exact CSS color matrices per pixel here.
+    if MakerStudio::TileEffects.absolute_saturation?(sat)
+      frames.times do |f|
+        MakerStudio::TileEffects.apply_absolute_saturation(strip, sat, Rect.new(f * tw, 0, tw, th))
+      end
+      sat = 100
+    end
     apply_css_color_filters(strip, hue, sat, lighting) if hue != 0 || sat != 100 || lighting != 0
 
     result = [strip, frames]
@@ -344,85 +339,19 @@ module MakerStudio
   end
 
   #---------------------------------------------------------------------------
-  # Ground-cap resolution (see @cell_band_cache). Mirrors the v21.1 build's cap
-  # model for OVERLAY tiles: an overlay tile is overhead iff its own priority
-  # >= 1 AND its layer is above the cell's highest priority-0 (ground) tile.
-  #---------------------------------------------------------------------------
-  def unified_layer(ext_id)
-    MakerStudio::NATIVE_LAYERS + ext_id.to_i
-  end
-
-  # Priority of a native cell, guarding the nil-props case (resolve_priority
-  # dereferences tile_data). Plain native cells fall back to the map tileset.
-  def native_cell_priority(map, tid, td)
-    return resolve_priority(tid, td, map) if td
-    map.priorities[tid] || 0
-  end
-
-  # Scan every cell once, recording the highest unified layer holding a
-  # priority-0 (ground) tile (native 0-2, then NATIVE_LAYERS+ext_id). Absent = -1.
-  def compute_cell_caps(map, ext_data)
+  # Restore native ids recorded by an earlier render or a loaded save.
+  def restore_native_blanks(map)
     rpg = map.instance_variable_get(:@map)
-    return {} unless rpg && rpg.data
-    w = rpg.data.xsize
-    h = rpg.data.ysize
-    native_props = ext_data ? ext_data["nativeProperties"] : nil
-    caps = {}
-    MakerStudio::NATIVE_LAYERS.times do |layer|
-      lp = native_props ? native_props[layer] : nil
-      y = 0
-      while y < h
-        x = 0
-        while x < w
-          tid = rpg.data[x, y, layer]
-          tid = original_native_tile_id(map.map_id, x, y, layer, tid) if tid == 0
-          if tid && tid != 0
-            entry = lp ? lp["#{x},#{y}"] : nil
-            if native_cell_priority(map, tid, entry) == 0
-              idx = y * w + x
-              caps[idx] = layer if (caps[idx] || -1) < layer
-            end
-          end
-          x += 1
-        end
-        y += 1
-      end
+    data = rpg && rpg.data
+    return unless data
+    record = blank_record(map)
+    record.each do |key, tid|
+      x, y, layer = key.split(",").map { |part| part.to_i }
+      next unless x >= 0 && x < data.xsize && y >= 0 && y < data.ysize
+      next unless layer >= 0 && layer < MakerStudio::NATIVE_LAYERS
+      data[x, y, layer] = tid if tid && tid > 0 && data[x, y, layer] == 0
     end
-    if ext_data
-      (ext_data["layers"] || []).each do |layer|
-        next unless layer["visible"]
-        ul = unified_layer(layer["id"])
-        (layer["tiles"] || {}).each do |key, td|
-          next unless td
-          tid = td["tile_id"].to_i
-          next unless tid > 0 || td["autotile_name"]
-          next unless resolve_priority(tid, td, map) == 0
-          comma = key.index(",")
-          next unless comma
-          idx = key[comma + 1..-1].to_i * w + key[0, comma].to_i
-          caps[idx] = ul if (caps[idx] || -1) < ul
-        end
-      end
-    end
-    caps
-  end
-
-  # Memoized per-map ground-cap index, plus its map width (for index math).
-  def cell_caps_for(map)
-    @cell_band_cache[map.map_id] ||= begin
-      caps = compute_cell_caps(map, @extended_data_cache[map.map_id])
-      rpg = map.instance_variable_get(:@map)
-      { :caps => caps, :w => (rpg && rpg.data ? rpg.data.xsize : map.width) }
-    end
-  end
-
-  # Effective render priority for an OVERLAY tile at (mx,my) on unified layer ul:
-  # 0 = ground (below player), else own priority when overhead (above the cap).
-  def overlay_effective_priority(map, mx, my, ul, own_pri)
-    return 0 if own_pri < 1
-    c = cell_caps_for(map)
-    cap = c[:caps][my * c[:w] + mx] || -1
-    ul > cap ? own_pri : 0
+    record.clear
   end
 
   #---------------------------------------------------------------------------
@@ -494,78 +423,21 @@ module MakerStudio
     end
   end
 
-  # Blank native priority>=1 tiles that are DEMOTED — a priority-0 (ground) tile
-  # sits on a higher layer, so the engine CustomTilemap would wrongly draw this
-  # tile overhead. We zero it (CustomTilemap stops drawing it) and redraw it as a
-  # ground-band overlay sprite instead. Returns the plain map-tileset cells for
-  # collect_native_priority_cells; effect cells are redrawn by collect_native_extra.
-  # Collision-safe: the higher priority-0 tile is decisive in the [2,1,0] passable
-  # scan, so the blanked tile beneath it never changes passability.
-  # NOTE: requires the ground cap computed from the UN-blanked Table — call
-  # cell_caps_for(map) BEFORE this and apply_native_blanks (see Overlay#rebuild).
-  # Limitation: when the covering ground tile is itself a plain native tile, the
-  # engine bakes it into the z=0 floor, so the demoted overlay (z>=2) can still
-  # sit above it — only an EXTENDED (or higher native-extra) cover is fully fixed.
-  def blank_demoted_native_priority(map)
-    ext = @extended_data_cache[map.map_id]
-    rpg = map.instance_variable_get(:@map)
-    return [] unless rpg && rpg.data
-    native_props = ext ? ext["nativeProperties"] : nil
-    c = cell_caps_for(map)
-    caps = c[:caps]
-    w = c[:w]
-    h = rpg.data.ysize
-    record = blank_record(map)
-    plain = []
-    MakerStudio::NATIVE_LAYERS.times do |layer|
-      lp = native_props ? native_props[layer] : nil
-      y = 0
-      while y < h
-        x = 0
-        while x < w
-          tid = rpg.data[x, y, layer]
-          # Recover already-blanked cells (blanking persists across in-session
-          # rebuilds) so demoted tiles are re-detected and redrawn each rebuild.
-          tid = original_native_tile_id(map.map_id, x, y, layer, tid) if tid == 0
-          if tid && tid != 0 && layer < (caps[y * w + x] || -1)
-            td = lp ? lp["#{x},#{y}"] : nil
-            if native_cell_priority(map, tid, td) >= 1
-              ck = "#{x},#{y},#{layer}"
-              record[ck] = tid unless record.key?(ck)
-              rpg.data[x, y, layer] = 0
-              # Plain map-tileset cells (no props) need a fresh overlay sprite;
-              # effect cells are redrawn by collect_native_extra_cells.
-              plain << [x, y, layer, tid] if td.nil?
-            end
-          end
-          x += 1
-        end
-        y += 1
-      end
-    end
-    plain
-  end
-
-  # Blank plain native tiles that sit ABOVE a native-extra autotile at the same
+  # Blank plain native tiles that sit ABOVE a native-extra overlay (autotile,
+  # cross-tileset or effect tile such as a colour tint) at the same
   # cell. Ground native-extra overlays draw at z >= 2 — above the ENTIRE z=0
   # floor bitmap the plain tile is baked into — so without this the autotile
   # covered tiles on higher native layers. Blanked cells are redrawn by
   # collect_covered_plain_cells at ord = their own layer (correct order vs the
   # autotile's ord = its layer). Registered in @covered_plain_cells so collision
   # (ms_each_tile_at) still sees their passage/priority.
-  # Cells that qualify as DEMOTED (priority >= 1 below the ground cap) are left
-  # to blank_demoted_native_priority. Cells with props are already redrawn by
-  # collect_native_extra_cells at their own layer order and are skipped.
-  # NOTE: like blank_demoted, call cell_caps_for BEFORE this (un-blanked Table).
+  # Cells with props are handled by collect_native_extra_cells.
   def blank_covered_plain_tiles(map)
     ext = @extended_data_cache[map.map_id]
     rpg = map.instance_variable_get(:@map)
     return [] unless ext && rpg && rpg.data
     native_props = ext["nativeProperties"]
     return [] unless native_props
-    c = cell_caps_for(map)
-    caps = c[:caps]
-    w = c[:w]
     record = blank_record(map)
     cov = (@covered_plain_cells[map.map_id] = {})
     covered = []
@@ -573,7 +445,7 @@ module MakerStudio
       props = native_props[layer]
       next unless props
       props.each do |key, td|
-        next unless td && td["autotile_name"]
+        next unless td && (td["autotile_name"] || td["tileset_id"] || props_has_visual_effects?(td))
         comma = key.index(",")
         next unless comma
         x = key[0, comma].to_i
@@ -587,8 +459,6 @@ module MakerStudio
           next if tid.nil? || tid == 0
           ck = "#{x},#{y},#{above}"
           next if cov.key?(ck)
-          # Demoted cells belong to blank_demoted_native_priority.
-          next if native_cell_priority(map, tid, nil) >= 1 && above < (caps[y * w + x] || -1)
           record[ck] = rpg.data[x, y, above] unless record.key?(ck)
           rpg.data[x, y, above] = 0
           cov[ck] = tid
@@ -675,6 +545,7 @@ class Overlay
   # per frame as a 20x20 one. POOL_MARGIN is that ring, so a rotated/scaled tile
   # and a hard camera cut always find a sprite ready.
   POOL_MARGIN = 2
+  SHADOW_Z = MakerStudio::MAX_TOTAL_LAYERS + 2
 
   def initialize(viewport, map, tilemap = nil)
     @viewport = viewport
@@ -729,6 +600,9 @@ class Overlay
     @last_visible_shadows = []
     @cells = {}
     @max_slots = 0
+    @shadow_bounds = []
+    @shadow_sources = {}
+    @shadow_ground = {}
     @gen += 1
     # PERF state — force the next #update to run a full position + tone pass.
     @last_dx = @last_dy = @last_frame = nil
@@ -737,23 +611,62 @@ class Overlay
     unless MakerStudio.get_extended_data_for(@map_id)
       MakerStudio.load_extended_layers_for_map(@map_id, @map)
     end
-    # Cap MUST be computed from the un-blanked Table (cross-tileset tiles still
-    # present), so do it before any blanking. A save-restored Table arrives
-    # blanked; binding its record first lets the cap recover those ids.
-    MakerStudio.blank_record(@map)
-    MakerStudio.cell_caps_for(@map)
+    MakerStudio.restore_native_blanks(@map)
     MakerStudio.apply_native_blanks(@map)
-    demoted = MakerStudio.blank_demoted_native_priority(@map)
     covered = MakerStudio.blank_covered_plain_tiles(@map)
     ext = MakerStudio.get_extended_data_for(@map_id)
     return unless ext
     collect_extended_cells(@map, ext)
     collect_native_extra_cells(@map, ext)
-    collect_native_priority_cells(@map, demoted)
     collect_covered_plain_cells(@map, covered)
-    @cells.each_value { |entries| @max_slots = entries.length if entries.length > @max_slots }
     build_shadow_sprites(@map, ext)
+    index_shadow_ground(ext)
+    @cells.each_value { |entries| @max_slots = entries.length if entries.length > @max_slots }
     MakerStudio.create_fog_sprites_for_map(@map_id, @map) if MakerStudio.respond_to?(:create_fog_sprites_for_map)
+  end
+
+  def index_shadow_ground(ext)
+    return if @shadow_bounds.empty?
+    data = @map.instance_variable_get(:@map).data
+    props = ext["nativeProperties"] || []
+    record = MakerStudio.blank_record(@map)
+    @shadow_bounds.each do |left, top, right, bottom|
+      ([top, 0].max..[bottom, @map.height - 1].min).each do |y|
+        ([left, 0].max..[right, @map.width - 1].min).each do |x|
+          idx = y * @map.width + x
+          next if @shadow_ground.key?(idx)
+          key = "#{x},#{y}"
+          cut = shadow_cut_layer(data, props, idx, x, y, key)
+          @shadow_ground[idx] = cut
+          promote_shadow_tiles(data, props, record, cut, x, y, key)
+        end
+      end
+    end
+  end
+
+  def shadow_cut_layer(data, props, idx, x, y, key)
+    MakerStudio::NATIVE_LAYERS.times do |layer|
+      td = (props[layer] || {})[key] || {}
+      tid = MakerStudio.original_native_tile_id(@map_id, x, y, layer, data[x, y, layer])
+      next if tid.to_i == 0 && !td["autotile_name"]
+      return layer if @shadow_sources[[idx, layer]]
+      return layer if (@map.send(:ms_tile_passage, tid, td) & 0x0F) == 0x0F
+    end
+    MakerStudio::NATIVE_LAYERS
+  end
+
+  def promote_shadow_tiles(data, props, record, cut, x, y, key)
+    entries = @cells[y * @map.width + x] || []
+    (cut...MakerStudio::NATIVE_LAYERS).each do |layer|
+      td = (props[layer] || {})[key] || {}
+      tid = data[x, y, layer].to_i
+      next if tid == 0 || MakerStudio.resolve_priority(tid, td, @map) != 0
+      unless entries.any? { |entry| entry[2] == layer }
+        add_cell_entry(x, y, [tid, td, layer, 0, 255])
+      end
+      record["#{key},#{layer}"] = tid
+      data[x, y, layer] = 0
+    end
   end
 
   def add_cell_entry(mx, my, entry)
@@ -777,7 +690,7 @@ class Overlay
         mx = key[0, comma].to_i
         my = key[comma + 1..-1].to_i
         ul = MakerStudio::NATIVE_LAYERS + layer["id"].to_i
-        eff = MakerStudio.overlay_effective_priority(map, mx, my, ul, MakerStudio.resolve_priority(tid, td, map))
+        eff = MakerStudio.resolve_priority(tid, td, map)
         # ord keeps extended ABOVE native overlay tiles in the ground band
         # (native ord = 0-2; extended = NATIVE_LAYERS+order = 3+).
         add_cell_entry(mx, my, [tid, td, MakerStudio::NATIVE_LAYERS + order, eff, layer_opacity])
@@ -818,27 +731,9 @@ class Overlay
           base_tid = MakerStudio.original_native_tile_id(map.map_id, mx, my, layer, tbl)
           next if base_tid <= 0
         end
-        eff = MakerStudio.overlay_effective_priority(map, mx, my, layer, MakerStudio.resolve_priority(base_tid, td, map))
+        eff = MakerStudio.resolve_priority(base_tid, td, map)
         add_cell_entry(mx, my, [base_tid, td, layer, eff, 255])
       end
-    end
-  end
-
-  #---------------------------------------------------------------------------
-  # Plain map-tileset native priority tiles that were demoted + blanked
-  # (blank_demoted_native_priority) — redraw them as ground-band overlay tiles
-  # so they sit below the higher ground tile that covers them. eff = 0 (ground).
-  #---------------------------------------------------------------------------
-  def collect_native_priority_cells(map, demoted)
-    demoted.each do |x, y, layer, tid|
-      # Render BELOW the engine floor (z=0): the pool uses z = 2 + ord for ground
-      # (pri 0), so ord = layer - NATIVE_LAYERS - 2 gives z = layer - NATIVE_LAYERS
-      # (< 0). The covering native ground tile (baked into the z=0 floor bitmap)
-      # then hides this demoted tile — fixing native-vs-native layer order (a
-      # lower-layer priority tile no longer floats above a higher native ground
-      # tile). Lower layers get a more-negative z (further below).
-      ord = layer - MakerStudio::NATIVE_LAYERS - 2
-      add_cell_entry(x, y, [tid, { "tile_id" => tid }, ord, 0, 255])
     end
   end
 
@@ -846,14 +741,12 @@ class Overlay
   # Plain native tiles blanked because a native-extra autotile sits BELOW them
   # at the same cell (blank_covered_plain_tiles) — redraw at ord = their own
   # layer so they sit ABOVE the autotile overlay (ord = its lower layer),
-  # restoring native layer order. Effective priority comes from the cap model
+  # restoring native layer order. The priority comes from the source tileset
   # so overhead tiles keep interleaving with characters.
   #---------------------------------------------------------------------------
   def collect_covered_plain_cells(map, covered)
     covered.each do |x, y, layer, tid|
-      eff = MakerStudio.overlay_effective_priority(
-        map, x, y, layer, MakerStudio.native_cell_priority(map, tid, nil)
-      )
+      eff = MakerStudio.resolve_priority(tid, {}, map)
       add_cell_entry(x, y, [tid, { "tile_id" => tid }, layer, eff, 255])
     end
   end
@@ -880,8 +773,6 @@ class Overlay
     spr.zoom_y = 1.0
     spr.src_rect.set(0, 0, MakerStudio::TILE_WIDTH, MakerStudio::TILE_HEIGHT)
     spr.instance_variable_set(:@ms_frames, frames)
-    # Effective (cap-model) priority, not the tile's raw priority — so an overlay
-    # tile below a higher ground tile drops to the ground band. See @cell_band_cache.
     spr.instance_variable_set(:@ms_priority, entry[3])
     spr.instance_variable_set(:@ms_order, entry[2])
     # Sprite-level effects (opacity/rotation/flip/lighting). hue/sat are already
@@ -964,16 +855,9 @@ class Overlay
         MakerStudio.instance_variable_get(:@shadow_bitmap_cache)[cache_key] = [bmp, frame_count, frame_w]
       end
 
-      min_x = source_tiles.map { |t| t["x"].to_i }.min
-      min_y = source_tiles.map { |t| t["y"].to_i }.min
-      max_x = source_tiles.map { |t| t["x"].to_i }.max
-      max_y = source_tiles.map { |t| t["y"].to_i }.max
-      bw = max_x - min_x + 1
-      bh = max_y - min_y + 1
-      layout = MakerStudio.compute_shadow_layout(config, bw * tw, bh * th, tw, th)
-      next unless layout
-      map_origin_px_x = min_x * tw - layout[:anchor_x]
-      map_origin_px_y = (min_y + bh) * th - layout[:anchor_y]
+      origin = MakerStudio.shadow_map_origin(shadow, config, source_tiles, tw, th)
+      next unless origin
+      map_origin_px_x, map_origin_px_y = origin
       sprite_map_x = (map_origin_px_x.to_f / tw).floor
       sprite_map_y = (map_origin_px_y.to_f / th).floor
       sprite_ox = sprite_map_x * tw - map_origin_px_x
@@ -994,6 +878,15 @@ class Overlay
       spr.instance_variable_set(:@ms_frames, frame_count)
       spr.visible = false
       @shadows << spr
+      @shadow_bounds << [sprite_map_x, sprite_map_y,
+                        (map_origin_px_x + frame_w - 1).div(tw),
+                        (map_origin_px_y + bmp.height - 1).div(th)]
+      fallback_layer = (shadow["sourceLayerIndex"] || 0).to_i
+      source_tiles.each do |tile|
+        layer = (tile["z"] || fallback_layer).to_i
+        idx = tile["y"].to_i * map.width + tile["x"].to_i
+        @shadow_sources[[idx, layer]] = true
+      end
     end
   end
 
@@ -1106,7 +999,12 @@ class Overlay
               # z mirrors the native CustomTilemap: priority 0 sits just above the
               # ground layer (z=0); priority>0 uses screen-y so it interleaves with
               # characters.
-              spr.z = (pri == 0) ? (2 + ord) : (sy + pri * th + th + ord)
+              if pri == 0
+                cut = @shadow_ground[idx]
+                spr.z = cut && ord >= cut ? SHADOW_Z + 1 + ord : 2 + ord
+              else
+                spr.z = sy + pri * th + th + ord
+              end
               spr.src_rect.x = (frame % frames) * tw if frames > 1
               spr.visible = true
               @visible_pool << spr
@@ -1131,7 +1029,7 @@ class Overlay
       spr.x = sx
       spr.y = sy
       # Shadow sits on the ground (above the floor bitmap z=0, below objects).
-      spr.z = 1
+      spr.z = SHADOW_Z
       frames = spr.instance_variable_get(:@ms_frames) || 1
       if frames > 1
         # Source autotiles animate forward; shadow strip is stored reversed.
@@ -1333,6 +1231,18 @@ module MakerStudio
     end
   end
 
+  # Top-left of a shadow bitmap in map pixels. The editor saves it as "bounds";
+  # recomputing it from the config misplaced extruded shadows, whose drop differs.
+  def shadow_map_origin(shadow, config, source_tiles, tw, th)
+    b = shadow["bounds"]
+    return [b["x"].to_i * tw, b["y"].to_i * th] if b
+    xs = source_tiles.map { |t| t["x"].to_i }
+    ys = source_tiles.map { |t| t["y"].to_i }
+    bh = ys.max - ys.min + 1
+    layout = compute_shadow_layout(config, (xs.max - xs.min + 1) * tw, bh * th, tw, th)
+    layout && [xs.min * tw - layout[:anchor_x], (ys.min + bh) * th - layout[:anchor_y]]
+  end
+
   def compute_shadow_layout(config, src_w, src_h, tw, th)
     height_val = (config["height"] || 0.6).to_f.abs
     direction = (config["direction"] || 180).to_f
@@ -1466,6 +1376,48 @@ class Spriteset_Map
         instance_variable_set(:@mkst_overlay, nil)
       end
       __mkst__dispose
+    end
+  end
+end
+
+if defined?(TilemapLoader)
+  class TilemapLoader
+    unless method_defined?(:ms_variable_tileset_assign)
+      alias ms_variable_tileset_assign tileset=
+    end
+
+    def tileset=(source)
+      if @ms_tileset_view && !@ms_tileset_view.disposed?
+        @ms_tileset_view.dispose
+      end
+      @ms_tileset_view = nil
+      columns = source ? source.width / 32 : 0
+      rows = source ? source.height / 32 : 0
+      if columns > 0 && columns != 8 && rows > 0
+        count = columns * rows
+        view = Bitmap.new(256, ((count + 7) / 8) * 32)
+        rect = Rect.new(0, 0, 32, 32)
+        count.times do |index|
+          rect.x = (index % columns) * 32
+          rect.y = (index / columns) * 32
+          view.blt((index % 8) * 32, (index / 8) * 32, source, rect)
+        end
+        @ms_tileset_view = view
+      end
+      self.ms_variable_tileset_assign(@ms_tileset_view || source)
+    end
+  end
+end
+
+if defined?(TileDrawingHelper)
+  class TileDrawingHelper
+    def bltSmallRegularTile(bitmap, x, y, width, height, id)
+      return unless @tileset && !@tileset.disposed? && id >= 384
+      columns = @tileset.width / 32
+      return if columns < 1
+      index = id - 384
+      source = Rect.new((index % columns) * 32, (index / columns) * 32, 32, 32)
+      bitmap.stretch_blt(Rect.new(x, y, width, height), @tileset, source)
     end
   end
 end
