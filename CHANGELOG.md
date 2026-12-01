@@ -5,6 +5,45 @@ releases: see [GitHub Releases](https://github.com/Toskan4134/maker-studio/relea
 
 User guides and mod API reference: https://makerstudio.toskan.es/
 
+## v1.11.0
+
+Maker Studio 1.11.0 adds reusable multi-layer stamps, reference images and neighbor maps on the canvas, editors for the whole RPG Maker XP database with Battle Test, Line and Ellipse tools, layer-aware copy and paste, and a redesigned Git dialog that resolves merge conflicts. It also adds integration builds for Pokémon Essentials v22 and La Base de Sky 1.3.
+
+### Additions
+- 🏠 **Stamps** — save a tree, a house or a fence as a reusable stamp with tiles on several layers and its own shadow, taken from the palette or the map. Pick it in the new **Stamps** tab of the Tile Palette and use it with the Brush, Fill, Rectangle, Ellipse or Line: each piece lands on its own layer, each copy casts its own shadow and each action is one undo step. Tile Properties (rotate with Q/W, flip, hue, saturation, lighting, opacity) apply to the stamp you are painting without changing the saved one. Stamps are global, so every project can use them.
+- 🖼️ **Reference images** — bring a PNG, JPEG or WebP sketch into a map with **+** in **Reference Layers**. Move, resize, rotate, flip and fade it on the canvas. References are saved per map, refresh when the original image changes and only appear in the editor.
+- 🧭 **Neighbor maps** — **Manage Neighbor Maps** (right-click a map in the tree or the canvas) connects maps by side and offset with a live preview of the shared edge. **View → Show Neighbor Maps** draws the neighbors' edges dimmed around the active map; double-click one to open it.
+- 📚 **The whole RPG Maker XP database** — Actors, Classes, Skills, Items, Weapons, Armors, Enemies, Troops, States and System now have editors: parameter charts and an **EXP Curve** for actors, a **Formation** editor for troops and **Battle Test** as in RPG Maker XP. Deleting a record closes the ID gap and updates references across the project. Database tabs can be reordered and hidden.
+- 📏 **Line and Ellipse tools** — **Line** (L) draws a straight 1-tile line, diagonals included, and **Ellipse** (O) fills the dragged box. Rectangle and Ellipse get a **Filled** option, and Shift keeps them square or round. Shapes can start or end beside the map, and Escape cancels a drag.
+- 📋 **Layer-aware copy and paste** — a copy of several layers pastes each one onto its own layer and creates missing layers in the same undo step. **Ctrl+Shift+V** pastes into the selected layers, **Ctrl+Shift+C** / **Ctrl+Shift+X** copy or cut every visible layer, and empty copied cells only erase with **Edit → Advanced Clipboard → Empty Cells Erase on Paste**.
+- 🔀 **Redesigned Git dialog** — a compact toolbar, line counts for text files, before/after previews of maps and images with pan and zoom, copy actions on commits and faster status checks. When Pull hits a conflict, the merge stays open: compare each file, choose **Keep mine** or **Use theirs**, then **Complete merge** or **Abort merge**.
+- 🎮 **Pokémon Essentials v22 and La Base de Sky 1.3** — new integration builds. Switch an installed integration to another build from **Help → Check Game Integration…**.
+- 🧩 **Native autotiles and effects** — turn off **Tools → Maker Studio Autotiles and Effects** to work only with what RPG Maker XP supports: the tileset's own autotiles, fog, panorama and battleback, and the native event commands for them. Autotiles can also be grouped into one list, and **Autotile Pattern** is now a dockable panel.
+- 🧱 **Tileset improvements** — tileset graphics of any width, full-length autotile animations, deleting several tilesets at once, **Change ID** that updates every map using the tileset, and placeholder tiles when a map's tileset is missing. The Tileset Editor selection works like the map selection, with undo.
+- 🚶 **Reworked Draw path editor** — **Walk**, **Jump** and **Set Start** tools, drag-to-reorder steps, one undo per stroke, and a start position worked out from earlier commands.
+- 🎨 **Color tone presets** — **Normal**, **Black**, **B&W**, **Dark**, **Sepia**, **Sunset** and **Night** in the tone commands; new Screen and Picture tone changes start at 20 frames.
+- ⏳ **Wait for the player's route** — **Wait for Move's Completion** can wait only for the route the event gave the **Player**.
+- 🌈 **Absolute saturation** — Saturation in Tile Properties goes from 0 % (grayscale) to 100 % (full color). Existing tiles and presets keep their look.
+- 🎛️ **Game executable** — choose which executable Run Game and Battle Test launch in **Help → Settings → Game**.
+- ⌨️ **Shortcut help in every editor** — a keyboard button in the event editor, Scripts, the simulator and other editors lists their shortcuts, and many more actions can be rebound.
+- 🗺️ **Smaller additions** — a **Duplicate Map** button in the Maps panel header, **Discard Changes** on a map tab, a setting for the opacity of dimmed layers, mouse-wheel selection on closed dropdowns, animated events and autotiles under **View → Animate Map Editor**, a **Help → Application Warnings** list of toggles, toasts that stay while hovered, and **Refresh** and **Reload** in the Marketplace.
+- 🤖 **More MCP tools** — AI assistants can keep working on a project in the background, edit closed projects, database records and scripts, validate a project, run simulator scenarios, and preview and edit neighbor maps and reference images.
+- 🧩 **For mod developers**: Mod API **1.0.4** — map neighbors and reference layers, shadow configuration (`ctx.shadow.getConfig` / `setConfig`), absolute saturation, per-call executables in `ctx.editor.runGame()`, and labels for shortcuts in the contextual help. Tile writes from a mod now undo as one step, and extended layer indices agree everywhere.
+
+### Fixes
+- 🎮 **In-game fixes** — swimmer trainers walk up to the player again; tile priority is respected across layers; a follower jump no longer crashes; La Base de Sky footprints no longer crash after a transfer or on connected maps; tile-graphic and Block events keep their collision when another plugin replaces `Game_Map#passable?`; native layers stay above tinted tiles; vertically flipped tiles, shadow depth and fog blend modes display correctly; and **Stop Animation** events loop through every column. Update the integration (**Help → Check Game Integration…**) to get these fixes.
+- 🎞️ **GIF and WebP exports animate Stop Animation events.**
+- 🐧 **Tile color previews work on Linux.**
+- ↩️ **Native autotile graphics can be undone and redone** in the Tileset Editor.
+- 🧹 **Interface polish** — event cell markers stay visible over event graphics, the location picker scrolls to the selected map, Tile Properties controls are disabled when no tile is selected, and dropdowns are capped in height.
+
+### Changes
+- 🖌️ **Ctrl+click no longer draws a line with the Brush** — use the new **Line** tool.
+- 🧾 **Redesigned Tile Properties and Tile Info** — more compact, and Tile Info adds a passage compass and a summary of the selection.
+- 💧 **Opacity is shown as 0–100 %** in Tile Properties, the Brush Editor, shadows and fog, so typed values match the readout.
+- 📦 **Shorter integration names** — builds are now named `PE21`, `LBDS1.2` and so on; installed integrations with the old names keep working.
+- 📄 **Distribution terms** — the editor's terms ship as `EDITOR-LICENSE.txt` with each release.
+
 ## v1.10.0
 
 Maker Studio 1.10.0 adds event presets and multi-event selection, lets you pop panels out into their own windows, makes selections part of the undo history, and lets Shift paint without reshaping the autotiles around it. It also fixes several in-game issues with shadows, NPCs and tiles from other tilesets.
@@ -368,6 +407,45 @@ Cambios de cara al usuario en la app de Maker Studio y su plugin del lado del
 juego. Versiones anteriores: consulta los [Releases de GitHub](https://github.com/Toskan4134/maker-studio/releases).
 
 Guías de usuario y referencia de la API de mods: https://makerstudio.toskan.es/
+
+## v1.11.0
+
+Maker Studio 1.11.0 añade sellos reutilizables de varias capas, imágenes de referencia y mapas vecinos en el lienzo, editores para toda la base de datos de RPG Maker XP con prueba de batalla, las herramientas Línea y Elipse, copiar y pegar por capas y un diálogo de Git rediseñado que resuelve conflictos de fusión. También añade integraciones para Pokémon Essentials v22 y La Base de Sky 1.3.
+
+### Novedades
+- 🏠 **Sellos** — guarda un árbol, una casa o una valla como un sello reutilizable con tiles en varias capas y su propia sombra, tomado de la paleta o del mapa. Elígelo en la nueva pestaña **Sellos** de la **Paleta de tiles** y úsalo con el **Pincel**, **Relleno**, **Rectángulo**, **Elipse** o **Línea**: cada pieza va a su propia capa, cada copia proyecta su propia sombra y cada acción es un único paso de deshacer. Las **Propiedades de tile** (girar con Q/W, voltear, tono, saturación, iluminación, opacidad) se aplican al sello que estás pintando sin cambiar el guardado. Los sellos son globales, así que todos tus proyectos pueden usarlos.
+- 🖼️ **Imágenes de referencia** — trae un boceto PNG, JPEG o WebP a un mapa con **+** en **Capas de referencia**. Muévelo, redimensiónalo, gíralo, voltéalo y ajusta su opacidad en el lienzo. Las referencias se guardan por mapa, se actualizan cuando cambia la imagen original y solo aparecen en el editor.
+- 🧭 **Mapas vecinos** — **Gestionar mapas vecinos** (clic derecho en un mapa del árbol o en el lienzo) conecta mapas por lado y desplazamiento con una vista previa en vivo del borde compartido. **Vista → Mostrar mapas vecinos** dibuja atenuados los bordes de los vecinos alrededor del mapa activo; haz doble clic en uno para abrirlo.
+- 📚 **Toda la base de datos de RPG Maker XP** — Actores, Clases, Habilidades, Objetos, Armas, Armaduras, Enemigos, Tropas, Estados y Sistema tienen ahora editor: gráficas de parámetros y **Curva de experiencia** para los actores, un editor de **Formación** para las tropas y **Prueba de batalla** como en RPG Maker XP. Eliminar un registro cierra el hueco de IDs y actualiza las referencias en todo el proyecto. Las pestañas de la **Base de datos** se pueden reordenar y ocultar.
+- 📏 **Herramientas Línea y Elipse** — **Línea** (L) dibuja una línea recta de un tile de grosor, diagonales incluidas, y **Elipse** (O) rellena la caja arrastrada. **Rectángulo** y **Elipse** tienen la opción **Relleno**, y Shift las mantiene cuadradas o redondas. Las formas pueden empezar o terminar fuera del mapa, y Esc cancela un arrastre.
+- 📋 **Copiar y pegar por capas** — una copia de varias capas pega cada una en su propia capa y crea las que falten en el mismo paso de deshacer. **Ctrl+Shift+V** pega en las capas seleccionadas, **Ctrl+Shift+C** / **Ctrl+Shift+X** copian o cortan todas las capas visibles, y las casillas vacías copiadas solo borran con **Edición → Portapapeles avanzado → Las casillas vacías borran al pegar**.
+- 🔀 **Diálogo de Git rediseñado** — barra de herramientas compacta, recuento de líneas en los archivos de texto, vistas previas de antes y después de mapas e imágenes con desplazamiento y zoom, acciones de copiar en los commits y comprobaciones de estado más rápidas. Cuando **Traer** encuentra un conflicto, la fusión queda abierta: compara cada archivo, elige **Conservar el mío** o **Usar el entrante** y luego **Completar fusión** o **Cancelar fusión**.
+- 🎮 **Pokémon Essentials v22 y La Base de Sky 1.3** — nuevas integraciones. Cambia una integración instalada a otra versión desde **Ayuda → Comprobar integración del juego…**.
+- 🧩 **Autotiles y efectos nativos** — desactiva **Herramientas → Autotiles y efectos de Maker Studio** para trabajar solo con lo que admite RPG Maker XP: los autotiles propios del tileset, la niebla, el panorama y el fondo de batalla, y sus comandos de evento nativos. Los autotiles también se pueden agrupar en una sola lista, y **Patrones de autotile** es ahora un panel acoplable.
+- 🧱 **Mejoras en los tilesets** — gráficos de tileset de cualquier ancho, animaciones de autotile completas, eliminar varios tilesets a la vez, **Cambiar ID** actualizando todos los mapas que usan el tileset, y tiles de sustitución cuando falta el tileset de un mapa. La selección del **Editor de tilesets** funciona como la del mapa, con deshacer.
+- 🚶 **Editor de Dibujar ruta renovado** — herramientas **Caminar**, **Saltar** y **Fijar inicio**, reordenar pasos arrastrándolos, un paso de deshacer por trazo y una posición inicial deducida de los comandos anteriores.
+- 🎨 **Preajustes de tono de color** — **Normal**, **Negro**, **Grises**, **Oscuro**, **Sepia**, **Atardecer** y **Noche** en los comandos de tono; los nuevos cambios de tono de pantalla y de imagen empiezan en 20 frames.
+- ⏳ **Esperar a la ruta del jugador** — **Esperar fin del movimiento** puede esperar solo a la ruta que el evento asignó al **Jugador**.
+- 🌈 **Saturación absoluta** — la saturación de **Propiedades de tile** va del 0 % (escala de grises) al 100 % (color pleno). Los tiles y preajustes existentes conservan su aspecto.
+- 🎛️ **Ejecutable del juego** — elige qué ejecutable lanzan **Ejecutar juego** y **Prueba de batalla** en **Ayuda → Ajustes → Juego**.
+- ⌨️ **Ayuda de atajos en cada editor** — un botón de teclado en el editor de eventos, **Scripts**, el simulador y otros editores muestra sus atajos, y se pueden reasignar muchas más acciones.
+- 🗺️ **Otras novedades** — botón **Duplicar mapa** en la cabecera del panel **Mapas**, **Descartar cambios** en la pestaña de un mapa, un ajuste para la opacidad de las capas atenuadas, selección con la rueda del ratón en los desplegables cerrados, eventos y autotiles animados en **Vista → Animar el editor de mapas**, una lista de interruptores en **Ayuda → Avisos de la aplicación**, avisos que se quedan mientras pasas el ratón por encima, y **Actualizar** y **Recargar** en el Marketplace.
+- 🤖 **Más herramientas MCP** — los asistentes de IA pueden seguir trabajando en un proyecto en segundo plano, editar proyectos cerrados, registros de la base de datos y scripts, validar un proyecto, ejecutar escenarios del simulador y previsualizar y editar mapas vecinos e imágenes de referencia.
+- 🧩 **Para quien hace mods**: Mod API **1.0.4** — mapas vecinos y capas de referencia, configuración de sombras (`ctx.shadow.getConfig` / `setConfig`), saturación absoluta, ejecutable por llamada en `ctx.editor.runGame()` y etiquetas para los atajos en la ayuda contextual. Las escrituras de tiles de un mod se deshacen en un solo paso, y los índices de las capas extendidas coinciden en toda la API.
+
+### Correcciones
+- 🎮 **Correcciones en el juego** — los entrenadores nadadores vuelven a acercarse al jugador; se respeta la prioridad de los tiles entre capas; el salto de un seguidor ya no cuelga el juego; las huellas de La Base de Sky ya no fallan tras un traslado ni en mapas conectados; los eventos con gráfico de tile y los de bloqueo conservan su colisión cuando otro plugin reemplaza `Game_Map#passable?`; las capas nativas quedan por encima de los tiles teñidos; los tiles volteados en vertical, la profundidad de las sombras y los modos de mezcla de la niebla se ven bien; y los eventos con **Animación al parar** recorren todas las columnas. Actualiza la integración (**Ayuda → Comprobar integración del juego…**) para recibir estas correcciones.
+- 🎞️ **Las exportaciones GIF y WebP animan los eventos con Animación al parar.**
+- 🐧 **Las vistas previas de color de los tiles funcionan en Linux.**
+- ↩️ **Los gráficos de autotiles nativos se pueden deshacer y rehacer** en el **Editor de tilesets**.
+- 🧹 **Pulido de la interfaz** — los marcadores de casilla de los eventos se ven sobre sus gráficos, el selector de ubicación se desplaza hasta el mapa seleccionado, los controles de **Propiedades de tile** se desactivan sin un tile seleccionado y los desplegables tienen una altura máxima.
+
+### Cambios
+- 🖌️ **Ctrl+clic ya no dibuja una línea con el Pincel** — usa la nueva herramienta **Línea**.
+- 🧾 **Propiedades de tile e Información de tile rediseñadas** — más compactas, e **Información de tile** añade una brújula de paso y un resumen de la selección.
+- 💧 **La opacidad se muestra de 0 a 100 %** en **Propiedades de tile**, el **Editor de pincel**, las sombras y la niebla, para que los valores escritos coincidan con lo que se muestra.
+- 📦 **Nombres de integración más cortos** — las versiones se llaman ahora `PE21`, `LBDS1.2`, etc.; las integraciones instaladas con los nombres antiguos siguen funcionando.
+- 📄 **Términos de distribución** — los términos del editor se incluyen como `EDITOR-LICENSE.txt` en cada versión.
 
 ## v1.10.0
 
