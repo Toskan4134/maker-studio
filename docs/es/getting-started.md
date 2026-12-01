@@ -45,17 +45,17 @@ Para instalarla manualmente, elige la variante de tu motor y descarga el ZIP de 
 
 | Tu proyecto | ZIP de integración u opción del editor |
 |-------------|------------------|
-| Pokémon Essentials **v22** (vanilla) | Selecciona `[PE22] Maker Studio` en Ayuda → Comprobar integración del juego |
+| Pokémon Essentials **v22** (vanilla) | [`PE22.Maker.Studio.zip`](https://github.com/Toskan4134/maker-studio/releases/download/integrations-v1.11.0/PE22.Maker.Studio.v1.11.0.zip) |
 | Pokémon Essentials **v21.1** (vanilla) | [`PE21.1.Maker.Studio.zip`](https://github.com/Toskan4134/maker-studio/releases/download/integrations-v1.11.0/PE21.Maker.Studio.v1.11.0.zip) |
 | Pokémon Essentials **v20.1** (vanilla) | [`PE20.1.Maker.Studio.zip`](https://github.com/Toskan4134/maker-studio/releases/download/integrations-v1.11.0/PE20.Maker.Studio.v1.11.0.zip) |
 | Pokémon Essentials **v19.1** (vanilla) | [`PE19.1.Maker.Studio.zip`](https://github.com/Toskan4134/maker-studio/releases/download/integrations-v1.11.0/PE19.Maker.Studio.v1.11.0.zip) |
 | Pokémon Essentials **v17.1** (vanilla) | [`PE17.1.Maker.Studio.zip`](https://github.com/Toskan4134/maker-studio/releases/download/integrations-v1.11.0/PE17.Maker.Studio.v1.11.0.zip) |
 | La Base de Sky **1.1.x** | [`LBDS1.1.0.Maker.Studio.zip`](https://github.com/Toskan4134/maker-studio/releases/download/integrations-v1.11.0/LBDS1.1.Maker.Studio.v1.11.0.zip) |
 | La Base de Sky **1.2.x** | [`LBDS1.2.0.Maker.Studio.zip`](https://github.com/Toskan4134/maker-studio/releases/download/integrations-v1.11.0/LBDS1.2.Maker.Studio.v1.11.0.zip) |
-| La Base de Sky **1.3.x** | Selecciona `[LBDS1.3] Maker Studio` en Ayuda → Comprobar integración del juego |
+| La Base de Sky **1.3.x** | [`LBDS1.3.Maker.Studio.zip`](https://github.com/Toskan4134/maker-studio/releases/download/integrations-v1.11.0/LBDS1.3.Maker.Studio.v1.11.0.zip) |
 | Pokémon Essentials **BES v5** | [`BES5.Maker.Studio.zip`](https://github.com/Toskan4134/maker-studio/releases/download/integrations-v1.11.0/BES5.Maker.Studio.v1.11.0.zip) |
 
-> **Pokémon Essentials v22 y La Base de Sky 1.3.x** requieren una versión del editor que incluya sus integraciones. Consulta las [publicaciones de integraciones](https://github.com/Toskan4134/maker-studio/releases?q=integrations) para ver los ZIP disponibles para tu versión del editor.
+> **Pokémon Essentials v22 y La Base de Sky 1.3.x** necesitan Maker Studio 1.11.0 o posterior.
 
 > **Nota sobre v19.1, v17.1 y BES v5:** el renderizado de tiles más antiguo de estos motores hace que las sustituciones de paso/prioridad/terreno por tile en un tile normal (no de capa extendida) no afecten a la colisión dentro del juego. Las capas extendidas, los autotiles extra y los tiles cross-tileset funcionan con normalidad.
 
