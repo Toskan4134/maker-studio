@@ -28,7 +28,7 @@ Wand and Magic Eraser use the same **Continuous** option as Fill. Matching compa
 
 When a tool is active you can adjust per-tile properties before painting. These are set in the Tile Properties panel:
 
-- **Opacity**: 0--255 (how transparent the tile appears).
+- **Opacity**: 0–100 % (how transparent the tile appears).
 - **Rotation**: 0--360 degrees.
 - **Hue**: 0--360 (color shift).
 - **Saturation**: 0–100%. At 0%, the tile is grayscale. At 100%, its colors reach their maximum saturation at the same lightness. The starting value reflects the selected tile. Existing tiles and presets keep their previous appearance.
@@ -129,7 +129,7 @@ Click **Presets** in the editor to save the current brush as a named preset, app
 
 To paint more than one tile at a time, click and drag in the Tile Palette to select a rectangular group of tiles. Press Q or W to rotate the stamp counter-clockwise or clockwise — a stamp that contains any autotile is left as-is, since autotiles cannot be rotated. Dragging near the top or bottom edge of the palette auto-scrolls so you can select tiles outside the visible area.
 
-The whole stamp follows your cursor, exactly as the preview shows it. **Clicking places it in one go** — a house, a tree or a doorway. **Holding the button and dragging keeps painting the pattern as you move**: the pattern goes on repeating from where you first clicked, so moving one tile to the right adds one more column of it rather than jumping a whole stamp-width at a time. A floor, a fence or a striped path fills in continuously. Shift+click draws a line the same way.
+The whole stamp follows your cursor, exactly as the preview shows it. **Clicking places it in one go** — a house, a tree or a doorway. **Holding the button and dragging keeps painting the pattern as you move**: the pattern goes on repeating from where you first clicked, so moving one tile to the right adds one more column of it rather than jumping a whole stamp-width at a time. A floor, a fence or a striped path fills in continuously. Holding Shift keeps neighbouring autotiles as they are, as it does with the Brush; to lay a stamp along a straight line, use the Line tool.
 
 **Fill** uses the pattern too: flood-fill an area with a multi-tile selection and the pattern repeats across it, anchored on the tile you clicked. Gaps in the stamp are left untouched.
 

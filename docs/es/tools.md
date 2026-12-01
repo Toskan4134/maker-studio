@@ -28,7 +28,7 @@ Wand y Borrador mágico usan la misma opción **Continuo** que Fill. La comparac
 
 Cuando una herramienta está activa puedes ajustar propiedades por tile antes de pintar. Se configuran en el panel Tile Properties:
 
-- **Opacity**: 0–255 (lo transparente que aparece el tile).
+- **Opacity**: 0–100 % (lo transparente que aparece el tile).
 - **Rotation**: 0–360 grados.
 - **Hue**: 0–360 (desplazamiento de color).
 - **Saturation**: 0–100 %. Al 0 % el tile se ve en escala de grises. Al 100 % sus colores alcanzan la máxima saturación con la misma luminosidad. El valor inicial refleja la saturación del tile seleccionado. Los tiles y presets anteriores conservan su aspecto.
@@ -129,7 +129,7 @@ Haz clic en **Presets** en el editor para guardar el pincel actual como un prese
 
 Para pintar más de un tile a la vez, haz clic y arrastra en la Paleta de tiles para seleccionar un grupo rectangular de tiles. Pulsa Q o W para rotar la estampa en sentido antihorario u horario — una estampa que contenga algún autotile se queda como está, ya que los autotiles no se pueden rotar. Arrastrar cerca del borde superior o inferior de la paleta autodesplaza para seleccionar tiles fuera del área visible.
 
-La estampa entera sigue al cursor, tal como la muestra la vista previa. **Un clic la coloca de una sola vez** — una casa, un árbol o una puerta. **Manteniendo el botón y arrastrando el patrón se sigue pintando conforme mueves el ratón**: el patrón continúa repitiéndose desde donde hiciste el primer clic, así que moverte un tile a la derecha añade una columna más en vez de saltar el ancho entero de la estampa. Un suelo, una valla o un camino a rayas se rellenan de forma continua. Shift+clic dibuja una línea de la misma manera.
+La estampa entera sigue al cursor, tal como la muestra la vista previa. **Un clic la coloca de una sola vez** — una casa, un árbol o una puerta. **Manteniendo el botón y arrastrando el patrón se sigue pintando conforme mueves el ratón**: el patrón continúa repitiéndose desde donde hiciste el primer clic, así que moverte un tile a la derecha añade una columna más en vez de saltar el ancho entero de la estampa. Un suelo, una valla o un camino a rayas se rellenan de forma continua. Mantener Shift conserva la forma de los autotiles vecinos, igual que con el Brush; para colocar una estampa a lo largo de una línea recta, usa la herramienta Línea.
 
 **Fill** también usa el patrón: rellena un área con una selección multi-tile y el patrón se repite por toda ella, anclado en el tile donde hiciste clic. Los huecos de la estampa se dejan intactos.
 
