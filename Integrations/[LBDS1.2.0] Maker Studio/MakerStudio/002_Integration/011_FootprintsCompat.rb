@@ -21,19 +21,25 @@
 if defined?(FootprintsSettings) && Sprite_Character.method_defined?(:update_footsteps_aux)
   class Game_Map
     def ms_footprint_ground_terrain_tag(x, y)
+      # After a transfer the sprite's old_x/old_y belong to the previous map.
+      return terrain_tag(x, y) unless valid?(x, y)
       cap = MakerStudio.cell_ground_cap(self, x, y)
       return terrain_tag(x, y) if cap < 0
+      ext_data = MakerStudio.get_extended_data_for(@map_id)
       if cap < MakerStudio::NATIVE_LAYERS
         layer = cap
         tile_id = @map.data[x, y, layer]
-        ext_data = MakerStudio.get_extended_data_for(@map_id)
         props = ext_data && ext_data["nativeProperties"]
         tile_data = props && (props[layer] || {})["#{x},#{y}"]
       else
         layer = cap - MakerStudio::NATIVE_LAYERS
-        tile_data = MakerStudio.get_extended_tile(layer, x, y)
+        # Connected-map sprites can update while another map is current.
+        layers = ext_data && ext_data["layers"]
+        ground = layers && layers.find { |entry| entry["visible"] && entry["id"].to_i == layer }
+        tile_data = ground && (ground["tiles"] || {})["#{x},#{y}"]
         tile_id = tile_data && tile_data["tile_id"].to_i
       end
+      return GameData::TerrainTag.try_get(0) if tile_id.nil?
       if tile_data && tile_data["autotile_name"]
         tag = tile_data["terrain_tag"]
         resolved = resolve_extra_autotile_data(tile_data)
