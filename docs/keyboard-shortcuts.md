@@ -167,7 +167,7 @@ The **Pan (Hold)** key is reassignable. The map canvas uses the base key of the 
 | Key | Action |
 |-----|--------|
 | Space (hold) + drag | Pan |
-| Middle-click drag | Pan |
+| Middle-click drag | Pan (the scroll wheel does nothing while the middle button is held) |
 | Scroll wheel | Pan viewport |
 | Shift + scroll | Pan horizontally |
 | Ctrl + scroll | Zoom |
