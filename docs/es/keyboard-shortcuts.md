@@ -224,6 +224,8 @@ de abajo.
 
 Usa el atajo configurado para **Guardar**, **Ctrl+S** por defecto, para aplicar cambios en el editor activo de XP, Animaciones, Eventos comunes o tilesets.
 
+Pulsa **Renombrar**, **F2** por defecto, para renombrar el interruptor, la variable o el tileset seleccionado, o para saltar al campo de nombre de la animación, el evento común o el registro de XP seleccionado. Funciona en cualquier parte de la ventana de la Base de datos.
+
 Con una pestaña enfocada, pulsa **Alt+Shift+←** o **Alt+Shift+→** para moverla una posición. Estos controles son fijos.
 
 En las listas de Actores, Clases, Habilidades, Sellos, Armas, Armaduras, Enemigos, Tropas y Estados, **F4** y **F5** son controles fijos para seleccionar el registro anterior o siguiente con el foco en la lista. En Windows, WebView2 puede interceptar F5 antes de que llegue a la lista. Si ocurre, haz clic en el registro para seleccionarlo. Con el foco en la lista funcionan los atajos configurados para Copiar, Cortar, Pegar, Duplicar y Eliminar. Deshacer y Rehacer, **Ctrl+Z** y **Ctrl+Y** de forma predeterminada, funcionan también en los formularios de las pestañas de XP, incluido Sistema. El buscador y el editor de comandos de evento conservan sus propios atajos.

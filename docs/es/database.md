@@ -11,6 +11,8 @@ Pestañas:
 
 Al cerrar y volver a abrir la ventana vuelves a la pestaña en la que estabas, con la misma entrada seleccionada en cada pestaña (hasta que cierres la app). En la pestaña Tilesets, un tileset que modificaste y aplicaste o guardaste también se reabre en la posición de scroll en la que estaba al aplicarlo o guardarlo; uno que solo miraste empieza arriba del todo.
 
+Todas las pestañas terminan en la misma barra inferior: la ayuda de atajos y deshacer/rehacer a la izquierda, y **Aplicar** a la derecha en las pestañas que guardan bajo demanda.
+
 > Usa **Aplicar** o el atajo configurado para **Guardar** (**Ctrl+S** por defecto) para aplicar cambios en las pestañas estándar de XP, Animaciones, Eventos comunes o el editor de tilesets. Cambiar de pestaña o cerrar la ventana con cambios sin guardar te pide confirmar primero — y en la pestaña Tilesets, cambiar de tileset también. Cada guardado respalda el `.rxdata` original en una carpeta `map-backups` junto a él.
 
 ## Editar registros de RPG Maker XP
@@ -79,7 +81,8 @@ usar muchos tilesets pequeños en un mismo mapa apenas cuesta nada.
 **Switches** y **Variables** admiten la misma idea para un solo nombre: clic derecho en una entrada
 para **Copiar nombre** / **Cortar nombre** / **Pegar nombre** / **Duplicar nombre**. Como el nombre
 de un switch y el de una variable son el mismo tipo de dato por debajo, un nombre copiado (o cortado,
-o duplicado) en Switches se puede pegar en Variables (y al revés).
+o duplicado) en Switches se puede pegar en Variables (y al revés). Renombrar, pegar, cortar, añadir entradas y **Cambiar máximo** se pueden
+deshacer y rehacer con los botones de abajo a la izquierda o con los atajos configurados de **Deshacer** / **Rehacer**.
 
 **Atajos de teclado y deshacer**: haz clic en una fila para dar el foco de teclado a su lista, luego
 **Ctrl+C** / **Ctrl+X** / **Ctrl+V** / **Ctrl+J** copian, cortan, pegan y duplican igual que el menú

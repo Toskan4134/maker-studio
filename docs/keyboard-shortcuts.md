@@ -223,6 +223,8 @@ history from the command list below it.
 
 Use the configured **Save** shortcut, **Ctrl+S** by default, to apply changes in the active XP, Animations, Common Events, or Tileset editor.
 
+Press **Rename**, **F2** by default, to rename the selected switch, variable or tileset, or to jump to the name field of the selected animation, common event or XP record. It works anywhere in the Database window.
+
 With a tab focused, press **Alt+Shift+Left** or **Alt+Shift+Right** to move it one position. These controls are fixed.
 
 In the Actors, Classes, Skills, Items, Weapons, Armors, Enemies, Troops, and States lists, **F4** and **F5** are fixed controls for the previous and next record while a record list has focus. On Windows, WebView2 can intercept F5 before it reaches the focused list. Click a record to select it if that happens. The configured Copy, Cut, Paste, Duplicate, and Delete shortcuts work while the list has focus. The Undo and Redo shortcuts, **Ctrl+Z** and **Ctrl+Y** by default, also work in the form fields of the XP database tabs, including System. Search and the event command editor keep their own shortcuts.

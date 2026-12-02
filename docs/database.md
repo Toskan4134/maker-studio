@@ -11,6 +11,8 @@ Tabs:
 
 Closing and reopening the window brings you back to the tab you were on, with the same entry selected in each tab (until you close the app). In the Tilesets tab, a tileset you changed and applied or saved also reopens scrolled to where it was when you applied or saved it; one you only looked at starts at the top.
 
+Every tab ends in the same bottom bar: shortcut help and undo/redo on the left, and **Apply** on the right in tabs that save on demand.
+
 > Use **Apply** or the configured **Save** shortcut (**Ctrl+S** by default) to apply changes in the standard XP tabs, Animations, Common Events, or the Tileset editor. Switching tabs or closing the window while you have unsaved changes asks you to confirm first — and in the Tilesets tab, so does switching to a different tileset. Every save backs up the original `.rxdata` to a `map-backups` folder beside it.
 
 ## Editing RPG Maker XP records
@@ -73,7 +75,9 @@ costs almost nothing.
 **Switches** and **Variables** support the same idea for a single name: right-click an entry for
 **Copy Name** / **Cut Name** / **Paste Name** / **Duplicate Name**. Since a switch's name and a
 variable's name are the same kind of thing under the hood, a name copied (or cut, or duplicated) from
-Switches can be pasted into Variables (and back).
+Switches can be pasted into Variables (and back). Renaming, pasting, cutting, adding entries and
+**Change Maximum** can all be undone and redone with the buttons at the bottom left or the configured
+**Undo** / **Redo** shortcuts.
 
 **Keyboard shortcuts and undo**: click a row to give its list keyboard focus, then **Ctrl+C** /
 **Ctrl+X** / **Ctrl+V** / **Ctrl+J** copy, cut, paste, and duplicate the same way as the right-click

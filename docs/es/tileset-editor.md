@@ -99,7 +99,7 @@ Así puedes traducir un nombre por defecto (por ejemplo renombrar "Grass" a "Hie
 
 El interruptor de **Autotiles** está activado por defecto y muestra los autotiles de todo el proyecto. Desactívalo para ver los autotiles nativos del tileset seleccionado. Maker Studio recuerda esta elección por proyecto en este equipo. Puedes pintar en una capa nativa si el gráfico está asignado al tileset del mapa. Al cambiar de mapa se borra la selección del autotile.
 
-Con la agrupación desactivada, abre **Base de datos → Tilesets**, selecciona un tileset y pulsa **Autotiles**. También puedes abrir esa vista directamente con **Editar propiedades** en el menú contextual de la paleta. En **Modo**, pulsa **Reemplazar gráfico del autotile** y luego elige una ranura en la cuadrícula para asignar, reemplazar o quitar su gráfico. Edita sus propiedades y pulsa **Aplicar** o **Guardar**. Reemplazar o vaciar una ranura afecta a las casillas que ya la usan. Reactiva la agrupación para recuperar la entrada virtual **Autotiles**.
+Con la agrupación desactivada, abre **Base de datos → Tilesets**, selecciona un tileset y pulsa **Autotiles**. También puedes abrir esa vista directamente con **Editar propiedades** en el menú contextual de la paleta. En **Modo**, pulsa **Reemplazar gráfico del autotile** y luego elige una ranura en la cuadrícula para asignar, reemplazar o quitar su gráfico. Edita sus propiedades y pulsa **Aplicar**. Reemplazar o vaciar una ranura afecta a las casillas que ya la usan. Reactiva la agrupación para recuperar la entrada virtual **Autotiles**.
 
 Con la agrupación activada, selecciona la entrada virtual **Autotiles** (mostrada como `000: Autotiles` al principio de la lista) o pulsa **Autotiles** desde un tileset normal. Esto abre una cuadrícula dedicada de cada autotile (ranuras nativas + autotiles extra con nombre). Editar una propiedad para un autotile la aplica a los 48 tiles de patrón de ese autotile a la vez.
 
@@ -113,10 +113,9 @@ archivos que añadas o cambies ahí se detectan automáticamente; no hace falta 
 
 ## Guardar
 
-El editor tiene dos botones:
+Pulsa **Aplicar**, abajo a la derecha, para escribir tus cambios en `Tilesets.rxdata`. El editor sigue abierto, así puedes seguir ajustando propiedades. **Aplicar** está gris cuando no hay nada que guardar. El atajo **Guardar** también aplica los cambios (Ctrl+S o Comando+S por defecto). Consulta [Atajos de teclado](keyboard-shortcuts.md#editor-de-propiedades-de-tileset).
 
-- **Aplicar** — escribe tus cambios en `Tilesets.rxdata` y **deja el editor abierto**, así puedes seguir ajustando propiedades. Está gris cuando no hay nada que guardar. El atajo **Guardar** también aplica los cambios (Ctrl+S o Comando+S por defecto). Consulta [Atajos de teclado](keyboard-shortcuts.md#editor-de-propiedades-de-tileset).
-- **Guardar** — escribe tus cambios y **cierra** la ventana de la Database, igual que el OK del Editor de eventos.
+Los botones de deshacer y rehacer, junto a la ayuda de atajos abajo a la izquierda, deshacen crear, eliminar o pegar un tileset.
 
 Se crea una copia de seguridad del archivo original automáticamente en el primer guardado. Si cierras con cambios sin guardar, se te preguntará si guardar, descartar o cancelar.
 
