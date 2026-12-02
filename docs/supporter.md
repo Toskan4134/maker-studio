@@ -20,7 +20,7 @@ Supporter includes the following features. You can also use them during the free
 | **Project favorites** | Star projects on the welcome screen and drag them to reorder the list. Open them from Windows Start or the taskbar, the Linux app menu, or the macOS Dock. |
 | **Welcome screen** | Choose a background image and adjust its dimming and blur. |
 | **Window icon** | Choose a built-in icon or use your own image. |
-| **Title bar color (Windows)** | Match the window title bar to your active theme. |
+| **Customizable title bar** | Colour the title bar with your theme and reveal its pattern under the mouse. |
 | **MCP server** | Connect Codex, Claude Code or another compatible local assistant so it can read and edit your project. The Supporter tab can copy a setup command or JSON configuration. |
 
 Map and event editing are part of the editor. The Supporter title, badges and Discord role require a Supporter license.

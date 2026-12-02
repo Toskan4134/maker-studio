@@ -249,7 +249,7 @@ Features such as connecting an AI client through the MCP server need a licence. 
 has the activation box: paste your **License key** and press **Activate**, or use **Start 7-day free
 trial** / **Buy lifetime license**. Below it, **What you get as a supporter** lists every feature with
 its description and access state. Free Trial and Supporter include all common features, including MCP,
-window icon, coloured title bar, welcome screen personalization and Favorite projects. Supporter also
+window icon, customizable title bar, welcome screen personalization and Favorite projects. Supporter also
 includes the Supporter title and badges, the Discord badge and the Discord role. Supporter may
 receive selected new features before they become available to everyone.
 
@@ -291,9 +291,10 @@ when their content exceeds the available height.
 - **Window icon** — pick one of the variants (Maker Studio, in your theme's accent colours, then Gold,
   Emerald, Sapphire, Ruby, Amethyst, Frost), or **Choose image** to use any picture of your own;
   **Reset** goes back to the standard icon. It changes the icon of the window and the taskbar at once, and the welcome screen shows it too.
-- **Coloured title bar** — **Colour the title bar with the theme** (Windows 11) makes the window's
-  own title bar take the panel colour of your current theme and follow it when you switch themes or
-  light/dark mode.
+- **Customizable title bar** — two options for the Maker Studio title bar. **Colour the title bar
+  with the theme** makes it follow your current theme and your colour edits; without it the bar keeps
+  the standard colours. **Reveal the title bar pattern under the mouse** shows the checker pattern
+  around the pointer while it is over the bar.
 - **Supporter title and badges** — adds Supporter to the Maker Studio window title and welcome screen,
   and shows a badge on the welcome screen and About dialog.
 - **Favorite projects** — star projects from the personalized welcome screen, drag them by the six-dot
