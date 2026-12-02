@@ -71,6 +71,11 @@ el portapapeles. Pegar un tileset lleva todo consigo: su gráfico, los nombres d
 niebla/fondo de batalla, y sus datos completos de paso/prioridad/etiqueta de terreno (ver [Editor de
 tilesets](tileset-editor.md)).
 
+Un gráfico de tileset admite como máximo **32384 tiles** (por ejemplo 256×129536 px), el máximo que
+pueden direccionar los IDs de tile de RPG Maker XP; las imágenes más grandes se rechazan. Un tileset
+muy grande tarda más en cargar y ocupa más memoria de vídeo, tanto en el editor como en el juego;
+usar muchos tilesets pequeños en un mismo mapa apenas cuesta nada.
+
 **Switches** y **Variables** admiten la misma idea para un solo nombre: clic derecho en una entrada
 para **Copiar nombre** / **Cortar nombre** / **Pegar nombre** / **Duplicar nombre**. Como el nombre
 de un switch y el de una variable son el mismo tipo de dato por debajo, un nombre copiado (o cortado,

@@ -65,6 +65,11 @@ One copy can be pasted as many times as you like — copying again replaces what
 Pasting a tileset carries everything: its graphic, autotile names, panorama/fog/battleback, and its
 full passage/priority/terrain tag data (see [Tileset Editor](tileset-editor.md)).
 
+A tileset graphic can hold at most **32384 tiles** (for example 256×129536 px) — the most RPG Maker
+XP tile IDs can address — and bigger images are rejected. A very large tileset takes longer to load
+and uses more video memory, both in the editor and in game; using many smaller tilesets on one map
+costs almost nothing.
+
 **Switches** and **Variables** support the same idea for a single name: right-click an entry for
 **Copy Name** / **Cut Name** / **Paste Name** / **Duplicate Name**. Since a switch's name and a
 variable's name are the same kind of thing under the hood, a name copied (or cut, or duplicated) from
