@@ -163,8 +163,9 @@ Bottom-right panel. Shows a scaled view of the entire map (all native + extended
 
 ## Settings (Help → Settings…)
 
-Editor-wide preferences, separate from anything stored in your project. They are split across four
-tabs: **Editor** (how the Maker Studio window itself opens), **Appearance** (theme and colours),
+Editor-wide preferences, separate from anything stored in your project. They are split across five
+tabs: **Editor** (the map canvas, Git and Discord), **Window** (how the Maker Studio window itself
+opens), **Appearance** (theme and colours),
 **Game** (where the game window opens), and **Supporter** (your licence and the extras it unlocks).
 
 Changes are only kept when you press **Save**. If you close the dialog with unsaved changes — Cancel,
@@ -178,6 +179,18 @@ changing your mind costs nothing.
 **Dim** is on. Choose 0–100% (default 40%). The active layer keeps its usual opacity, and the
 preference applies as soon as you save it.
 
+**Show my activity in Discord** — on by default. While it is on and the Discord app is running, your
+Discord status shows the project and the map you have open. This activity is available during the Free
+Trial; a [Supporter licence](#supporter-tab) adds a small badge. This replaces the *Discord Rich
+Presence* example mod; if you had it installed, disable it, as the two overwrite each other.
+
+### Window tab
+
+**Maker Studio title bar** — for desktops whose panel already shows the active window's title and
+buttons, so you don't get two bars. **Don't hide** (the default) keeps it. **Hide when maximized**
+hides it while the window is maximized. **Always hide** removes it and lets the system draw its own
+title bar instead.
+
 **Window size at startup** — leave it at the default (1400 × 900, centred), remember the size and
 position from last time, always open maximized or fullscreen, or give it an exact size.
 
@@ -188,12 +201,7 @@ it was launched from instead of opening off in the dark.
 
 A specific size can't go below **1280 × 720** — that's the smallest the window can be.
 
-Both apply the next time Maker Studio starts.
-
-**Show my activity in Discord** — on by default. While it is on and the Discord app is running, your
-Discord status shows the project and the map you have open. This activity is available during the Free
-Trial; a [Supporter licence](#supporter-tab) adds a small badge. This replaces the *Discord Rich
-Presence* example mod; if you had it installed, disable it, as the two overwrite each other.
+All three apply the next time Maker Studio starts.
 
 ### Appearance tab
 
@@ -291,9 +299,9 @@ when their content exceeds the available height.
 - **Window icon** — pick one of the variants (Maker Studio, in your theme's accent colours, then Gold,
   Emerald, Sapphire, Ruby, Amethyst, Frost), or **Choose image** to use any picture of your own;
   **Reset** goes back to the standard icon. It changes the icon of the window and the taskbar at once, and the welcome screen shows it too.
-- **Customizable title bar** — two options for the Maker Studio title bar. **Colour the title bar
-  with the theme** makes it follow your current theme and your colour edits; without it the bar keeps
-  the standard colours. **Reveal the title bar pattern under the mouse** shows the checker pattern
+- **Customizable title bar** — two options for the Maker Studio title bar. **Apply the current
+  theme to the title bar** makes it follow your current theme's colours, font and your colour edits;
+  without it the bar keeps the standard colours and font. **Reveal the title bar pattern under the mouse** shows the checker pattern
   around the pointer while it is over the bar.
 - **Supporter title and badges** — adds Supporter to the Maker Studio window title and welcome screen,
   and shows a badge on the welcome screen and About dialog.

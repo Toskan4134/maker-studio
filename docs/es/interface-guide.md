@@ -163,8 +163,9 @@ Panel inferior derecho. Muestra una vista a escala de todo el mapa (todas las ca
 
 ## Ajustes (Ayuda → Ajustes…)
 
-Preferencias del editor, aparte de todo lo que se guarda en tu proyecto. Están repartidas en cuatro
-pestañas: **Editor** (cómo se abre la ventana de Maker Studio), **Apariencia** (tema y colores),
+Preferencias del editor, aparte de todo lo que se guarda en tu proyecto. Están repartidas en cinco
+pestañas: **Editor** (el lienzo del mapa, Git y Discord), **Ventana** (cómo se abre la ventana de
+Maker Studio), **Apariencia** (tema y colores),
 **Juego** (dónde se abre la ventana del juego) y **Supporter** (tu licencia y los extras que desbloquea).
 
 Los cambios solo se conservan si pulsas **Guardar**. Si cierras el diálogo con cambios sin guardar
@@ -178,6 +179,19 @@ así que probar un tema y cambiar de idea no cuesta nada.
 inactivas con **Atenuar capas** activado. Puedes elegir entre 0 % y 100 % (40 % por defecto).
 La capa activa conserva su opacidad habitual y el ajuste se aplica al guardar.
 
+**Mostrar mi actividad en Discord** — activado por defecto. Mientras esté activado y la aplicación de
+Discord está abierta, tu estado de Discord muestra el proyecto y el mapa que tengas abiertos. Con una
+[licencia de Supporter](#pestaña-supporter) lleva además una pequeña insignia. La actividad también
+está disponible durante la prueba gratuita. Sustituye al mod de ejemplo *Discord Rich Presence*; si lo
+tenías instalado, desactívalo, porque los dos se sobrescriben entre sí.
+
+### Pestaña Ventana
+
+**Barra de título de Maker Studio** — para escritorios cuyo panel ya muestra el título y los botones
+de la ventana activa, para no tener dos barras. **No ocultar** (por defecto) la mantiene. **Ocultar al
+maximizar** la oculta mientras la ventana está maximizada. **Ocultar siempre** la quita y deja que el
+sistema dibuje su propia barra de título.
+
 **Tamaño de la ventana al arrancar** — déjalo en el valor por defecto (1400 × 900, centrada), recuerda
 el tamaño y la posición de la última vez, ábrela siempre maximizada o en pantalla completa, o dale un
 tamaño exacto.
@@ -189,13 +203,7 @@ que se lance en vez de aparecer en una pantalla que no existe.
 
 Un tamaño concreto no puede bajar de **1280 × 720**, que es lo mínimo que mide la ventana.
 
-Ambos se aplican la próxima vez que arranque Maker Studio.
-
-**Mostrar mi actividad en Discord** — activado por defecto. Mientras esté activado y la aplicación de
-Discord está abierta, tu estado de Discord muestra el proyecto y el mapa que tengas abiertos. Con una
-[licencia de Supporter](#pestaña-supporter) lleva además una pequeña insignia. La actividad también
-está disponible durante la prueba gratuita. Sustituye al mod de ejemplo *Discord Rich Presence*; si lo
-tenías instalado, desactívalo, porque los dos se sobrescriben entre sí.
+Los tres ajustes se aplican la próxima vez que arranque Maker Studio.
 
 ### Pestaña Apariencia
 
@@ -301,9 +309,9 @@ supera el alto disponible.
   tema, y después Oro, Esmeralda, Zafiro, Rubí, Amatista y Escarcha), o **Elegir imagen** para
   usar cualquier imagen tuya; **Restablecer** vuelve al icono normal. Cambia a la vez el icono de la ventana y el de la barra de tareas, y la pantalla de inicio
   también lo muestra.
-- **Barra de título coloreada** — **Colorear la barra de título con el tema** (Windows 11) hace que la
-  barra de título de la ventana tome el color de los paneles de tu tema y lo siga al cambiar de tema o
-  de modo claro/oscuro.
+- **Barra de título coloreada** — **Aplicar el tema actual a la barra de título** hace que la
+  barra de título tome los colores y la fuente de tu tema y los siga al cambiar de tema o de modo
+  claro/oscuro; sin ella, la barra mantiene los colores y la fuente estándar.
 - **Título e insignias Supporter** — añade Supporter al título de la ventana de Maker Studio y a la
   pantalla de inicio, y muestra una insignia en la pantalla de inicio y en el cuadro Acerca de.
 - **Proyectos favoritos** — marca proyectos en la pantalla de inicio con una estrella, arrástralos
