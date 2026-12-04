@@ -2,6 +2,22 @@
 
 Cambios de cara al usuario en la app de Maker Studio y su plugin del lado del juego.
 
+## v1.11.1
+
+Una versión de corrección: los tilesets enormes se dibujan tan rápido como los pequeños, desaparece un cierre en Linux al desplazarse por los tilesets, los eventos copiados se pegan tras cambiar de mapa y Maker Studio dibuja su propia barra de título, que puedes ocultar en escritorios que ya muestran una.
+
+### Novedades
+- 🪟 **Barra de título de Maker Studio** — Windows y Linux tienen una barra de título dibujada por Maker Studio, que elimina la barra duplicada en algunos escritorios Wayland. **Ayuda → Ajustes → Ventana** elige si mantenerla, ocultarla al maximizar o usar siempre la barra de título del sistema.
+- 🎨 **Barra de título personalizable** (Supporter) — sustituye al color de la barra de título: **Aplicar el tema actual a la barra de título** hace que siga los colores y la fuente de tu tema, y **Mostrar el patrón de la barra de título bajo el ratón** enseña su patrón de cuadros al pasar el ratón.
+- 📚 **Una barra inferior para todas las pestañas de la Base de datos** — la ayuda de atajos, deshacer/rehacer y **Aplicar** están en la misma barra en todas las pestañas. Interruptores y Variables se pueden deshacer y rehacer, también al renombrar, y **F2** renombra la entrada seleccionada en cualquier pestaña.
+
+### Correcciones
+- 🧱 **Los tilesets enormes se dibujan rápido** — los tilesets muy grandes se dibujan por franjas, así que cualquier tileset que RPG Maker XP pueda direccionar se redibuja tan rápido como uno pequeño. El límite es el máximo de RPG Maker XP, 32384 tiles, y desaparece el aviso de tileset grande.
+- 🐧 **Sin cierres al recorrer los tilesets en Linux** — girar la rueda del ratón sobre la paleta de tiles ya no cierra el editor.
+- 📋 **Los eventos copiados se pegan tras cambiar de mapa.**
+- 🖱️ **La rueda del ratón se ignora mientras desplazas con el botón central**, así que ya no desplaza ni hace zoom en mitad del arrastre.
+- 🗂️ **El botón de controles de la Base de datos se queda a la derecha** de la barra de pestañas.
+
 ## v1.11.0
 
 Maker Studio 1.11.0 añade sellos reutilizables de varias capas, imágenes de referencia y mapas vecinos en el lienzo, editores para toda la base de datos de RPG Maker XP con prueba de batalla, las herramientas Línea y Elipse, copiar y pegar por capas y un diálogo de Git rediseñado que resuelve conflictos de fusión. También añade integraciones para Pokémon Essentials v22 y La Base de Sky 1.3.

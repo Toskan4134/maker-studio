@@ -5,6 +5,22 @@ releases: see [GitHub Releases](https://github.com/Toskan4134/maker-studio/relea
 
 User guides and mod API reference: https://makerstudio.toskan.es/
 
+## v1.11.1
+
+A fix release: huge tilesets draw as fast as small ones, a crash on Linux when scrolling through tilesets is gone, copied events paste after switching maps, and Maker Studio draws its own title bar, which you can hide on desktops that already show one.
+
+### Additions
+- 🪟 **Maker Studio title bar** — Windows and Linux get a title bar drawn by Maker Studio, which removes the doubled bar on some Wayland desktops. **Help → Settings → Window** chooses whether to keep it, hide it while maximized or always use the system's title bar instead.
+- 🎨 **Customizable title bar** (Supporter) — replaces the title bar colour: **Apply the current theme to the title bar** makes it follow your theme's colours and font, and **Reveal the title bar pattern under the mouse** shows its checker pattern on hover.
+- 📚 **One footer for every Database tab** — shortcut help, undo/redo and **Apply** sit in the same bar on every tab. Switches and Variables get undo and redo, including renames, and **F2** renames the selected entry in any tab.
+
+### Fixes
+- 🧱 **Huge tilesets draw quickly** — very large tilesets are drawn in strips, so any tileset RPG Maker XP can address redraws as fast as a small one. The limit is the RPG Maker XP maximum of 32384 tiles, and the large tileset warning is gone.
+- 🐧 **No crash when scrolling through tilesets on Linux** — turning the mouse wheel over the tileset palette no longer crashes the editor.
+- 📋 **Copied events paste after switching maps.**
+- 🖱️ **The mouse wheel is ignored while you pan with the middle button**, so it no longer scrolls or zooms in the middle of a pan.
+- 🗂️ **The Database controls button stays at the right end** of the tab bar.
+
 ## v1.11.0
 
 Maker Studio 1.11.0 adds reusable multi-layer stamps, reference images and neighbor maps on the canvas, editors for the whole RPG Maker XP database with Battle Test, Line and Ellipse tools, layer-aware copy and paste, and a redesigned Git dialog that resolves merge conflicts. It also adds integration builds for Pokémon Essentials v22 and La Base de Sky 1.3.
