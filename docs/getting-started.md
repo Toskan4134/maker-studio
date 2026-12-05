@@ -62,7 +62,7 @@ For a manual installation, choose the build that matches your engine. The ZIP mu
 Then:
 
 1. Unzip the download.
-2. Copy the **`MakerStudio`** folder from inside it into your game's **`Plugins/`** directory, so the final path is `<your game>/Plugins/MakerStudio/`. Don't rename the folder — the editor reads project mods, config, and stats from `Plugins/MakerStudio/003_Editor/`.
+2. Copy the **`MakerStudio`** folder from inside it into your game's **`Plugins/`** directory, so the final path is `<your game>/Plugins/MakerStudio/`. Don't rename the folder — the editor reads project mods from `Plugins/MakerStudio/003_Editor/Mods/`. Its other project files (config, stats, presets) live in `.maker-studio/` at the game root.
 3. **BES v5 and Essentials v17.1 only:** those engines have no `Plugins/` auto-loader, so instead of copying a folder you paste a single merged `.rb` into the RPG Maker XP Script Editor (in the slot above `Main`) — follow the `README.md` inside the zip.
 
 Each zip also ships its own `README.md` with engine-specific notes, in case anything differs on your setup.
@@ -79,7 +79,7 @@ The plugin ships alongside the editor, so a project can end up running an older 
 
 The editor checks the integration when you open a project. If it is older than the app, it offers three choices:
 
-- **Update Now** — downloads the matching integration and replaces the plugin files for you. Your `003_Editor/` folder (project mods, config, stats, and the portable editor if you keep one there) is left untouched. Restart the game afterwards.
+- **Update Now** — downloads the matching integration and replaces the plugin files for you. Your `003_Editor/` folder (project mods and the portable editor if you keep one there) is left untouched. Restart the game afterwards.
 - **Download Manually** — opens the release page so you can copy the folder in yourself.
 - **Later** — dismisses it for this project until the next editor update.
 

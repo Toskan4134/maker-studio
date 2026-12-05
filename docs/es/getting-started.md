@@ -62,7 +62,7 @@ Para instalarla manualmente, elige la variante de tu motor y descarga el ZIP de 
 Después:
 
 1. Descomprime el zip.
-2. Copia la carpeta **`MakerStudio`** de su interior a la carpeta **`Plugins/`** de tu juego, de modo que la ruta final sea `<tu juego>/Plugins/MakerStudio/`. No renombres la carpeta — el editor lee los mods de proyecto, la configuración y las estadísticas desde `Plugins/MakerStudio/003_Editor/`.
+2. Copia la carpeta **`MakerStudio`** de su interior a la carpeta **`Plugins/`** de tu juego, de modo que la ruta final sea `<tu juego>/Plugins/MakerStudio/`. No renombres la carpeta — el editor lee los mods de proyecto desde `Plugins/MakerStudio/003_Editor/Mods/`. El resto de sus archivos de proyecto (configuración, estadísticas, presets) están en `.maker-studio/`, en la raíz del juego.
 3. **Solo BES v5 y Essentials v17.1:** esos motores no tienen autocarga de `Plugins/`, así que en vez de copiar una carpeta se pega un único `.rb` combinado en el Editor de Scripts de RPG Maker XP (en el hueco encima de `Main`) — sigue el `README.md` que va dentro del zip.
 
 Cada zip incluye además su propio `README.md` con notas específicas del motor, por si algo difiere en tu instalación.
@@ -79,7 +79,7 @@ El plugin se publica junto al editor, así que un proyecto puede acabar con uno 
 
 El editor lo comprueba por ti. Cuando abres un proyecto cuyo `Plugins/MakerStudio` es más antiguo que la app, te ofrece tres opciones:
 
-- **Actualizar ahora** — descarga la integración correspondiente y reemplaza los archivos del plugin. Tu carpeta `003_Editor/` (mods del proyecto, configuración, estadísticas y el editor portable si lo guardas ahí) se conserva intacta. Reinicia el juego después.
+- **Actualizar ahora** — descarga la integración correspondiente y reemplaza los archivos del plugin. Tu carpeta `003_Editor/` (mods del proyecto y el editor portable si lo guardas ahí) se conserva intacta. Reinicia el juego después.
 - **Descargar manualmente** — abre la página de la publicación para que copies la carpeta tú mismo.
 - **Más tarde** — lo descarta para este proyecto hasta la próxima actualización del editor.
 
