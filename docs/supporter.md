@@ -32,10 +32,16 @@ Ask the assistant to preview a map with its connected edges and reference images
 [Visit the Maker Studio store](https://store.toskan.es/products/maker-studio/)
 
 1. In Maker Studio, open **Settings → Supporter**.
-2. Choose **Buy lifetime license** to open checkout, or **Start 7-day free trial** to try the licensed features.
-3. After checkout, copy the key from your email. Return to **Settings → Supporter**, paste it into **License key** and select **Activate**.
+2. Choose **Buy lifetime license** or **Start 7-day free trial**. Both open the store.
+   - **Supporter Lifetime**: choose how much to pay (15 € or more) and select **Buy license**. If you have a discount or gift code, open **Have a code?** instead; a gift code needs no card.
+   - **Free trial**: enter your email and select **Email me a key**. Each computer can use one trial.
+3. Copy the key from the email you receive (check your spam folder if it does not arrive within a few minutes). Return to **Settings → Supporter**, paste it into **License key** and select **Activate**.
 
-The Supporter tab shows the active license and which benefits it includes. To move your activation to another computer, use **Deactivate this computer** on the old one, then activate the same key on the new one.
+The Supporter tab shows the active license and which benefits it includes. A lifetime license works on two computers. To move your activation to another computer, use **Deactivate this computer** on the old one, then activate the same key on the new one.
+
+## Find your keys or free a computer
+
+If you lost your key, or can no longer reach a computer that uses it, open [My licenses](https://store.toskan.es/en/licenses/maker-studio/) and enter the email you used to buy or request the trial. You will receive a link, valid for 30 minutes, that shows your keys and the computers activated on each one. Select **Deactivate** next to a computer to free it. Freeing a computer from a trial does not allow another trial on it.
 
 ## Set up the Discord benefits
 

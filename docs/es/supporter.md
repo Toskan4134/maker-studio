@@ -32,10 +32,16 @@ Pide al asistente que previsualice un mapa con sus bordes conectados e imágenes
 [Visita la tienda de Maker Studio](https://store.toskan.es/products/maker-studio/)
 
 1. En Maker Studio, abre **Ajustes → Supporter**.
-2. Selecciona **Comprar licencia de por vida** para abrir la página de compra o **Probar gratis 7 días** para probar las funciones de la licencia.
-3. Tras completar el proceso, copia la clave que recibas por correo. En **Ajustes → Supporter**, pégala en **Clave de licencia** y pulsa **Activar**.
+2. Selecciona **Comprar licencia de por vida** o **Probar gratis 7 días**. Las dos opciones abren la tienda.
+   - **Supporter Lifetime**: elige cuánto pagar (15 € o más) y pulsa **Comprar licencia**. Si tienes un código de descuento o de regalo, abre **¿Tienes un código?**; con un código de regalo no hace falta tarjeta.
+   - **Prueba gratuita**: escribe tu correo y pulsa **Enviarme la clave**. Cada equipo puede usar una prueba.
+3. Copia la clave del correo que recibas (si no llega en unos minutos, revisa la carpeta de spam). En **Ajustes → Supporter**, pégala en **Clave de licencia** y pulsa **Activar**.
 
-La pestaña Supporter muestra la licencia activa y las ventajas que incluye. Para trasladar la activación a otro ordenador, pulsa **Desactivar este equipo** en el antiguo y activa la misma clave en el nuevo.
+La pestaña Supporter muestra la licencia activa y las ventajas que incluye. Una licencia de por vida funciona en dos equipos. Para trasladar la activación a otro ordenador, pulsa **Desactivar este equipo** en el antiguo y activa la misma clave en el nuevo.
+
+## Recuperar tus claves o liberar un equipo
+
+Si has perdido tu clave o ya no tienes acceso a un equipo que la usa, abre [Mis licencias](https://store.toskan.es/licenses/maker-studio/) y escribe el correo con el que compraste o pediste la prueba. Recibirás un enlace, válido durante 30 minutos, que muestra tus claves y los equipos activados en cada una. Pulsa **Desactivar** junto a un equipo para liberarlo. Liberar un equipo de una prueba no permite otra prueba en él.
 
 ## Configurar las ventajas de Discord
 
