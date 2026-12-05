@@ -241,3 +241,9 @@ When you move a selection, the marquee follows the move on Undo / Redo — undoi
 folders for listening — no event needed. Switch between BGM, BGS, ME and SE, search by name, and
 play / pause / stop with volume and pitch. Pitch resamples like the game does: raising it plays the
 clip higher *and* faster.
+
+Subfolders such as `Audio/SE/Cries/` show up as folders you can expand, in the Audio Browser and in
+every audio picker (Play SE, Play BGM, Map Audio…), so you can pick a nested file without browsing for it.
+
+When the same name exists in more than one format (`fog2.ogg` and `fog2.mp3`), each file gets its own
+row with its extension, so you choose exactly which one plays.
