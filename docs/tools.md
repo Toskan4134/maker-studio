@@ -41,6 +41,15 @@ A slider whose value differs from its default shows its label in the accent colo
 
 Rotation and flipping do not apply to autotiles: an autotile picks its pattern from the tiles around it, so a rotated or mirrored one would no longer match the edge it was chosen for. While an autotile is selected the four transform controls are greyed out ("Autotiles cannot be rotated or flipped — their pattern depends on the surrounding tiles"), and the Edit menu items and Q / W keys do nothing.
 
+### Game properties
+
+Below the sliders, **Priority**, **Terrain** and **Passage** override what the Tileset Editor says about the tiles you paint, for those tiles only. Each one starts at **Auto**, which keeps following the tileset, so a later Tileset Editor change still reaches the tile.
+
+- **Priority** and **Terrain**: pick a value from the same lists as the Tileset Editor, including terrain tags and priorities added by mods or named by you.
+- **Passage**: the four arrows and **Bush** / **Counter** each cycle **Auto → On → Off** on their own. A direction set to On blocks movement that way (red); Off opens it (green). Marking only Bush leaves the directions following the tileset. Arrows refer to the tile as you see it, after rotation and flipping.
+
+Click a label to put that property back to Auto. Overrides work with **Apply to Selection**, presets, the lock and the Eyedropper, show up in the collision overlay and the simulator straight away, and need the MakerStudio plugin in-game. The **Tile Info** panel shows the values you will paint: its **Properties** row reads **Default** or **Custom**, and overridden values, arrows and flags are drawn in the accent colour.
+
 ### Lock
 
 The lock button in the Tile Properties panel header (an open or closed padlock icon) controls what happens when you pick a different tile.

@@ -41,6 +41,15 @@ Si un deslizador tiene un valor distinto del predeterminado, su etiqueta aparece
 
 La rotación y el volteo no se aplican a los autotiles: un autotile elige su patrón según los tiles de alrededor, así que uno rotado o reflejado ya no encajaría con el borde para el que se eligió. Mientras hay un autotile seleccionado, los cuatro controles de transformación aparecen atenuados ("Los autotiles no se pueden rotar ni voltear — su patrón depende de los tiles de alrededor"), y las opciones del menú Edit y las teclas Q / W no hacen nada.
 
+### Propiedades de juego
+
+Bajo los deslizadores, **Priority**, **Terrain** y **Passage** sustituyen lo que dice el Tileset Editor para los tiles que pintas, solo para esos tiles. Cada una empieza en **Auto**, que sigue al tileset, así que un cambio posterior en el Tileset Editor sigue llegando al tile.
+
+- **Priority** y **Terrain**: elige un valor de las mismas listas que el Tileset Editor, incluidas las etiquetas de terreno y prioridades que añaden los mods o que has nombrado tú.
+- **Passage**: las cuatro flechas y **Bush** / **Counter** alternan cada una **Auto → Activado → Desactivado** por separado. Una dirección activada bloquea el paso por ese lado (rojo); desactivada lo abre (verde). Marcar solo Bush deja las direcciones siguiendo al tileset. Las flechas se refieren al tile tal como se ve, después de rotarlo y voltearlo.
+
+Haz clic en una etiqueta para devolver esa propiedad a Auto. Las sustituciones funcionan con **Apply to Selection**, los presets, el bloqueo y el cuentagotas, se ven al momento en la capa de colisión y en el simulador, y en el juego necesitan el plugin MakerStudio. El panel **Tile Info** muestra los valores que vas a pintar: su fila **Propiedades** indica **Por defecto** o **Personalizado**, y los valores, flechas y flags cambiados se ven en el color de acento.
+
 ### Bloqueo (Lock)
 
 El botón de bloqueo en la cabecera del panel Tile Properties (un icono de candado abierto o cerrado) controla qué ocurre al elegir un tile distinto.
