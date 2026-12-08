@@ -48,7 +48,7 @@ The keyboard button in the toolbar shows the current simulator assignments, incl
 
 | Action | Key | Description |
 |--------|-----|-------------|
-| Play/Pause | Space | Toggle simulation playback |
+| Play/Pause | K | Toggle simulation playback |
 | Step | . (period) | Advance one frame while paused |
 | Restart | R | Reset to initial state |
 | Close | Esc | Close the simulator |

@@ -332,7 +332,7 @@ Estas acciones usan la selección o la capa activa del panel de capas cuando tie
 
 | Tecla por defecto | Acción |
 |-------------|--------|
-| Espacio | Reproducir o pausar |
+| K | Reproducir o pausar |
 | . | Avanzar un frame |
 | R | Reiniciar |
 | Escape | Cerrar el simulador con **Cerrar diálogo**. Si están abiertos los ajustes del simulador, la primera pulsación cierra los ajustes. |
@@ -358,7 +358,7 @@ En Fragmentos y Mods, **Siguiente pestaña** (Ctrl+Tab) y **Anterior pestaña** 
 | Pantalla de bienvenida | **← / →** cambian de pestaña con el foco en la barra. **Alt+↑ / Alt+↓** mueven el proyecto enfocado en una lista que admite reordenación. |
 | Ajustes de la aplicación | En la lista de funciones de Supporter, **↑ / ↓** recorren las funciones. **Inicio / Fin** van a la primera o la última. |
 | Paleta de tiles | En la búsqueda de tilesets, **↑ / ↓** recorren las opciones, **Enter** elige la resaltada y **Escape** cierra la lista. |
-| Selector de gráficos | En la lista, **↑ / ↓** recorren los gráficos. En la vista previa, **Espacio+arrastrar** desplaza y **Ctrl+rueda** cambia el zoom. |
+| Selector de gráficos | En la lista, **↑ / ↓** recorren los gráficos. En la vista previa, **Espacio+arrastrar** desplaza y **Ctrl+rueda** cambia el zoom. En **Previsualizar animación**, las teclas **Reproducir / pausar** (K) y **Avanzar un fotograma** (.) del simulador reproducen/pausan y avanzan un fotograma, las flechas cambian fila y columna, **R / C / A** animan fila / columna / todos los fotogramas, **1–6** fijan la velocidad y **+ / −** cambian el zoom. |
 | Selector de ubicación | **Espacio+arrastrar**, **Shift+arrastrar** y arrastrar con el botón central desplazan. **Ctrl+rueda** cambia el zoom. |
 | Códigos de texto de eventos | Con las sugerencias abiertas, **↑ / ↓** recorren la lista, **Enter / Tab** insertan la sugerencia y **Escape** cierra la lista. |
 | Campos en línea | En los campos compatibles, **Enter** confirma y **Escape** cancela la edición en curso. |

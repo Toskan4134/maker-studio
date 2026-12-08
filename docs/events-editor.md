@@ -177,6 +177,8 @@ Set the event's visual appearance:
 
 The preview works like the map: **Ctrl+scroll** to zoom toward the cursor, **scroll / Shift+scroll** to pan up-down / left-right, and **middle-drag** or **Space+drag** to pan (the image always stays in view). Click a cell to pick its Row/Col; the **Fit** button resets the view. Handy for lining up cells on large or dense sheets.
 
+On a character sheet, the button at the top-left of the preview opens **Preview animation**: the whole sheet on the left and the current frame enlarged on the right, playing as it moves in-game. Choose what to animate — **Row** (the walk cycle of one direction), **Column** (one frame across every direction) or **All frames** (the whole sheet in order) — and the **Row**, **Column** and **Speed** (move speed 1–6; it starts at the event page's speed). Click a cell on the sheet to start from it. Both views zoom and pan like the map: **Ctrl+scroll** or **+ / −** zoom, the wheel and **Shift+scroll** scroll, **Space+drag** or middle-drag pan, and **Fit** resets. Keys: **K** play/pause and **.** next frame (the simulator's keys), **↑ / ↓** row, **← / →** column, **R / C / A** animate row / column / all frames, **1–6** speed.
+
 Very tall images — a full tileset is hundreds of rows — open **fitted to the width**. When you reopen a tileset graphic with a saved tile selection, the preview starts on that tile block and its neighbours. A vertical bar beside the preview lets you drag through the full sheet; it stays in sync with the wheel, pan and zoom. Without a saved selection, it starts at the top.
 
 #### Using tiles from a tileset as the graphic

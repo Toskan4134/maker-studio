@@ -48,7 +48,7 @@ El botón de teclado de la barra muestra las asignaciones del simulador, incluid
 
 | Acción | Tecla | Descripción |
 |--------|-----|-------------|
-| Play/Pause | Espacio | Alterna la reproducción de la simulación |
+| Play/Pause | K | Alterna la reproducción de la simulación |
 | Step | . (punto) | Avanza un frame mientras está en pausa |
 | Restart | R | Restablece al estado inicial |
 | Close | Esc | Cierra el simulador |

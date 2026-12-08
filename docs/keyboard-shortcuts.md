@@ -330,7 +330,7 @@ These actions use the Layer Panel’s selection or active layer while it has foc
 
 | Default Key | Action |
 |-------------|--------|
-| Space | Play / Pause |
+| K | Play / Pause |
 | . | Step one frame |
 | R | Restart |
 | Escape | Close the simulator via **Close Dialog**. If simulator settings are open, the first press closes settings. |
@@ -356,7 +356,7 @@ In Snippets and Mods, **Next Tab** (Ctrl+Tab) and **Previous Tab** (Ctrl+Shift+T
 | Welcome page | **← / →** switch focused tabs. **Alt+↑ / Alt+↓** reorder a focused project in a reorderable list. |
 | App Settings | In the Supporter feature list, **↑ / ↓** move between features. **Home / End** jump to the first or last feature. |
 | Tile Palette | In the tileset search, **↑ / ↓** move the highlight, **Enter** chooses it, and **Escape** closes the list. |
-| Graphic picker | In the file list, **↑ / ↓** move between graphics. In the preview, **Space+drag** pans and **Ctrl+scroll** zooms. |
+| Graphic picker | In the file list, **↑ / ↓** move between graphics. In the preview, **Space+drag** pans and **Ctrl+scroll** zooms. In **Preview animation**, the simulator's **Play / Pause** (K) and **Step One Frame** (.) keys play/pause and step a frame, the arrows change row and column, **R / C / A** animate row / column / all frames, **1–6** set the speed, and **+ / −** zoom. |
 | Location picker | **Space+drag**, **Shift+drag**, and dragging with the middle button pan. **Ctrl+scroll** zooms. |
 | Event text codes | With suggestions open, **↑ / ↓** choose a suggestion, **Enter / Tab** insert it, and **Escape** dismisses the list. |
 | Inline fields | Where an inline editor supports these keys, **Enter** commits and **Escape** cancels the current edit. |
