@@ -73,6 +73,7 @@ Ambos grupos funcionan igual:
 - El **icono de ojo del grupo** muestra/oculta todas las capas del grupo a la vez; la opacidad se configura por capa en el popup de edición.
 - El **popup de edición** elige la imagen con el selector de imágenes estándar (vista previa en vivo, favoritos, Examinar) y ofrece por capa **hue**, **opacidad**, **modo de mezcla** (normal/add/subtract), **zoom**, velocidades **scroll X/Y**, **Follow camera** (fija la imagen a la pantalla) y — para capas ancladas al mundo — un deslizador **Parallax** (0–1): `1` se mueve con el mapa, `0.5` es la clásica media velocidad del panorama de RMXP, `0` queda fijo en pantalla.
 - Todo se renderiza en vivo en el lienzo del editor (desplazamiento incluido) y en el juego por el plugin MakerStudio, recortado por mapa para que los mapas conectados no se mezclen.
+- Las imágenes **GIF y WebP animadas** se reproducen en bucle, en el editor y en el juego. En el juego hace falta un motor mkxp-z (Essentials v20+ y La Base de Sky); el RGSS clásico (BES, Essentials v17) no las reproduce. Las imágenes animadas ignoran el **hue**, porque el motor no puede recolorearlas.
 
 **Grupos de capa personalizados**: los mods pueden registrar grupos extra del mismo tipo, cada uno con su propia subcarpeta `Graphics/` y su propia prioridad de dibujo (debajo o encima de los tiles). Aparecen como filas de grupo adicionales en el panel de capas y se guardan dentro del archivo del mapa, así que siguen renderizándose en el juego incluso cuando el mod no está instalado.
 
