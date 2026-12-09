@@ -72,6 +72,7 @@ Both groups work the same way:
 - **+** on the group row adds a layer; each layer gets its own sub-row with edit and delete buttons.
 - The **group eye icon** shows/hides every layer in the group at once; opacity is set per layer in the edit popup.
 - The **edit popup** picks the image with the standard image picker (live preview, favourites, Browse) and offers per-layer **hue**, **opacity**, **blend mode** (normal/add/subtract), **zoom**, **scroll X/Y** speeds, **Follow camera** (lock the image to the screen), and — for world-anchored layers — a **Parallax** slider (0–1): `1` moves with the map, `0.5` is the classic RMXP panorama half-speed, `0` stays fixed on screen.
+- **Presets** in the popup header saves the image and every setting above (opacity included) under a name, and applies a saved one with one click. Each group keeps its own list — fog presets, panorama presets and one list per custom group.
 - Everything is rendered live on the editor canvas (scrolling included) and in-game by the MakerStudio plugin, clipped per map so connected maps don't bleed into each other.
 - **Animated GIF and WebP** images play on a loop, in the editor and in game. In game this needs an mkxp-z engine (Essentials v20+ and La Base de Sky); classic RGSS (BES, Essentials v17) does not play them. Animated images ignore **hue**, because the engine cannot recolour them.
 
