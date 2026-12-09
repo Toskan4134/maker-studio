@@ -137,27 +137,27 @@ lifts that ceiling with a condition *tree*: as many checks as you want, mixed AN
 groups. Boss defeated **or** cheat switch on. Any one of five NPCs talked to. Rival beaten **and**
 not (badge 3 **or** debug mode).
 
-Expand the section and add rows:
+Expand the section and pick a row type from the menu of the green **Add** button at the bottom of a group:
 
 - **Switch** — a switch, **ON** or **OFF**.
 - **Variable** — a variable, **≥** or **<** a value.
 - **Self Switch** — a self switch, **ON** or **OFF**.
 - **Group** — a nested block with its own joiner, up to 4 levels deep.
 
-Every group carries its own joiner in a dropdown: **Match ALL of these** (AND) or **Match ANY of
-these** (OR). Nesting groups is how you write mixed logic — put an ANY group inside the ALL group and
+Every group carries its own joiner, two buttons at its top: **All** (AND — match all of these) or
+**Any** (OR — match any of these). Nesting groups is how you write mixed logic — put an Any group inside the All group and
 you have "this and that and (either of these)". The **x** on a row deletes it; delete the last row and
-the tree is gone again.
+the tree is gone again. When the event editor's left column is narrow, each row shows its type as a
+small caption next to the **x**, with the value controls below, so nothing gets cut off. Hovering a row
+highlights it; hovering its **x** turns the cross red and tints red the row — or the whole group — it
+would delete. Clicking it asks for confirmation first. **ON / OFF** and **≥ / <**
+are button pairs: click the one you want.
 
 The tree is **ANDed on top of** the four checks above. It narrows a page further, it never overrides
 them — so a page can keep using plain Switch 1 for the obvious case and the tree for the awkward part.
 
-While collapsed, the section header shows a plain-language summary of what you built
-(`0005: Boss Defeated ON OR (0003: Door A ON AND 0004: Door B ON)`), so you can confirm the logic
-without expanding anything.
-
-A **Match ANY** group with nothing in it is always false and would silently kill the page, so the
-editor flags it inline. An empty **Match ALL** group is harmless — nothing to fail.
+An **Any** group with nothing in it is always false and would silently kill the page, so the
+editor flags it inline. An empty **All** group is harmless — nothing to fail.
 
 > Advanced Conditions carry the **MS** badge: the tree only takes effect in-game with the MakerStudio
 > plugin installed (see [MS-Exclusive Feature Indicators](interface-guide.md#ms-exclusive-feature-indicators)).
