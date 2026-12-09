@@ -120,7 +120,7 @@ Control when a page becomes active. Every check you tick must pass — they are 
 
 - **Switch 1 / Switch 2**: Require specific switches to be **ON** or **OFF** — the dropdown after the switch name picks which.
 - **Variable**: Compare a game variable against a value (≥).
-- **Self Switch**: Check a self switch (A through Z — A–D are the RPG Maker XP standard; E–Z work at runtime in Pokémon Essentials), again **ON** or **OFF**.
+- **Self Switch**: Check a self switch, again **ON** or **OFF**. A–D are the RPG Maker XP standard. Open the list and choose **Add new** to create your own: just type its name, and the list shows it by that name. Rename or delete it with the buttons on its row, the same way as Terrain Tag and Priority labels in the Tileset Editor. Renaming only changes the label, so events that use it keep working. Self switches your events already use beyond A–D appear on their own.
 
 Switch and variable pickers remember the last entry you used or renamed in the current project and preselect it the next time they open. `↑` / `↓` moves through the filtered list.
 
@@ -141,7 +141,7 @@ Expand the section and add rows:
 
 - **Switch** — a switch, **ON** or **OFF**.
 - **Variable** — a variable, **≥** or **<** a value.
-- **Self Switch** — a self switch letter, **ON** or **OFF**.
+- **Self Switch** — a self switch, **ON** or **OFF**.
 - **Group** — a nested block with its own joiner, up to 4 levels deep.
 
 Every group carries its own joiner in a dropdown: **Match ALL of these** (AND) or **Match ANY of
