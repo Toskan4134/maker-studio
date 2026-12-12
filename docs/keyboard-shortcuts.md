@@ -171,7 +171,7 @@ The **Pan (Hold)** key is reassignable. The map canvas uses the base key of the 
 | Scroll wheel | Pan viewport |
 | Shift + scroll | Pan horizontally |
 | Ctrl + scroll | Zoom |
-| Alt + click | Eyedropper, then switches to Brush (Fill, Rectangle, Ellipse, and Line stay active) |
+| Alt + click | Eyedropper, then switches to Brush (Fill, Rectangle, Ellipse, and Line stay active). The cursor shows the eyedropper while Alt is held. |
 
 ## Tileset Property Editor
 
