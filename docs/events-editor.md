@@ -193,6 +193,10 @@ you have open. Click it and you are picking tiles from that map's own tileset st
 browsing. For any other tileset use **…** (Browse) to reach `Graphics/Tilesets` — any graphic under
 your project's `Graphics/` folder can be picked, whichever field you're filling.
 
+With **Tools → Maker Studio Features** off, the picker works like RPG Maker XP: you
+pick **one tile** of the map's own tileset (only on the event page), **…** (Browse) is disabled in
+the graphic and audio pickers, and favourites from other folders are hidden.
+
 **Sheet Cols / Sheet Rows follow your selection**, so you don't have to think about them: one tile
 becomes a 1x1 sheet (a still sprite), a 3x4 block becomes a 3x4 sheet that animates. You can still
 change them afterwards if you want a different reading of the same tiles.
@@ -210,9 +214,12 @@ no-cycling grass, encounters — while whether you can step there still comes fr
 **Through** only drops the passability; the other properties still apply. A block of several tiles
 stays an ordinary character graphic. The simulator follows the same passability and draw-order rules.
 
-> Tiles-as-graphics need the **MakerStudio plugin** installed in your game (Tools -> Integration).
-> Without it the game draws the whole tileset image — the map still opens and runs, it just ignores
-> the selection.
+**One tile from the Current tileset is saved the RPG Maker XP way** (as the page's tile ID), so it
+works in any game, with or without the plugin, and reopening the picker shows that tile selected.
+
+> A block of several tiles, or tiles from any other tileset, needs the **MakerStudio plugin**
+> installed in your game (Tools -> Integration). Without it the game draws the whole tileset
+> image — the map still opens and runs, it just ignores the selection.
 >
 > If entering a map with an event that uses a tileset tile as its graphic raises
 > `Operation not supported for mega surfaces`, update the Maker Studio integration in **Tools ->
@@ -376,7 +383,7 @@ The same star works everywhere, so a character you favourite on an event's page 
 
 ### Fog and Panorama Commands, and Multiple Layers
 
-Turn off **Tools → Maker Studio Autotiles and Effects** to edit the native event commands. **Change Map Settings** offers the engine's panorama graphic and hue, native fog settings, or battleback graphic. In Pokémon Essentials the battleback selection applies to the next battle. **Change Fog Color Tone** and **Change Fog Opacity** affect the native fog. To edit an existing command created in the other mode, switch back to that mode. Its saved parameters are preserved when you save the event.
+Turn off **Tools → Maker Studio Features** to edit the native event commands. **Change Map Settings** offers the engine's panorama graphic and hue, native fog settings, or battleback graphic. In Pokémon Essentials the battleback selection applies to the next battle. **Change Fog Color Tone** and **Change Fog Opacity** affect the native fog. To edit an existing command created in the other mode, switch back to that mode. Its saved parameters are preserved when you save the event.
 
 With the setting on, fog and panorama commands can target individual Maker Studio layers.
 

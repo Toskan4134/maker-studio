@@ -100,7 +100,7 @@ Right-click a map in the Map Tree and choose Change Tileset, or use Map then Cha
 
 ## Panorama Layers and Battleback
 
-Use **Tools → Maker Studio Autotiles and Effects** or the autotile palette switch to choose how you edit backgrounds. The setting is saved per project. Turning it off shows a warning about existing content that may need the integration in-game.
+Use **Tools → Maker Studio Features** or the autotile palette switch to choose how you edit backgrounds. The setting is saved per project. Turning it off shows a warning about existing content that may need the integration in-game.
 
 With the setting off, fog and panorama belong to the tileset. Use **Change Fog** or **Change Panorama** in the Map menu, or edit the native entry in the Layers panel. Applying a change saves it immediately for every map that uses the tileset. **Map → Change Battleback** sets the tileset graphic in standard RPG Maker XP or the map's `BattleBack` metadata in Pokémon Essentials and its derivatives. An empty selection restores the engine default. If the editor reports that the PBS change is pending, compile the PBS data in Essentials before testing.
 

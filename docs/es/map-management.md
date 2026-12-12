@@ -100,7 +100,7 @@ Haz clic derecho en un mapa del árbol y elige Change Tileset, o usa Map y luego
 
 ## Capas de panorama y battleback
 
-Usa **Herramientas → Autotiles y efectos de Maker Studio** o el interruptor de la paleta de autotiles para elegir cómo editas los fondos. El ajuste se guarda por proyecto. Al desactivarlo, aparece un aviso sobre el contenido existente que puede requerir la integración en el juego.
+Usa **Herramientas → Funciones de Maker Studio** o el interruptor de la paleta de autotiles para elegir cómo editas los fondos. El ajuste se guarda por proyecto. Al desactivarlo, aparece un aviso sobre el contenido existente que puede requerir la integración en el juego.
 
 Con el ajuste desactivado, la niebla y el panorama pertenecen al tileset. Usa **Cambiar niebla** o **Cambiar panorama** en el menú Mapa, o edita la entrada nativa del panel Capas. Aplicar guarda el cambio enseguida para todos los mapas que usan ese tileset. **Mapa → Cambiar fondo de batalla** cambia el gráfico del tileset en RPG Maker XP estándar o los metadatos `BattleBack` del mapa en Pokémon Essentials y sus derivados. Dejar la selección vacía recupera el fondo predeterminado del motor. Si el editor indica que el cambio de PBS está pendiente, compila los datos PBS en Essentials antes de probarlo.
 

@@ -199,6 +199,11 @@ cualquier otro tileset usa **…** (Browse) para llegar a `Graphics/Tilesets`: p
 cualquier gráfico dentro de la carpeta `Graphics/` de tu proyecto, sea cual sea el campo que estés
 rellenando.
 
+Con **Herramientas → Funciones de Maker Studio** desactivado, el selector funciona como en RPG
+Maker XP: eliges **un solo tile** del tileset del mapa (solo en la página del evento), **…**
+(Browse) queda desactivado en los selectores de gráficos y de audio, y se ocultan los favoritos de
+otras carpetas.
+
 **Sheet Cols / Sheet Rows siguen a tu selección**, así que no tienes que pensar en ellos: un tile
 pasa a ser una hoja 1x1 (un sprite fijo) y un bloque 3x4 pasa a ser una hoja 3x4 que se anima.
 Puedes cambiarlos después si quieres otra lectura de los mismos tiles.
@@ -217,9 +222,13 @@ tile. **Atravesar** solo anula la pasabilidad; el resto de propiedades se
 siguen aplicando. Un bloque de varios tiles sigue siendo un gráfico de personaje normal. El
 simulador sigue las mismas reglas de pasabilidad y de orden de dibujo.
 
-> Usar tiles como gráfico necesita el **plugin MakerStudio** instalado en tu juego
-> (Tools -> Integration). Sin él, el juego dibuja la imagen completa del tileset: el mapa sigue
-> abriendo y funcionando, simplemente ignora la selección.
+**Un solo tile del tileset actual se guarda como en RPG Maker XP** (como el ID de tile de la
+página), así que funciona en cualquier juego, con o sin el plugin, y al reabrir el selector ese
+tile aparece seleccionado.
+
+> Un bloque de varios tiles, o tiles de cualquier otro tileset, necesita el **plugin MakerStudio**
+> instalado en tu juego (Tools -> Integration). Sin él, el juego dibuja la imagen completa del
+> tileset: el mapa sigue abriendo y funcionando, simplemente ignora la selección.
 
 ### Movimiento autónomo
 
@@ -373,7 +382,7 @@ La misma estrella funciona en todas partes, así que un personaje que marcas en 
 
 ### Comandos de fog y panorama, y múltiples capas
 
-Desactiva **Herramientas → Autotiles y efectos de Maker Studio** para editar los comandos de evento nativos. **Cambiar ajustes del mapa** ofrece el gráfico y tono de panorama, los ajustes nativos de niebla o el gráfico de fondo de batalla. En Pokémon Essentials, la selección de fondo se aplica al siguiente combate. Los comandos de tono y opacidad afectan a la niebla nativa. Para editar un comando existente del otro modo, vuelve a ese modo. Sus parámetros se conservan al guardar el evento.
+Desactiva **Herramientas → Funciones de Maker Studio** para editar los comandos de evento nativos. **Cambiar ajustes del mapa** ofrece el gráfico y tono de panorama, los ajustes nativos de niebla o el gráfico de fondo de batalla. En Pokémon Essentials, la selección de fondo se aplica al siguiente combate. Los comandos de tono y opacidad afectan a la niebla nativa. Para editar un comando existente del otro modo, vuelve a ese modo. Sus parámetros se conservan al guardar el evento.
 
 Con el ajuste activado, puedes dirigir los comandos de niebla y panorama a capas concretas de Maker Studio.
 
