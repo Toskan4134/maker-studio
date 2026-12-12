@@ -191,6 +191,12 @@ header .site-title img {
   block-size: 18px;
 }
 
+/* The seti:json glyph fills its whole box, so it reads larger than GitHub's at the same size. */
+.header .social-icons a[href$="maker-studio-mods"] svg {
+  inline-size: 14px;
+  block-size: 14px;
+}
+
 .header .social-icons a:focus-visible {
   outline: 2px solid var(--sl-color-text-accent);
   outline-offset: 2px;
@@ -846,7 +852,7 @@ starlight-mod-version-select select {
   width: auto;
   min-height: 26px;
   margin: 0;
-  padding: 4px 28px 4px 8px;
+  padding: 4px 28px 4px 28px;
   border: 1px solid var(--sl-color-hairline-light);
   border-radius: var(--ms-radius-control);
   background-color: var(--sl-color-bg-inline-code);
@@ -867,7 +873,27 @@ starlight-mod-version-select select:focus-visible {
 }
 
 :is(starlight-theme-select, starlight-lang-select, starlight-version-select, starlight-mod-version-select) .label-icon {
+  inset-inline-start: 9px;
+  width: 14px;
+  height: 14px;
+}
+
+/* Starlight hardcodes a laptop icon here; a half-filled circle reads as "theme" at a glance. */
+starlight-theme-select .label-icon {
   display: none;
+}
+starlight-theme-select label::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 10px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translateY(-50%);
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  pointer-events: none;
 }
 
 :is(starlight-theme-select, starlight-lang-select, starlight-version-select, starlight-mod-version-select) .caret {
