@@ -6,6 +6,7 @@ Cambios de cara al usuario en la app de Maker Studio y su plugin del lado del ju
 
 ### Cambios
 - 🌳 **Las sombras cubren los tiles bloqueados** — una sombra cubre ahora agua, muros, vallas y cualquier otro tile intransitable que cruce, en lugar de dejar un hueco del tamaño de un tile en cada uno. Solo quedan por delante los tiles que proyectan una sombra, los tiles elevados y las capas extendidas. El editor, el Simulador de juego, la exportación de imagen y el juego coinciden. Actualiza la integración (**Ayuda → Comprobar integración del juego…**) para recibirlo en el juego.
+- 🗃️ **Ajustes en un solo archivo** — los ajustes del editor, las estadísticas, los proyectos recientes y favoritos, las preferencias de ventana y de marca y los presets globales están ahora en un único `settings.json` en la carpeta de datos de la app. Cada proyecto guarda dos archivos en `.maker-studio/`: `project.json`, con los mapas vecinos, los presets del proyecto y el ejecutable del juego, que compartes mediante control de versiones, y `local.json`, con tus estadísticas personales, que Git ignora. Tus archivos actuales se trasladan a ellos automáticamente la primera vez que abres la nueva versión.
 
 ## v1.11.1
 

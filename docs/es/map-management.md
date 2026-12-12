@@ -40,7 +40,7 @@ Haz clic derecho sobre un mapa en el árbol o en cualquier punto del lienzo del 
 
 **Ver → Mostrar mapas vecinos** está activado por defecto y muestra los tiles atenuados y de solo lectura por fuera del contorno del mapa activo. Por defecto se muestran cuatro casillas hacia el interior de cada vecino. En Ajustes, usa `−1` para ver toda la profundidad a lo largo del tramo compartido. Haz doble clic en la franja de un vecino para editarlo conservando el zoom y la posición del borde en pantalla. Las franjas aparecen cuando se cargan sus gráficos de tiles y reflejan los cambios sin guardar de los vecinos abiertos.
 
-El proyecto guarda estas referencias del editor en `.maker-studio/map-connections.json`, que puedes compartir mediante control de versiones. El juego usa sus propias conexiones. Si al redimensionar un mapa se pierde el contacto o aparece un solapamiento, abre el gestor para corregir el enlace marcado para revisión.
+El proyecto guarda estas referencias del editor en `.maker-studio/project.json`, que puedes compartir mediante control de versiones. El juego usa sus propias conexiones. Si al redimensionar un mapa se pierde el contacto o aparece un solapamiento, abre el gestor para corregir el enlace marcado para revisión.
 
 ## Duplicar un mapa
 

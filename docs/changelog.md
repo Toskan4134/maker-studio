@@ -6,6 +6,7 @@ User-facing changes to the Maker Studio app and its game-side plugin.
 
 ### Changes
 - 🌳 **Shadows fall over blocked tiles** — a shadow now covers water, walls, fences and any other impassable tile it crosses, instead of leaving a tile-sized hole on each one. Only the tiles that cast a shadow, overhead tiles and extended layers stay in front of it. The editor, the Game Simulator, image export and the game all agree. Update the integration (**Help → Check Game Integration…**) to get it in-game.
+- 🗃️ **Settings in one file** — the editor's settings, stats, recent and favorite projects, window and branding preferences and global presets now live in a single `settings.json` in the app data folder. Each project keeps two files in `.maker-studio/`: `project.json`, with neighbor maps, project presets and the game executable, which you share through version control, and `local.json`, with your personal stats, which Git ignores. Your existing files move into them automatically the first time you open the new version.
 
 ## v1.11.1
 

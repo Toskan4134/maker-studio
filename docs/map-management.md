@@ -40,7 +40,7 @@ Right-click a map in the tree or right-click anywhere on the active map’s canv
 
 **View → Show Neighbor Maps** is enabled by default and displays dimmed, read-only tiles beyond the outlined active map. By default the editor draws four tiles into each neighbor. In Settings, set **Neighbor map depth** to `−1` to see the full depth along that shared stretch. Double-click a neighbor’s strip to edit it while keeping the current zoom and edge position. Neighbor strips appear after their tile graphics have loaded and include unsaved tile edits from open neighbors.
 
-The project stores these editor references in `.maker-studio/map-connections.json`, which you can share through version control. The game uses its own connections. If resizing breaks an edge or causes an overlap, open the manager to repair the link marked for review.
+The project stores these editor references in `.maker-studio/project.json`, which you can share through version control. The game uses its own connections. If resizing breaks an edge or causes an overlap, open the manager to repair the link marked for review.
 
 ## Duplicating a Map
 
