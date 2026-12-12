@@ -2,6 +2,11 @@
 
 Cambios de cara al usuario en la app de Maker Studio y su plugin del lado del juego.
 
+## Sin publicar
+
+### Cambios
+- 🌳 **Las sombras cubren los tiles bloqueados** — una sombra cubre ahora agua, muros, vallas y cualquier otro tile intransitable que cruce, en lugar de dejar un hueco del tamaño de un tile en cada uno. Solo quedan por delante los tiles que proyectan una sombra, los tiles elevados y las capas extendidas. El editor, el Simulador de juego, la exportación de imagen y el juego coinciden. Actualiza la integración (**Ayuda → Comprobar integración del juego…**) para recibirlo en el juego.
+
 ## v1.11.1
 
 Una versión de corrección: los tilesets enormes se dibujan tan rápido como los pequeños, desaparece un cierre en Linux al desplazarse por los tilesets, los eventos copiados se pegan tras cambiar de mapa y Maker Studio dibuja su propia barra de título, que puedes ocultar en escritorios que ya muestran una.

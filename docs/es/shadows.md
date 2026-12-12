@@ -69,10 +69,9 @@ Haz clic en **Presets** en la cabecera del popup de configuración de sombra par
 - Ajusta la opacidad general por sombra.
 - Haz clic en la sub-fila de una sombra para mostrar un contorno de selección cian en el lienzo, lo que facilita identificar cuál es cuál.
 - Las sombras nunca acumulan opacidad donde se solapan: ahí solo se ve la más oscura, en el editor y en el juego.
+- Las sombras se proyectan sobre todos los tiles que cruzan, también agua, muros y vallas. Solo quedan por delante los tiles que proyectan una sombra (con las capas nativas por encima de ellos), los tiles elevados (prioridad 1 o más) y las capas extendidas, en el editor, el Simulador de juego y el juego.
 
 ## Contorno de selección
-
-En el juego, las sombras se proyectan sobre el suelo transitable de las capas nativas. El tile que origina la sombra o bloquea el paso por completo, junto con las capas nativas superiores, queda por delante.
 
 Hacer clic en la sub-fila de una sombra en el panel de capas muestra un contorno cian alrededor de esa sombra en el lienzo, y resalta la propia fila en el panel. Este contorno solo es visible para la sombra seleccionada actualmente y no aparece en el juego. Pulsa `Ctrl+D` para deseleccionar.
 

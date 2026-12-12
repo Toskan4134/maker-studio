@@ -69,10 +69,9 @@ Click **Presets** in the shadow configuration popup header to open the preset ma
 - Adjust overall opacity per shadow.
 - Click a shadow's sub-row to display a cyan selection outline on the canvas, making it easy to identify which shadow is which.
 - Shadows never compound opacity where they overlap: only the darkest one shows there, in the editor and in the game.
+- Shadows fall over every tile they cross, water, walls and fences included. Only the tiles that cast a shadow (with the native layers above them), overhead tiles (priority 1 or higher) and extended layers stay in front of it, in the editor, the Game Simulator and the game.
 
 ## Selection Outline
-
-In-game, shadows fall over passable native ground. A shadow source or fully impassable tile and the native layers above it stay in front.
 
 Clicking a shadow's sub-row in the Layer Panel displays a cyan outline around that shadow on the canvas, and highlights the row itself in the panel. This outline is visible only for the currently selected shadow and does not appear in-game. Press `Ctrl+D` to deselect.
 

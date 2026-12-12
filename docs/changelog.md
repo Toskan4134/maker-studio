@@ -2,6 +2,11 @@
 
 User-facing changes to the Maker Studio app and its game-side plugin.
 
+## Unreleased
+
+### Changes
+- 🌳 **Shadows fall over blocked tiles** — a shadow now covers water, walls, fences and any other impassable tile it crosses, instead of leaving a tile-sized hole on each one. Only the tiles that cast a shadow, overhead tiles and extended layers stay in front of it. The editor, the Game Simulator, image export and the game all agree. Update the integration (**Help → Check Game Integration…**) to get it in-game.
+
 ## v1.11.1
 
 A fix release: huge tilesets draw as fast as small ones, a crash on Linux when scrolling through tilesets is gone, copied events paste after switching maps, and Maker Studio draws its own title bar, which you can hide on desktops that already show one.
