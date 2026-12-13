@@ -76,4 +76,5 @@ Si se corta la conexión, sales de la sesión. Vuelve a unirte con el mismo cód
 - Los archivos de más de 8 MB no se envían. Maker Studio muestra un aviso; copia el archivo a mano y vuelve a abrir el proyecto.
 - Una imagen de fog, panorama o battleback modificada no se puede recargar durante la sesión. Maker Studio te pide que vuelvas a abrir el proyecto para verla.
 - Iniciar muchas sesiones o probar muchos códigos en poco tiempo está limitado. Espera un minuto y vuelve a intentarlo.
+- Si Maker Studio no puede conectar con su servidor, puede que tu operadora bloquee Cloudflare, como hacen algunas en España durante los partidos de fútbol; [Cloudflare WARP](https://one.one.one.one/) (gratis) lo evita. Lo mismo vale para activar una licencia.
 - Los datos de la sesión pasan por el servidor de Maker Studio con una conexión cifrada. El servidor los reenvía sin guardarlos, pero no tienen cifrado de extremo a extremo.

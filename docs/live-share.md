@@ -76,4 +76,5 @@ If the connection drops, you leave the session. Join again with the same code wh
 - Files larger than 8 MB are not sent. Maker Studio shows a notice; copy the file by hand and reopen the project.
 - A changed fog, panorama or battleback image cannot be reloaded during the session. Maker Studio asks you to reopen the project to see it.
 - Starting many sessions, or trying many codes, in a short time is limited. Wait a minute and try again.
+- If Maker Studio cannot reach its server, your provider may block Cloudflare, as some Spanish providers do during football matches; [Cloudflare WARP](https://one.one.one.one/) (free) gets around it. The same applies to activating a license.
 - Session data passes through the Maker Studio server over an encrypted connection. The server forwards it without storing it, but it is not end-to-end encrypted.
