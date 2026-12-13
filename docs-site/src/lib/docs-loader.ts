@@ -106,6 +106,7 @@ const GUIDE_ORDER = [
 	"map-management",
 	"map-versions",
 	"git",
+	"live-share",
 	"marketplace",
 	"keyboard-shortcuts",
 	"supporter",

@@ -99,6 +99,10 @@ Run the editor executable. On first launch you will see a welcome screen prompti
 
 The editor remembers your last-opened project, so subsequent launches go straight to the map tree.
 
+## Editing a project with other people
+
+**File → Live Share (beta)** opens a session where several people edit the same project in real time. Starting a session needs a [Supporter license](supporter.md); anyone with the session code can join for free. Everyone needs the same project open, for example a clone of the same Git repository. See [Live Share](live-share.md).
+
 ## Using Maker Studio with an MCP client
 
 In **Help → Settings → Supporter → MCP server**, copy a setup command for Codex or Claude Code, or copy the JSON configuration for another local client. This feature requires MCP access in your [Supporter license](supporter.md).

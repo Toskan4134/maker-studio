@@ -59,7 +59,7 @@ Read the searchable documentation in [English](https://makerstudio.toskan.es/) o
 - [Getting Started](docs/getting-started.md)
 - [Interface Guide](docs/interface-guide.md)
 - [Tools](docs/tools.md) · [Layers](docs/layers.md) · [Shadows](docs/shadows.md)
-- [Events Editor](docs/events-editor.md) · [Game Simulator](docs/game-simulator.md) · [Git Integration](docs/git.md)
+- [Events Editor](docs/events-editor.md) · [Game Simulator](docs/game-simulator.md) · [Git Integration](docs/git.md) · [Live Share](docs/live-share.md)
 - [Tileset Editor](docs/tileset-editor.md) · [Map Management](docs/map-management.md)
 - [Keyboard Shortcuts](docs/keyboard-shortcuts.md)
 - [Mod Marketplace](docs/marketplace.md)

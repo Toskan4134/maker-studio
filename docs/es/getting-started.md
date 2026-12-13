@@ -99,6 +99,10 @@ Ejecuta el programa del editor. En el primer arranque verás una pantalla de bie
 
 El editor recuerda tu último proyecto abierto, así que en los siguientes arranques irá directo al árbol de mapas.
 
+## Editar un proyecto con otras personas
+
+**Archivo → Live Share (beta)** abre una sesión en la que varias personas editan el mismo proyecto en tiempo real. Para abrir una sesión necesitas una [licencia Supporter](supporter.md); cualquiera con el código de la sesión puede unirse gratis. Todos necesitan el mismo proyecto abierto, por ejemplo un clon del mismo repositorio Git. Consulta [Live Share](live-share.md).
+
 ## Usar Maker Studio con un cliente MCP
 
 En **Ayuda → Ajustes → Supporter → Servidor MCP**, copia un comando de configuración para Codex o Claude Code, o el JSON para otro cliente local. Esta función requiere acceso al MCP en tu [licencia Supporter](supporter.md).

@@ -10,6 +10,7 @@ Supporter is an optional license for the Maker Studio desktop editor. It helps f
 | **Supporter badge** | The welcome screen and the About dialog. |
 | **Discord role and priority help** | Link your Discord account to get the Supporter role on the Maker Studio server. Supporters get priority when asking for help there. |
 | **Discord Rich Presence badge** | Your Discord activity shows a Supporter badge when you use Maker Studio with Rich Presence enabled. |
+| **[Live Share](live-share.md)** | Start a session to edit a project with other people in real time. Anyone with the session code can join for free. |
 
 ### Tools and customization
 
@@ -23,7 +24,7 @@ Supporter includes the following features. You can also use them during the free
 | **Customizable title bar** | Colour the title bar with your theme and reveal its pattern under the mouse. |
 | **MCP server** | Connect Codex, Claude Code or another compatible local assistant so it can read and edit your project. The Supporter tab can copy a setup command or JSON configuration. |
 
-Map and event editing are part of the editor. The Supporter title, badges and Discord role require a Supporter license.
+Map and event editing are part of the editor. The Supporter title, badges, Discord role and starting a Live Share session require a Supporter license.
 
 Ask the assistant to preview a map with its connected edges and reference images. It can add, adjust or remove those connections and reference layers. With the project open, changes appear in the editor and can be undone through the MCP.
 

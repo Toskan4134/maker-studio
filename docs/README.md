@@ -13,6 +13,7 @@ Read the guides with search and version selection on the website. [English](http
 - [Shadows Guide](shadows.md) -- Creating and managing shadows
 - [Events Editor](events-editor.md) -- Event editing and command lists
 - [Git Integration](git.md) -- Commit project changes, explore commit history, and compare project files and maps
+- [Live Share (beta)](live-share.md) -- Edit one project with other people in real time
 - [Database](database.md) -- Edit RPG Maker XP records, common events and animations, and run battle tests
 - [Scripts Editor](scripts.md) -- View, reorder, and edit Ruby scripts; open Data/Scripts in VS Code
 - [Game Simulator](game-simulator.md) -- Test events and move routes in-editor

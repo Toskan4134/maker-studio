@@ -10,6 +10,7 @@ Supporter es una licencia opcional del editor de escritorio de Maker Studio. Ayu
 | **Insignia Supporter** | En la pantalla de bienvenida y en el diálogo Acerca de. |
 | **Rol y ayuda prioritaria en Discord** | Vincula tu cuenta para recibir el rol Supporter en el servidor de Maker Studio. Los Supporters tienen prioridad al pedir ayuda allí. |
 | **Insignia en Discord Rich Presence** | Aparece en tu actividad de Discord cuando usas Maker Studio con Rich Presence activado. |
+| **[Live Share](live-share.md)** | Inicia una sesión para editar un proyecto con otras personas en tiempo real. Cualquiera con el código de sesión puede unirse gratis. |
 
 ### Herramientas y personalización
 
@@ -23,7 +24,7 @@ Supporter incluye estas funciones. También puedes usarlas durante la prueba gra
 | **Color de la barra de título (Windows)** | Aplica los colores del tema activo a la barra de título de la ventana. |
 | **Servidor MCP** | Conecta Codex, Claude Code u otro asistente local compatible para leer y editar tu proyecto. Desde la pestaña Supporter puedes copiar un comando de configuración o el JSON. |
 
-La edición de mapas y eventos forma parte del editor. El título, las insignias y el rol de Discord requieren una licencia Supporter.
+La edición de mapas y eventos forma parte del editor. El título, las insignias, el rol de Discord e iniciar una sesión de Live Share requieren una licencia Supporter.
 
 Pide al asistente que previsualice un mapa con sus bordes conectados e imágenes de referencia. Puede añadir, ajustar o eliminar esas conexiones y capas de referencia. Con el proyecto abierto, los cambios aparecen en el editor y se pueden deshacer desde el MCP.
 

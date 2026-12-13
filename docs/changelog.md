@@ -4,6 +4,9 @@ User-facing changes to the Maker Studio app and its game-side plugin.
 
 ## Unreleased
 
+### Additions
+- 🤝 **Live Share (beta)** (Supporter to host, free to join) — edit one project with other people in real time from **File → Live Share (beta)**. The host shares a session code and admits each guest; everyone sees each other's cursors, can follow someone's view, and gets map edits as they happen and saved data, scripts, plugins, graphics and audio as soon as they are saved. Project mods are installed only after you agree to each one. The host can kick or ban participants. Everyone needs the same project open, for example a clone of the same Git repository, and the same Maker Studio version. See [Live Share](live-share.md).
+
 ### Changes
 - 💧 **Holding Alt shows the eyedropper** — over the map, the cursor turns into the eyedropper while Alt is held, so you can tell an Alt+click picks a tile instead of painting. The eyedropper icon and cursor also have a new, closed pipette drawing.
 - 🌳 **Shadows fall over blocked tiles** — a shadow now covers water, walls, fences and any other impassable tile it crosses, instead of leaving a tile-sized hole on each one. Only the tiles that cast a shadow, overhead tiles and extended layers stay in front of it. The editor, the Game Simulator, image export and the game all agree. Update the integration (**Help → Check Game Integration…**) to get it in-game.
