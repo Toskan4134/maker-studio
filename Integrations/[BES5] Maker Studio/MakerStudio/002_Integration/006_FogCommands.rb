@@ -226,7 +226,7 @@ module MakerStudio
     sprite.instance_variable_set(:@fog_sy, 0.0)
     sprite.instance_variable_set(:@fog_follow, false)
     sprite.instance_variable_set(:@ms_parallax, 1.0)
-    @fog_scroll_offsets["#{group_key}:#{layer_id}"] ||= { :ox => 0, :oy => 0 }
+    @fog_scroll_offsets[fog_scroll_key(map_id, group_key, layer_id)] ||= { :ox => 0, :oy => 0 }
     (@fog_sprites_cache[map_id] ||= []).push(sprite)
     sprite
   end
@@ -299,12 +299,10 @@ module MakerStudio
     path = find_group_graphic(dir, name)
     return unless path
     begin
-      bmp = Bitmap.new(path)
+      bmp = load_group_bitmap(path, (hue || 0).to_i)
     rescue
       return
     end
-    h = (hue || 0).to_i
-    bmp.hue_change(h) if h != 0
     old = sprite.bitmap
     sprite.bitmap = bmp
     old.dispose if old && !old.disposed?

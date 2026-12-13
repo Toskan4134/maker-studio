@@ -11,7 +11,7 @@
 # exact 'MakerStudio-Build:' / 'MakerStudio-Version:' prefixes; the release
 # workflow rewrites the version line.
 # MakerStudio-Build: PE17
-# MakerStudio-Version: 1.11.1
+# MakerStudio-Version: 1.12.0
 ###############################################################################
 
 
@@ -1339,6 +1339,7 @@ module MakerStudio
   # Priority lookup mirroring resolve_tile_priority on the v21 build.
   #---------------------------------------------------------------------------
   def resolve_priority(base_tile_id, tile_data, map)
+    return tile_data["priority_override"].to_i if tile_data["priority_override"]
     return tile_data["priority"].to_i if tile_data["priority"]
     if tile_data["autotile_name"]
       source_id = tile_data["tileset_id"]
@@ -1407,6 +1408,7 @@ module MakerStudio
   def needs_blank?(tile_data)
     return false if tile_data["autotile_name"]
     return true unless tile_data["tileset_id"].nil?
+    return true unless tile_data["priority_override"].nil?
     return true if tile_data["flipH"] || tile_data["flipV"]
     v = tile_data["rotation"]; return true if v && (v.to_i % 360) != 0
     v = tile_data["opacity"];  return true if v && v.to_i != 255
@@ -1701,7 +1703,6 @@ class Overlay
       tid = MakerStudio.original_native_tile_id(@map_id, x, y, layer, data[x, y, layer])
       next if tid.to_i == 0 && !td["autotile_name"]
       return layer if @shadow_sources[[idx, layer]]
-      return layer if (@map.send(:ms_tile_passage, tid, td) & 0x0F) == 0x0F
     end
     MakerStudio::NATIVE_LAYERS
   end
@@ -1766,7 +1767,7 @@ class Overlay
         # Only redraw cells that actually change the graphic — autotile_name,
         # cross-tileset, or a visual effect. Pure passage/terrain overrides have
         # nothing to draw.
-        next unless td["autotile_name"] || td["tileset_id"] ||
+        next unless td["autotile_name"] || td["tileset_id"] || td["priority_override"] ||
                     MakerStudio.props_has_visual_effects?(td)
         comma = key.index(",")
         next unless comma
@@ -2561,6 +2562,15 @@ class Game_Map
   # autotile by name. Returns nil if nothing is known.
   #---------------------------------------------------------------------------
   def ms_extra_autotile_data(td)
+    resolved = ms_extra_autotile_table_data(td)
+    return nil unless resolved
+    pri = td["priority_override"]
+    tt = td["terrain_tag_override"]
+    [resolved[0], pri ? pri.to_i : resolved[1], tt ? tt.to_i : resolved[2]]
+  end
+  private :ms_extra_autotile_data
+
+  def ms_extra_autotile_table_data(td)
     if td["passage"]
       return [td["passage"].to_i, (td["priority"] || 0).to_i, (td["terrain_tag"] || 0).to_i]
     end
@@ -2598,10 +2608,11 @@ class Game_Map
     end
     nil
   end
-  private :ms_extra_autotile_data
+  private :ms_extra_autotile_table_data
 
   # Integer terrain tag for a Maker Studio tile.
   def ms_tile_terrain(tid, td)
+    return td["terrain_tag_override"].to_i if td["terrain_tag_override"]
     # An editor-set per-tile terrain_tag override wins for any tile type.
     tt = td["terrain_tag"]
     return tt.to_i if tt && tt.to_i != 0
@@ -2631,6 +2642,7 @@ class Game_Map
   private :ms_tile_passage
 
   def ms_tile_priority(tid, td)
+    return td["priority_override"].to_i if td["priority_override"]
     return td["priority"].to_i if td["priority"]
     if td["autotile_name"]
       resolved = ms_extra_autotile_data(td)
@@ -2664,6 +2676,17 @@ class Game_Map
     end
   end
   private :ms_each_tile_at
+
+  # Does a native tile here override its tileset's passage? The engine's
+  # bush?/deepBush?/counter? read only the tileset, so they miss it.
+  def ms_passage_override_cell?(x, y)
+    ext = MakerStudio.get_extended_data_for(map_id)
+    native_props = ext ? ext["nativeProperties"] : nil
+    return false unless native_props
+    key = "#{x},#{y}"
+    native_props.any? { |layer| layer && layer[key] && layer[key]["passage_override_mask"] }
+  end
+  private :ms_passage_override_cell?
 
   #---------------------------------------------------------------------------
   # playerPassable? — terrain-aware (bridge / surf / cycling), mirrors the engine.
@@ -2767,7 +2790,7 @@ class Game_Map
       return false if PBTerrain.isBridge?(terrain) && $PokemonGlobal && $PokemonGlobal.bridge > 0
       return true if (tileset.passages[tile_id] || 0) & 0x40 == 0x40
     end
-    return true if result
+    return true if result && !ms_passage_override_cell?(x, y)
     ms_each_tile_at(x, y) do |tid, td|
       terrain = ms_tile_terrain(tid, td)
       return false if PBTerrain.isBridge?(terrain) && $PokemonGlobal && $PokemonGlobal.bridge > 0
@@ -2788,7 +2811,7 @@ class Game_Map
       return false if PBTerrain.isBridge?(terrain) && $PokemonGlobal && $PokemonGlobal.bridge > 0
       return true if (tileset.passages[tile_id] || 0) & 0x40 == 0x40 && terrain == PBTerrain::TallGrass
     end
-    return true if result
+    return true if result && !ms_passage_override_cell?(x, y)
     ms_each_tile_at(x, y) do |tid, td|
       terrain = ms_tile_terrain(tid, td)
       return false if PBTerrain.isBridge?(terrain) && $PokemonGlobal && $PokemonGlobal.bridge > 0
@@ -2807,7 +2830,7 @@ class Game_Map
     ms_each_region_event_tile(x, y) do |tileset, tile_id|
       return true if (tileset.passages[tile_id] || 0) & 0x80 == 0x80
     end
-    return true if result
+    return true if result && !ms_passage_override_cell?(x, y)
     ms_each_tile_at(x, y) do |tid, td|
       return true if ms_tile_passage(tid, td) & 0x80 == 0x80
     end
@@ -2912,6 +2935,12 @@ module MakerStudio
     vp.nil? || (vp.respond_to?(:disposed?) && vp.disposed?)
   end
 
+  # Per map: layer ids restart at 1 on every map, so a bare "fog:3" made a static
+  # fog take the scroll of another loaded map's fog 3 (shifted and wrapped).
+  def fog_scroll_key(map_id, group_key, layer_id)
+    "#{map_id}:#{group_key}:#{layer_id}"
+  end
+
   # The engine's map factory ($map_factory in Essentials v19+/LBDS,
   # $MapFactory in BES/v16/v17). Nil when no factory is alive.
   def ms_map_factory
@@ -3002,14 +3031,10 @@ module MakerStudio
         next unless path
 
         begin
-          bmp = Bitmap.new(path)
+          bmp = load_group_bitmap(path, (config["hue"] || 0).to_i)
         rescue
           next
         end
-
-        # Apply hue rotation if needed
-        hue = (config["hue"] || 0).to_i
-        bmp.hue_change(hue) if hue != 0
 
         # Create Plane sprite clipped to the group viewport
         sprite = Plane.new(vp)
@@ -3037,8 +3062,7 @@ module MakerStudio
         sprite.instance_variable_set(:@map_id, map_id)
 
         # Initialize scroll offset (preserve if already exists for transitions)
-        scroll_key = "#{group_key}:#{layer_id}"
-        @fog_scroll_offsets[scroll_key] ||= { :ox => 0, :oy => 0 }
+        @fog_scroll_offsets[fog_scroll_key(map_id, group_key, layer_id)] ||= { :ox => 0, :oy => 0 }
 
         sprite.visible = true
 
@@ -3130,7 +3154,7 @@ module MakerStudio
         # positive values move the layer RIGHT / DOWN (matching editor).
         # Accumulated for every factory map, on-camera or not, so a layer's scroll
         # phase doesn't depend on which maps happen to be visible.
-        scroll = @fog_scroll_offsets["#{group_key}:#{layer_id}"]
+        scroll = @fog_scroll_offsets[fog_scroll_key(map_id, group_key, layer_id)]
         if scroll
           scroll[:ox] -= sx * 0.1667 if sx != 0
           scroll[:oy] -= sy * 0.1667 if sy != 0
@@ -3184,11 +3208,24 @@ module MakerStudio
     @fog_scroll_offsets.clear
   end
 
+  # mkxp-z loads a GIF/WebP as an animated bitmap that only advances once played
+  # and refuses edits such as hue_change, so animations keep their own colours.
+  def load_group_bitmap(path, hue)
+    bmp = Bitmap.new(path)
+    if bmp.respond_to?(:animated?) && bmp.animated?
+      bmp.looping = true if bmp.respond_to?(:looping=)
+      bmp.play
+    elsif hue != 0
+      bmp.hue_change(hue)
+    end
+    bmp
+  end
+
   #---------------------------------------------------------------------------
   # Find a group graphic file in `dir` (case-insensitive, multiple extensions)
   #---------------------------------------------------------------------------
   def find_group_graphic(dir, name)
-    extensions = [".png", ".bmp", ".gif", ".jpg", ".jpeg"]
+    extensions = [".png", ".bmp", ".gif", ".jpg", ".jpeg", ".webp"]
 
     # Try exact name with extensions
     extensions.each do |ext|
@@ -3530,7 +3567,7 @@ module MakerStudio
     sprite.instance_variable_set(:@fog_sy, 0.0)
     sprite.instance_variable_set(:@fog_follow, false)
     sprite.instance_variable_set(:@ms_parallax, 1.0)
-    @fog_scroll_offsets["#{group_key}:#{layer_id}"] ||= { :ox => 0, :oy => 0 }
+    @fog_scroll_offsets[fog_scroll_key(map_id, group_key, layer_id)] ||= { :ox => 0, :oy => 0 }
     (@fog_sprites_cache[map_id] ||= []).push(sprite)
     sprite
   end
@@ -3603,12 +3640,10 @@ module MakerStudio
     path = find_group_graphic(dir, name)
     return unless path
     begin
-      bmp = Bitmap.new(path)
+      bmp = load_group_bitmap(path, (hue || 0).to_i)
     rescue
       return
     end
-    h = (hue || 0).to_i
-    bmp.hue_change(h) if h != 0
     old = sprite.bitmap
     sprite.bitmap = bmp
     old.dispose if old && !old.disposed?
@@ -4486,7 +4521,7 @@ end
 
 module MakerStudio
   # Written by the editor: "<map_id> <epoch_millis>".
-  LIVE_RELOAD_FILE = "Plugins/MakerStudio/003_Editor/.live-reload"
+  LIVE_RELOAD_FILE = ".maker-studio/.live-reload"
 
   @live_reload_next_frame = 0
   @live_reload_seen = nil
@@ -5166,6 +5201,20 @@ class Game_Event
     __mkst__region_refresh
   end
 
+  # The engine only triggers same-cell touch events with an empty name; a region
+  # tile is a tile event, so its own passage decides, as for @tile_id events.
+  if method_defined?(:over_trigger?)
+    alias __mkst_region_over_trigger over_trigger? unless method_defined?(:__mkst_region_over_trigger)
+    def over_trigger?
+      return __mkst_region_over_trigger unless MakerStudio.region_tile(self)
+      name = @character_name
+      @character_name = ""
+      __mkst_region_over_trigger
+    ensure
+      @character_name = name if name
+    end
+  end
+
   if method_defined?(:screen_z)
     alias __mkst_region_screen_z screen_z unless method_defined?(:__mkst_region_screen_z)
     def screen_z(*args)
@@ -5174,7 +5223,10 @@ class Game_Event
       tile = MakerStudio.region_tile(self)
       return __mkst_region_screen_z(*args) unless tile
       tileset, tile_id = tile
-      (@real_y - self.map.display_y + 3) / 4 + 32 + (tileset.priorities[tile_id] || 0) * 32
+      priority = tileset.priorities[tile_id] || 0
+      # Floor sits under every character and the shadow sprites plugins draw at screen_z - 1.
+      return MakerStudio::ALWAYS_ON_BOTTOM_Z if priority == 0
+      (@real_y - self.map.display_y + 3) / 4 + 32 + priority * 32
     end
   end
 

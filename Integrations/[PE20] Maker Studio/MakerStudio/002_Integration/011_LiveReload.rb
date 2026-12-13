@@ -12,7 +12,7 @@
 
 module MakerStudio
   # Written by the editor: "<map_id> <epoch_millis>".
-  LIVE_RELOAD_FILE = "Plugins/MakerStudio/003_Editor/.live-reload"
+  LIVE_RELOAD_FILE = ".maker-studio/.live-reload"
 
   @live_reload_next_frame = 0
   @live_reload_seen = nil

@@ -324,6 +324,20 @@ class Game_Event
     __mkst__region_refresh
   end
 
+  # The engine only triggers same-cell touch events with an empty name; a region
+  # tile is a tile event, so its own passage decides, as for @tile_id events.
+  if method_defined?(:over_trigger?)
+    alias __mkst_region_over_trigger over_trigger? unless method_defined?(:__mkst_region_over_trigger)
+    def over_trigger?
+      return __mkst_region_over_trigger unless MakerStudio.region_tile(self)
+      name = @character_name
+      @character_name = ""
+      __mkst_region_over_trigger
+    ensure
+      @character_name = name if name
+    end
+  end
+
   if method_defined?(:screen_z)
     unless method_defined?(:__mkst_region_screen_z)
       alias __mkst_region_screen_z screen_z
@@ -335,7 +349,10 @@ class Game_Event
       tile = MakerStudio.region_tile(self)
       return __mkst_region_screen_z(*args) unless tile
       tileset, tile_id = tile
-      screen_y_ground + (tileset.priorities[tile_id] || 0) * 32
+      priority = tileset.priorities[tile_id] || 0
+      # Floor sits under every character and the shadow sprites plugins draw at screen_z - 1.
+      return MakerStudio::ALWAYS_ON_BOTTOM_Z if priority == 0
+      screen_y_ground + priority * 32
     end
   end
 

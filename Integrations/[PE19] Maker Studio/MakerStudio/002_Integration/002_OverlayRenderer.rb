@@ -315,6 +315,7 @@ module MakerStudio
   # Priority lookup mirroring resolve_tile_priority on the v21 build.
   #---------------------------------------------------------------------------
   def resolve_priority(base_tile_id, tile_data, map)
+    return tile_data["priority_override"].to_i if tile_data["priority_override"]
     return tile_data["priority"].to_i if tile_data["priority"]
     if tile_data["autotile_name"]
       source_id = tile_data["tileset_id"]
@@ -373,7 +374,8 @@ module MakerStudio
   # copy on top. (Extra-autotile native cells are stored as 0 in the Table, so
   # the CustomTilemap already draws nothing there.)
   def needs_blank?(tile_data)
-    !tile_data["autotile_name"] && !tile_data["tileset_id"].nil?
+    return false if tile_data["autotile_name"]
+    !tile_data["tileset_id"].nil? || !tile_data["priority_override"].nil?
   end
 
   def props_has_visual_effects?(props)
@@ -653,7 +655,6 @@ class Overlay
       tid = MakerStudio.original_native_tile_id(@map_id, x, y, layer, data[x, y, layer])
       next if tid.to_i == 0 && !td["autotile_name"]
       return layer if @shadow_sources[[idx, layer]]
-      return layer if (@map.send(:ms_tile_passage, tid, td) & 0x0F) == 0x0F
     end
     MakerStudio::NATIVE_LAYERS
   end
@@ -718,7 +719,7 @@ class Overlay
         # Only redraw cells that actually change the graphic — autotile_name,
         # cross-tileset, or a visual effect. Pure passage/terrain overrides have
         # nothing to draw.
-        next unless td["autotile_name"] || td["tileset_id"] ||
+        next unless td["autotile_name"] || td["tileset_id"] || td["priority_override"] ||
                     MakerStudio.props_has_visual_effects?(td)
         comma = key.index(",")
         next unless comma

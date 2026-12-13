@@ -75,6 +75,15 @@ class Game_Map
   # autotile by name. Returns nil if nothing is known.
   #---------------------------------------------------------------------------
   def ms_extra_autotile_data(td)
+    resolved = ms_extra_autotile_table_data(td)
+    return nil unless resolved
+    pri = td["priority_override"]
+    tt = td["terrain_tag_override"]
+    [resolved[0], pri ? pri.to_i : resolved[1], tt ? tt.to_i : resolved[2]]
+  end
+  private :ms_extra_autotile_data
+
+  def ms_extra_autotile_table_data(td)
     if td["passage"]
       return [td["passage"].to_i, (td["priority"] || 0).to_i, (td["terrain_tag"] || 0).to_i]
     end
@@ -112,10 +121,11 @@ class Game_Map
     end
     nil
   end
-  private :ms_extra_autotile_data
+  private :ms_extra_autotile_table_data
 
   # Integer terrain tag for a Maker Studio tile.
   def ms_tile_terrain(tid, td)
+    return td["terrain_tag_override"].to_i if td["terrain_tag_override"]
     # An editor-set per-tile terrain_tag override wins for any tile type.
     tt = td["terrain_tag"]
     return tt.to_i if tt && tt.to_i != 0
@@ -145,6 +155,7 @@ class Game_Map
   private :ms_tile_passage
 
   def ms_tile_priority(tid, td)
+    return td["priority_override"].to_i if td["priority_override"]
     return td["priority"].to_i if td["priority"]
     if td["autotile_name"]
       resolved = ms_extra_autotile_data(td)
@@ -178,6 +189,17 @@ class Game_Map
     end
   end
   private :ms_each_tile_at
+
+  # Does a native tile here override its tileset's passage? The engine's
+  # bush?/deepBush?/counter? read only the tileset, so they miss it.
+  def ms_passage_override_cell?(x, y)
+    ext = MakerStudio.get_extended_data_for(map_id)
+    native_props = ext ? ext["nativeProperties"] : nil
+    return false unless native_props
+    key = "#{x},#{y}"
+    native_props.any? { |layer| layer && layer[key] && layer[key]["passage_override_mask"] }
+  end
+  private :ms_passage_override_cell?
 
   #---------------------------------------------------------------------------
   # playerPassable? — terrain-aware (bridge / surf / cycling), mirrors the engine.
@@ -281,7 +303,7 @@ class Game_Map
       return false if PBTerrain.isBridge?(terrain) && $PokemonGlobal && $PokemonGlobal.bridge > 0
       return true if (tileset.passages[tile_id] || 0) & 0x40 == 0x40
     end
-    return true if result
+    return true if result && !ms_passage_override_cell?(x, y)
     ms_each_tile_at(x, y) do |tid, td|
       terrain = ms_tile_terrain(tid, td)
       return false if PBTerrain.isBridge?(terrain) && $PokemonGlobal && $PokemonGlobal.bridge > 0
@@ -302,7 +324,7 @@ class Game_Map
       return false if PBTerrain.isBridge?(terrain) && $PokemonGlobal && $PokemonGlobal.bridge > 0
       return true if (tileset.passages[tile_id] || 0) & 0x40 == 0x40 && terrain == PBTerrain::TallGrass
     end
-    return true if result
+    return true if result && !ms_passage_override_cell?(x, y)
     ms_each_tile_at(x, y) do |tid, td|
       terrain = ms_tile_terrain(tid, td)
       return false if PBTerrain.isBridge?(terrain) && $PokemonGlobal && $PokemonGlobal.bridge > 0
@@ -321,7 +343,7 @@ class Game_Map
     ms_each_region_event_tile(x, y) do |tileset, tile_id|
       return true if (tileset.passages[tile_id] || 0) & 0x80 == 0x80
     end
-    return true if result
+    return true if result && !ms_passage_override_cell?(x, y)
     ms_each_tile_at(x, y) do |tid, td|
       return true if ms_tile_passage(tid, td) & 0x80 == 0x80
     end

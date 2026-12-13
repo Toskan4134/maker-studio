@@ -91,6 +91,12 @@ module MakerStudio
     vp.nil? || (vp.respond_to?(:disposed?) && vp.disposed?)
   end
 
+  # Per map: layer ids restart at 1 on every map, so a bare "fog:3" made a static
+  # fog take the scroll of another loaded map's fog 3 (shifted and wrapped).
+  def fog_scroll_key(map_id, group_key, layer_id)
+    "#{map_id}:#{group_key}:#{layer_id}"
+  end
+
   # The engine's map factory ($map_factory in Essentials v19+/LBDS,
   # $MapFactory in BES/v16/v17). Nil when no factory is alive.
   def ms_map_factory
@@ -181,14 +187,10 @@ module MakerStudio
         next unless path
 
         begin
-          bmp = Bitmap.new(path)
+          bmp = load_group_bitmap(path, (config["hue"] || 0).to_i)
         rescue
           next
         end
-
-        # Apply hue rotation if needed
-        hue = (config["hue"] || 0).to_i
-        bmp.hue_change(hue) if hue != 0
 
         # Create Plane sprite clipped to the group viewport
         sprite = Plane.new(vp)
@@ -216,8 +218,7 @@ module MakerStudio
         sprite.instance_variable_set(:@map_id, map_id)
 
         # Initialize scroll offset (preserve if already exists for transitions)
-        scroll_key = "#{group_key}:#{layer_id}"
-        @fog_scroll_offsets[scroll_key] ||= { :ox => 0, :oy => 0 }
+        @fog_scroll_offsets[fog_scroll_key(map_id, group_key, layer_id)] ||= { :ox => 0, :oy => 0 }
 
         sprite.visible = true
 
@@ -309,7 +310,7 @@ module MakerStudio
         # positive values move the layer RIGHT / DOWN (matching editor).
         # Accumulated for every factory map, on-camera or not, so a layer's scroll
         # phase doesn't depend on which maps happen to be visible.
-        scroll = @fog_scroll_offsets["#{group_key}:#{layer_id}"]
+        scroll = @fog_scroll_offsets[fog_scroll_key(map_id, group_key, layer_id)]
         if scroll
           scroll[:ox] -= sx * 0.1667 if sx != 0
           scroll[:oy] -= sy * 0.1667 if sy != 0
@@ -363,11 +364,24 @@ module MakerStudio
     @fog_scroll_offsets.clear
   end
 
+  # mkxp-z loads a GIF/WebP as an animated bitmap that only advances once played
+  # and refuses edits such as hue_change, so animations keep their own colours.
+  def load_group_bitmap(path, hue)
+    bmp = Bitmap.new(path)
+    if bmp.respond_to?(:animated?) && bmp.animated?
+      bmp.looping = true if bmp.respond_to?(:looping=)
+      bmp.play
+    elsif hue != 0
+      bmp.hue_change(hue)
+    end
+    bmp
+  end
+
   #---------------------------------------------------------------------------
   # Find a group graphic file in `dir` (case-insensitive, multiple extensions)
   #---------------------------------------------------------------------------
   def find_group_graphic(dir, name)
-    extensions = [".png", ".bmp", ".gif", ".jpg", ".jpeg"]
+    extensions = [".png", ".bmp", ".gif", ".jpg", ".jpeg", ".webp"]
 
     # Try exact name with extensions
     extensions.each do |ext|

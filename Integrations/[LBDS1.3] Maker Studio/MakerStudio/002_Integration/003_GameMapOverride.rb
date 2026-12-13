@@ -22,6 +22,14 @@
 # (which is also patched). To avoid double-checking extended layers, passable?
 # skips the extended loop when self_event == $game_player.
 #===============================================================================
+module MakerStudio
+  # Terrain id of a placed tile: the user's per-tile override, else the tileset table's.
+  def self.terrain_id(terrain_tags, tile_id, tile_data)
+    override = tile_data && tile_data["terrain_tag_override"]
+    override ? override.to_i : terrain_tags[tile_id]
+  end
+end
+
 class Game_Map
   def ms_event_tile_passable(x, y, bit, self_event, strict)
     return nil unless @events
@@ -68,6 +76,15 @@ class Game_Map
   # Returns [passage, priority, terrain_tag] or nil if unknown.
   #---------------------------------------------------------------------------
   def resolve_extra_autotile_data(tile_data)
+    resolved = ms_extra_autotile_table_data(tile_data)
+    return nil unless resolved
+    pri = tile_data["priority_override"]
+    tt = tile_data["terrain_tag_override"]
+    [resolved[0], pri ? pri.to_i : resolved[1], tt ? tt.to_i : resolved[2]]
+  end
+  private :resolve_extra_autotile_data
+
+  def ms_extra_autotile_table_data(tile_data)
     passage = tile_data["passage"]
     if passage
       return [passage.to_i, (tile_data["priority"] || 0).to_i, (tile_data["terrain_tag"] || 0).to_i]
@@ -110,7 +127,7 @@ class Game_Map
     end
     return nil
   end
-  private :resolve_extra_autotile_data
+  private :ms_extra_autotile_table_data
 
   #---------------------------------------------------------------------------
   # Get the terrain for an extended tile.
@@ -122,7 +139,7 @@ class Game_Map
     return nil unless tile_data
     if tile_data["autotile_name"]
       # Direct check: editor-set terrain_tag (independent of passage)
-      tt = tile_data["terrain_tag"]
+      tt = tile_data["terrain_tag_override"] || tile_data["terrain_tag"]
       return GameData::TerrainTag.try_get(tt.to_i) if tt && tt.to_i != 0
       # Fall back to tileset / expanded_autotiles lookup
       resolved = resolve_extra_autotile_data(tile_data)
@@ -130,9 +147,9 @@ class Game_Map
       return nil
     elsif tile_data["tileset_id"]
       ts = $data_tilesets[tile_data["tileset_id"].to_i]
-      return ts ? GameData::TerrainTag.try_get(ts.terrain_tags[tile_id]) : nil
+      return ts ? GameData::TerrainTag.try_get(MakerStudio.terrain_id(ts.terrain_tags, tile_id, tile_data)) : nil
     else
-      return GameData::TerrainTag.try_get(@terrain_tags[tile_id])
+      return GameData::TerrainTag.try_get(MakerStudio.terrain_id(@terrain_tags, tile_id, tile_data))
     end
   end
   private :extended_tile_terrain
@@ -173,7 +190,19 @@ class Game_Map
   end
   private :ms_cross_tileset_cell?
 
+  # Does a native tile here override its tileset's passage? The engine's
+  # bush?/deepBush?/counter? read only the tileset, so they miss it.
+  def ms_passage_override_cell?(x, y)
+    ext_data = MakerStudio.get_extended_data_for(@map_id)
+    native_props = ext_data ? ext_data["nativeProperties"] : nil
+    return false unless native_props
+    key = "#{x},#{y}"
+    native_props.any? { |layer| layer && layer[key] && layer[key]["passage_override_mask"] }
+  end
+  private :ms_passage_override_cell?
+
   def resolve_tile_priority(tid, td, default_priorities)
+    return td["priority_override"].to_i if td && td["priority_override"]
     return td["priority"].to_i if td && td["priority"]
     if td && td["tileset_id"]
       ts = $data_tilesets[td["tileset_id"].to_i]
@@ -189,6 +218,7 @@ class Game_Map
   # then map's default terrain_tags. Returns 0 when no source is available.
   #---------------------------------------------------------------------------
   def resolve_tile_terrain_tag(tid, td, default_terrain_tags)
+    return td["terrain_tag_override"].to_i if td && td["terrain_tag_override"]
     return td["terrain_tag"].to_i if td && td["terrain_tag"]
     if td && td["tileset_id"]
       ts = $data_tilesets[td["tileset_id"].to_i]
@@ -235,7 +265,7 @@ class Game_Map
       if tile_data && tile_data["tileset_id"]
         ts = $data_tilesets[tile_data["tileset_id"].to_i]
         next unless ts
-        terrain = GameData::TerrainTag.try_get(ts.terrain_tags[tile_id])
+        terrain = GameData::TerrainTag.try_get(MakerStudio.terrain_id(ts.terrain_tags, tile_id, tile_data))
         next if terrain&.ignore_passability
         passage = tile_data["passage"] ? tile_data["passage"].to_i : (ts.passages[tile_id] || 0)
         return false if passage & bit != 0 || passage & 0x0f == 0x0f
@@ -243,7 +273,7 @@ class Game_Map
         next
       end
       # Default: map's passage data
-      terrain = GameData::TerrainTag.try_get(@terrain_tags[tile_id])
+      terrain = GameData::TerrainTag.try_get(MakerStudio.terrain_id(@terrain_tags, tile_id, tile_data))
       next if terrain&.ignore_passability
       passage = tile_data["passage"] ? tile_data["passage"].to_i : (@passages[tile_id] || 0)
       return false if passage & bit != 0 || passage & 0x0f == 0x0f
@@ -309,7 +339,7 @@ class Game_Map
       if tile_data && tile_data["tileset_id"]
         ts = $data_tilesets[tile_data["tileset_id"].to_i]
         next unless ts
-        terrain = GameData::TerrainTag.try_get(ts.terrain_tags[tile_id])
+        terrain = GameData::TerrainTag.try_get(MakerStudio.terrain_id(ts.terrain_tags, tile_id, tile_data))
         if terrain && terrain.id != :None
           # Bridge
           if terrain.bridge
@@ -335,7 +365,7 @@ class Game_Map
         return true if resolve_tile_priority(tile_id, tile_data, ts.priorities) == 0
         next
       end
-      terrain = GameData::TerrainTag.try_get(@terrain_tags[tile_id])
+      terrain = GameData::TerrainTag.try_get(MakerStudio.terrain_id(@terrain_tags, tile_id, tile_data))
       if terrain && terrain.id != :None
         if terrain.bridge
           next if $PokemonGlobal.bridge == 0
@@ -383,14 +413,14 @@ class Game_Map
       if tile_data && tile_data["tileset_id"]
         ts = $data_tilesets[tile_data["tileset_id"].to_i]
         next unless ts
-        terrain = GameData::TerrainTag.try_get(ts.terrain_tags[tile_id])
+        terrain = GameData::TerrainTag.try_get(MakerStudio.terrain_id(ts.terrain_tags, tile_id, tile_data))
         next if terrain&.ignore_passability
         passage = tile_data["passage"] ? tile_data["passage"].to_i : (ts.passages[tile_id] || 0)
         return false if passage & 0x0f != 0
         return true if resolve_tile_priority(tile_id, tile_data, ts.priorities) == 0
         next
       end
-      next if GameData::TerrainTag.try_get(@terrain_tags[tile_id]).ignore_passability
+      next if GameData::TerrainTag.try_get(MakerStudio.terrain_id(@terrain_tags, tile_id, tile_data)).ignore_passability
       passage = tile_data["passage"] ? tile_data["passage"].to_i : (@passages[tile_id] || 0)
       return false if passage & 0x0f != 0
       return true if resolve_tile_priority(tile_id, tile_data, @priorities) == 0
@@ -422,7 +452,7 @@ class Game_Map
     MakerStudio.each_extended_tile_at(x, y) do |tile_id, tile_data|
       if tile_data && tile_data["autotile_name"]
         # Direct tile_data["terrain_tag"] check (editor-set, independent of passage)
-        tt = tile_data["terrain_tag"]
+        tt = tile_data["terrain_tag_override"] || tile_data["terrain_tag"]
         if tt && tt.to_i != 0
           terrain = GameData::TerrainTag.try_get(tt.to_i)
           next if terrain.id == :None || terrain.ignore_passability
@@ -446,7 +476,7 @@ class Game_Map
         next unless ts
         terrain_tags = ts.terrain_tags
       end
-      terrain = GameData::TerrainTag.try_get(terrain_tags[tile_id])
+      terrain = GameData::TerrainTag.try_get(MakerStudio.terrain_id(terrain_tags, tile_id, tile_data))
       next if terrain.id == :None || terrain.ignore_passability
       next if !countBridge && terrain.bridge && $PokemonGlobal.bridge == 0
       return terrain
@@ -471,7 +501,7 @@ class Game_Map
       # Extra autotile stored as tile_id=0 — resolve inline at ITS layer so its
       # terrain can't beat (or be beaten by) tiles on the wrong layer.
       if td && td["autotile_name"]
-        tt = td["terrain_tag"]
+        tt = td["terrain_tag_override"] || td["terrain_tag"]
         if tt && tt.to_i != 0
           terrain = GameData::TerrainTag.try_get(tt.to_i)
           next if terrain.id == :None || terrain.ignore_passability
@@ -491,9 +521,9 @@ class Game_Map
       if td && td["tileset_id"]
         ts = $data_tilesets[td["tileset_id"].to_i]
         next unless ts
-        terrain = GameData::TerrainTag.try_get(ts.terrain_tags[tid])
+        terrain = GameData::TerrainTag.try_get(MakerStudio.terrain_id(ts.terrain_tags, tid, td))
       else
-        terrain = GameData::TerrainTag.try_get(@terrain_tags[tid])
+        terrain = GameData::TerrainTag.try_get(MakerStudio.terrain_id(@terrain_tags, tid, td))
       end
       next if terrain.id == :None || terrain.ignore_passability
       next if !countBridge && terrain.bridge && $PokemonGlobal.bridge == 0
@@ -517,7 +547,7 @@ class Game_Map
     end
     # The engine answered from the map Table read against the MAP's own tileset —
     # meaningless on a cross-tileset cell (see ms_cross_tileset_cell?), so re-resolve.
-    return result if result == true && !ms_cross_tileset_cell?(x, y)
+    return result if result == true && !ms_cross_tileset_cell?(x, y) && !ms_passage_override_cell?(x, y)
     # Extended layer tiles
     MakerStudio.each_extended_tile_at(x, y) do |tile_id, tile_data|
       if tile_data && tile_data["autotile_name"]
@@ -567,9 +597,9 @@ class Game_Map
       passage = resolve_tile_passage(tid, td, @passages)
       if td && td["tileset_id"]
         ts = $data_tilesets[td["tileset_id"].to_i]
-        terrain = ts ? GameData::TerrainTag.try_get(ts.terrain_tags[tid]) : nil
+        terrain = ts ? GameData::TerrainTag.try_get(MakerStudio.terrain_id(ts.terrain_tags, tid, td)) : nil
       else
-        terrain = GameData::TerrainTag.try_get(@terrain_tags[tid])
+        terrain = GameData::TerrainTag.try_get(MakerStudio.terrain_id(@terrain_tags, tid, td))
       end
       return false if terrain&.bridge && $PokemonGlobal.bridge > 0
       return true if passage & 0x40 == 0x40
@@ -594,7 +624,7 @@ class Game_Map
     end
     # The engine answered from the map Table read against the MAP's own tileset —
     # meaningless on a cross-tileset cell (see ms_cross_tileset_cell?), so re-resolve.
-    return result if result == true && !ms_cross_tileset_cell?(x, y)
+    return result if result == true && !ms_cross_tileset_cell?(x, y) && !ms_passage_override_cell?(x, y)
     # Extended layer tiles
     MakerStudio.each_extended_tile_at(x, y) do |tile_id, tile_data|
       if tile_data && tile_data["autotile_name"]
@@ -658,9 +688,9 @@ class Game_Map
       if td && td["tileset_id"]
         ts = $data_tilesets[td["tileset_id"].to_i]
         next unless ts
-        terrain = GameData::TerrainTag.try_get(ts.terrain_tags[tid])
+        terrain = GameData::TerrainTag.try_get(MakerStudio.terrain_id(ts.terrain_tags, tid, td))
       else
-        terrain = GameData::TerrainTag.try_get(@terrain_tags[tid])
+        terrain = GameData::TerrainTag.try_get(MakerStudio.terrain_id(@terrain_tags, tid, td))
       end
       return false if terrain.bridge && $PokemonGlobal.bridge > 0
       return true if terrain.deep_bush && passage & 0x40 == 0x40
@@ -678,7 +708,7 @@ class Game_Map
     end
     # The engine answered from the map Table read against the MAP's own tileset —
     # meaningless on a cross-tileset cell (see ms_cross_tileset_cell?), so re-resolve.
-    return result if result == true && !ms_cross_tileset_cell?(x, y)
+    return result if result == true && !ms_cross_tileset_cell?(x, y) && !ms_passage_override_cell?(x, y)
     # Extended layer tiles
     MakerStudio.each_extended_tile_at(x, y) do |tile_id, tile_data|
       if tile_data && tile_data["autotile_name"]
@@ -856,7 +886,7 @@ class Game_Map
       else
         terrain_tags = @terrain_tags
       end
-      terrain = GameData::TerrainTag.try_get(terrain_tags[tid])
+      terrain = GameData::TerrainTag.try_get(MakerStudio.terrain_id(terrain_tags, tid, td))
       if terrain && terrain.id != :None
         if terrain.bridge
           if $PokemonGlobal.bridge == 0
@@ -974,7 +1004,7 @@ class Debug_Passability
       if tile_data && tile_data["tileset_id"]
         ts = $data_tilesets[tile_data["tileset_id"].to_i]
         next unless ts
-        terrain = GameData::TerrainTag.try_get(ts.terrain_tags[tile_id])
+        terrain = GameData::TerrainTag.try_get(MakerStudio.terrain_id(ts.terrain_tags, tile_id, tile_data))
         if terrain && terrain.id != :None
           if terrain.bridge
             next if $PokemonGlobal.bridge == 0
@@ -994,7 +1024,7 @@ class Debug_Passability
         return true if $game_map.send(:resolve_tile_priority, tile_id, tile_data, ts.priorities) == 0
         next
       end
-      terrain = GameData::TerrainTag.try_get($game_map.terrain_tags[tile_id])
+      terrain = GameData::TerrainTag.try_get(MakerStudio.terrain_id($game_map.terrain_tags, tile_id, tile_data))
       if terrain && terrain.id != :None
         if terrain.bridge
           next if $PokemonGlobal.bridge == 0

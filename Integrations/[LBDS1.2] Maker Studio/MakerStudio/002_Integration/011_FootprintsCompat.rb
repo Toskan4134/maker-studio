@@ -40,6 +40,8 @@ if defined?(FootprintsSettings) && Sprite_Character.method_defined?(:update_foot
         tile_id = tile_data && tile_data["tile_id"].to_i
       end
       return GameData::TerrainTag.try_get(0) if tile_id.nil?
+      override = tile_data && tile_data["terrain_tag_override"]
+      return GameData::TerrainTag.try_get(override.to_i) if override
       if tile_data && tile_data["autotile_name"]
         tag = tile_data["terrain_tag"]
         resolved = resolve_extra_autotile_data(tile_data)

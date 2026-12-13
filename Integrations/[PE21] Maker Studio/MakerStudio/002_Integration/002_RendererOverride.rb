@@ -110,8 +110,9 @@ module MakerStudio
   end
 
   #---------------------------------------------------------------------------
-  # Resolve tile priority from its source tileset, with baked data as a fallback.
+  # Resolve tile priority: the user's override, then its source tileset, with baked data as a fallback.
   def resolve_band_priority(map, tid, td)
+    return td["priority_override"].to_i if td && td["priority_override"]
     if td && td["autotile_name"]
       source_id = td["tileset_id"]
       entry = DataStore.get_expanded_autotile(td["autotile_name"], source_id)
@@ -537,7 +538,7 @@ class TilemapRenderer
   # scales past its own cell (and a hard camera cut) still has a sprite ready.
   EXT_POOL_MARGIN = 2
 
-  alias __mkst__initialize initialize unless method_defined?(:__mkst__initialize)
+  alias __mkst__initialize initialize unless private_method_defined?(:__mkst__initialize)
   def initialize(viewport)
     __mkst__initialize(viewport)
     # Screen-cell sprite pool for extended layers: @ext_pool[i][j][slot], sized to
@@ -622,9 +623,9 @@ class TilemapRenderer
     bind_native_prop_tile(tile, props, entry && entry[1], map, tile_id) if props
     # The engine took shows_reflection / bridge from the MAP's tileset terrain tag
     # for the id in the Table. A cross-tileset tile keeps its FOREIGN tileset's id
-    # there, so that terrain belongs to an unrelated tile — re-derive both from the
-    # tileset the tile actually came from.
-    apply_cross_tileset_terrain_flags(tile, props) if props && props["tileset_id"]
+    # there, so that terrain belongs to an unrelated tile, and a terrain override
+    # replaces it — re-derive both from the tile's own terrain.
+    apply_terrain_flags(tile, props) if props && (props["tileset_id"] || props["terrain_tag_override"])
     own_pri = props ? resolve_tile_priority(tile.tile_id, props, map) : tile.priority
     tile.cell_band = own_pri >= 1 ? own_pri : 0
     tile.ms_ground_z = ground_band_z(map, idx, layer)
@@ -677,7 +678,7 @@ class TilemapRenderer
     end
 
     return unless tile.visible
-    pri = props["priority"]
+    pri = props["priority_override"] || props["priority"]
     tile.priority = pri.to_i if pri
     apply_native_visual_state(tile, props, has_effects, tile.tile_id)
   end
@@ -701,11 +702,11 @@ class TilemapRenderer
     v
   end
 
-  # Reflection / bridge flags for a cross-tileset tile, from ITS tileset.
-  def apply_cross_tileset_terrain_flags(tile, props)
-    ts = $data_tilesets[props["tileset_id"].to_i]
-    return unless ts
-    data = GameData::TerrainTag.try_get(ts.terrain_tags[tile.tile_id] || 0)
+  # Reflection / bridge flags from the tile's override, else ITS tileset.
+  def apply_terrain_flags(tile, props)
+    ts = props["tileset_id"] ? $data_tilesets[props["tileset_id"].to_i] : nil
+    return unless ts || props["terrain_tag_override"]
+    data = GameData::TerrainTag.try_get(MakerStudio.terrain_id(ts ? ts.terrain_tags : [], tile.tile_id, props) || 0)
     tile.shows_reflection = data ? !!data.shows_reflections : false
     tile.bridge = data ? !!data.bridge : false
   end
@@ -719,10 +720,9 @@ class TilemapRenderer
     layer >= cut ? 2 : 0
   end
 
-  # Lowest native layer at the cell holding a shadow source or a fully
-  # impassable tile (NATIVE_LAYERS if none) — the editor's computeShadowCut.
-  # A layer prefix, not a per-tile test: testing each tile alone lifted an
-  # impassable layer-1 tile over the passable tiles stacked on layers 2-3.
+  # Lowest native layer at the cell holding a shadow source (NATIVE_LAYERS if
+  # none) — the editor's computeShadowCut. Passage is ignored: it is collision,
+  # not height, and cutting at impassable tiles punched holes in shadows.
   def shadow_cut_layer(map, idx, env)
     layers = MakerStudio::NATIVE_LAYERS
     rpg = map.instance_variable_get(:@map)
@@ -735,8 +735,6 @@ class TilemapRenderer
       props = entry ? entry[0] : nil
       next if tid == 0 && !(props && props["autotile_name"])
       return l if env[:source_keys][idx * layers + l]
-      p = resolve_shadow_tile_passage(tid, props, map.passages)
-      return l if p && (p & 0x0F) == 0x0F
     end
     layers
   end
@@ -1121,31 +1119,6 @@ class TilemapRenderer
   end
 
   #---------------------------------------------------------------------------
-  # Resolve passage for shadow z-splitting, honouring nativeProperties overrides.
-  #---------------------------------------------------------------------------
-  def resolve_shadow_tile_passage(tid, entry, default_passages)
-    return entry["passage"].to_i if entry && entry["passage"]
-    if entry && entry["autotile_name"]
-      source_id = entry["tileset_id"]
-      auto_entry = MakerStudio::DataStore.get_expanded_autotile(entry["autotile_name"], source_id)
-      return auto_entry["passage"].to_i if auto_entry && auto_entry["passage"]
-      if source_id
-        ts = $data_tilesets[source_id.to_i]
-        if ts && ts.autotile_names
-          idx = ts.autotile_names.index(entry["autotile_name"])
-          return ts.passages[(idx + 1) * MakerStudio::TILES_PER_AUTOTILE] || 0 if idx
-        end
-        return default_passages[tid] || 0
-      end
-    end
-    if entry && entry["tileset_id"]
-      ts = $data_tilesets[entry["tileset_id"].to_i]
-      return ts ? (ts.passages[tid] || 0) : 0
-    end
-    return default_passages[tid] || 0
-  end
-
-  #---------------------------------------------------------------------------
   # Resolve priority for a tile. LIVE-FIRST — mirrors the editor's
   # resolveTilePriority: the autotile config / referenced tileset is
   # authoritative so tileset property edits reach already-painted tiles
@@ -1154,6 +1127,7 @@ class TilemapRenderer
   # Tilesets.rxdata never re-saved with the expanded_autotiles config).
   #---------------------------------------------------------------------------
   def resolve_tile_priority(tile_id, tile_data, map)
+    return tile_data["priority_override"].to_i if tile_data && tile_data["priority_override"]
     # Extra autotile: resolve live from config / autotile slots
     if tile_data && tile_data["autotile_name"]
       pri = resolve_autotile_priority(tile_data["autotile_name"], map, tile_data["tileset_id"])
