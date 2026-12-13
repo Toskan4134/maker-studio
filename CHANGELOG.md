@@ -5,6 +5,43 @@ releases: see [GitHub Releases](https://github.com/Toskan4134/maker-studio/relea
 
 User guides and mod API reference: https://makerstudio.toskan.es/
 
+## v1.12.0
+
+Maker Studio 1.12.0 adds Live Share (beta) to edit a project with other people in real time, per-tile priority, terrain and passage, animated fogs and panoramas with presets, named self switches and an Audio Browser that keeps playing after you close it. Layers can be hidden only in the editor, shadows fall over blocked tiles, settings live in fewer files and Supporter licenses move to a new store.
+
+### Additions
+- 🤝 **Live Share (beta)** (Supporter to host, free to join) — edit one project with other people in real time from **File → Live Share (beta)**. The host shares a session code and admits each guest; everyone sees each other's cursors, can follow someone's view, and gets map edits as they happen and saved data, scripts, plugins, graphics and audio as soon as they are saved. Project mods are installed only after you agree to each one. The host can kick or ban participants. Everyone needs the same project open, for example a clone of the same Git repository, and the same Maker Studio version.
+- 🧱 **Priority, terrain and passage per tile** — **Priority**, **Terrain** and **Passage** in **Tile Properties** override what the Tileset Editor says for the tiles you paint, and only for those. Each direction, **Bush** and **Counter** cycle **Auto → On → Off** on their own, and **Auto** keeps following the tileset. **Tile Info** shows whether the values you will paint are **Default** or **Custom**. Update the integration to get them in-game.
+- 🌫️ **Animated fogs and panoramas** — fog and panorama layers play animated GIF and WebP images on a loop, in the editor and in game on mkxp-z engines (Essentials v20+ and La Base de Sky). The graphic picker plays them too.
+- ⭐ **Fog and panorama presets** — **Presets** in the fog, panorama and custom group popups saves the image and every setting under a name, with a preview, and applies it with one click.
+- 🔘 **Named self switches** — every self switch list has **Add new** to create your own beyond A–D. Name, rename and delete them like Terrain Tag labels; self switches your events already use appear on their own.
+- 🎞️ **Animation preview** — on a character sheet, **Preview animation** in the graphic picker plays a row, a column or every frame at the event page's speed, with zoom and pan.
+- 🔁 **Repeat modes and background music in the Audio Browser** — the repeat button cycles **Repeat one**, **Repeat all** and **No repeat**, and **Keep playing after closing** (also in **Tools**) keeps the track going while you work. Audio subfolders show as folders in the browser and in every audio picker, and a name saved in several formats gets one row per file.
+- 🏠 **Replace a stamp on the map** — **Replace on map** in a stamp's row repaints every exact copy of it on the open map, with the stamp's current shadow, in one undo step.
+- 🧩 **Autotile source image** — the Autotile Pattern panel switches between the 48 patterns and the original image, which zooms; clicking a tile there picks the pattern it shows.
+- 🗺️ **Native tile graphics for events** — one tile of the map's own tileset used as an event page graphic is saved the RPG Maker XP way, so it works without the plugin. With **Tools → Maker Studio Features** off, the graphic picker works like RPG Maker XP.
+- 🛒 **New store** — Supporter licenses are sold at the new store, linked from **About** and the Welcome page: pay what you want from 15 €, use discount and gift codes, and find your keys or free a computer in **My licenses**.
+- 🧪 **Mods can install project files** — Mod API 1.0.5 lets mods write and remove images, audio and plugins in the project.
+
+### Fixes
+- 🌫️ **Fogs stay in place after a transfer** — a fog no longer shifts or wraps when you arrive from another map. The subtract blend mode draws as in-game, and hiding one fog, panorama or shadow no longer hides its whole group.
+- 👣 **Player Touch works on walkable picker tiles**, and the shadows of Overworld Shadows EX stay visible on them.
+- 🔄 **A soft reset no longer crashes the game** with the integration installed.
+- ↩️ **Q and W rotate like the rotate buttons** without moving the selection.
+- 📊 **Your global stats are no longer reset** when you restart the app.
+- 🪟 **Dialogs open and stay below the title bar** when you drag or resize them.
+- 🖥️ **Git no longer flashes console windows** on Windows.
+
+### Changes
+- 👁️ **Hide a layer only in the editor** — a click on a layer's eye now hides it in Maker Studio while it still shows in the game. **Ctrl+click** (the eye turns red) or **Hide in Game** in its right-click menu also hides it in game.
+- 🌳 **Shadows fall over blocked tiles** — a shadow now covers water, walls, fences and any other impassable tile it crosses, instead of leaving a tile-sized hole on each one. Only the tiles that cast a shadow, overhead tiles and extended layers stay in front of it. The editor, the Game Simulator, image export and the game all agree. Update the integration (**Help → Check Game Integration…**) to get it in-game.
+- 🗃️ **Settings in one file** — the editor's settings, stats, recent and favorite projects, window and branding preferences and global presets now live in a single `settings.json` in the app data folder. Each project keeps two files in `.maker-studio/`: `project.json`, with neighbor maps, project presets and the game executable, which you share through version control, and `local.json`, with your personal stats, which Git ignores. Your existing files move into them automatically the first time you open the new version. The project's other editor files also move from `Plugins/MakerStudio/003_Editor/` to `.maker-studio/`.
+- 🧠 **Redesigned advanced conditions** — rows stack in narrow columns, **ON / OFF** and comparisons are button pairs, the green **Add** button opens a menu of row types, and removing a row asks first while highlighting what goes.
+- 💧 **Holding Alt shows the eyedropper** — over the map, the cursor turns into the eyedropper while Alt is held, so you can tell an Alt+click picks a tile instead of painting. The eyedropper icon and cursor also have a new, closed pipette drawing.
+- ⌨️ **K plays and pauses the Game Simulator**, so Space stays free for panning.
+- 🔑 **Only days you use the app offline count** — the license is checked on every launch and allows 14 days of offline use since the last check; days the app stays closed no longer count.
+- 🏷️ **Maker Studio Autotiles and Effects is now Maker Studio Features** in the **Tools** menu.
+
 ## v1.11.1
 
 A fix release: huge tilesets draw as fast as small ones, a crash on Linux when scrolling through tilesets is gone, copied events paste after switching maps, and Maker Studio draws its own title bar, which you can hide on desktops that already show one.

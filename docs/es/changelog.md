@@ -2,14 +2,42 @@
 
 Cambios de cara al usuario en la app de Maker Studio y su plugin del lado del juego.
 
-## Sin publicar
+## v1.12.0
+
+Maker Studio 1.12.0 añade Live Share (beta) para editar un proyecto con otras personas en tiempo real, prioridad, terreno y paso por tile, nieblas y panoramas animados con presets, interruptores locales con nombre y un Explorador de audio que sigue sonando al cerrarlo. Las capas se pueden ocultar solo en el editor, las sombras cubren los tiles bloqueados, los ajustes ocupan menos archivos y las licencias Supporter pasan a una tienda nueva.
 
 ### Novedades
 - 🤝 **Live Share (beta)** (Supporter para abrir la sesión, gratis para unirse) — edita un proyecto con otras personas en tiempo real desde **Archivo → Live Share (beta)**. El anfitrión comparte un código de sesión y admite a cada invitado; todos ven los cursores de los demás, pueden seguir la vista de alguien y reciben los cambios de los mapas al momento, y los datos, scripts, plugins, gráficos y audio en cuanto se guardan. Los mods del proyecto solo se instalan si aceptas cada uno. El anfitrión puede expulsar o banear participantes. Todos necesitan el mismo proyecto abierto, por ejemplo un clon del mismo repositorio Git, y la misma versión de Maker Studio. Consulta [Live Share](live-share.md).
+- 🧱 **Prioridad, terreno y paso por tile** — **Prioridad**, **Terreno** y **Paso** en **Propiedades de tile** sustituyen lo que dice el Editor de tilesets para los tiles que pintas, y solo para ellos. Cada dirección, **Arbusto** y **Mostrador** alternan **Auto → Activado → Desactivado** por separado, y **Auto** sigue al tileset. **Información de tile** muestra si los valores que vas a pintar son **Por defecto** o **Personalizado**. Actualiza la integración para verlos en el juego.
+- 🌫️ **Nieblas y panoramas animados** — las capas de niebla y panorama reproducen imágenes GIF y WebP animadas en bucle, en el editor y en el juego con motores mkxp-z (Essentials v20+ y La Base de Sky). El selector de gráficos también las reproduce.
+- ⭐ **Preajustes de niebla y panorama** — **Preajustes** en las ventanas de niebla, panorama y grupos personalizados guarda la imagen y todos los ajustes con un nombre, con vista previa, y los aplica con un clic.
+- 🔘 **Interruptores locales con nombre** — cada lista de interruptores locales tiene **Añadir nuevo** para crear los tuyos además de A–D. Pon nombre, renombra y borra como las etiquetas de Terreno; los que tus eventos ya usan aparecen solos.
+- 🎞️ **Vista previa de animación** — en una hoja de personaje, **Previsualizar animación** en el selector de gráficos reproduce una fila, una columna o todos los fotogramas a la velocidad de la página del evento, con zoom y desplazamiento.
+- 🔁 **Modos de repetición y música de fondo en el Explorador de audio** — el botón de repetición alterna **Repetir una**, **Repetir todas** y **Sin repetición**, y **Seguir reproduciendo al cerrar** (también en **Herramientas**) mantiene la pista mientras trabajas. Las subcarpetas de audio aparecen como carpetas en el explorador y en todos los selectores de audio, y un nombre guardado en varios formatos tiene una fila por archivo.
+- 🏠 **Reemplazar un sello en el mapa** — **Reemplazar en el mapa** en la fila de un sello vuelve a pintar todas sus copias exactas en el mapa abierto, con la sombra actual del sello, en un solo paso de deshacer.
+- 🧩 **Imagen original del autotile** — el panel Patrones de autotile alterna entre los 48 patrones y la imagen original, que admite zoom; al hacer clic en un tile se elige el patrón que muestra.
+- 🗺️ **Gráficos de tile nativos para eventos** — un tile del tileset del propio mapa usado como gráfico de una página se guarda al estilo de RPG Maker XP, así que funciona sin el plugin. Con **Herramientas → Funciones de Maker Studio** desactivado, el selector de gráficos funciona como en RPG Maker XP.
+- 🛒 **Tienda nueva** — las licencias Supporter se venden en la tienda nueva, enlazada desde **Acerca de** y la página de bienvenida: paga lo que quieras desde 15 €, usa códigos de descuento y de regalo, y encuentra tus claves o libera un ordenador en **Mis licencias**.
+- 🧪 **Los mods pueden instalar archivos del proyecto** — la API de mods 1.0.5 permite a los mods escribir y borrar imágenes, audio y plugins en el proyecto.
+
+### Correcciones
+- 🌫️ **Las nieblas se quedan en su sitio tras un traslado** — una niebla ya no se desplaza ni se repite al llegar desde otro mapa. El modo de fusión de resta se dibuja como en el juego, y ocultar una niebla, panorama o sombra ya no oculta todo su grupo.
+- 👣 **Tocar jugador funciona en los tiles transitables del selector**, y las sombras de Overworld Shadows EX siguen visibles sobre ellos.
+- 🔄 **Un reinicio suave ya no cierra el juego** con la integración instalada.
+- ↩️ **Q y W giran como los botones de rotar** sin mover la selección.
+- 📊 **Tus estadísticas globales ya no se reinician** al volver a abrir la app.
+- 🪟 **Los diálogos se abren y se quedan bajo la barra de título** al arrastrarlos o redimensionarlos.
+- 🖥️ **Git ya no abre ventanas de consola** en Windows.
 
 ### Cambios
+- 👁️ **Ocultar una capa solo en el editor** — un clic en el ojo de una capa ahora la oculta en Maker Studio mientras se sigue viendo en el juego. **Ctrl+clic** (el ojo se vuelve rojo) u **Ocultar en el juego** en su menú contextual también la ocultan en el juego.
 - 🌳 **Las sombras cubren los tiles bloqueados** — una sombra cubre ahora agua, muros, vallas y cualquier otro tile intransitable que cruce, en lugar de dejar un hueco del tamaño de un tile en cada uno. Solo quedan por delante los tiles que proyectan una sombra, los tiles elevados y las capas extendidas. El editor, el Simulador de juego, la exportación de imagen y el juego coinciden. Actualiza la integración (**Ayuda → Comprobar integración del juego…**) para recibirlo en el juego.
-- 🗃️ **Ajustes en un solo archivo** — los ajustes del editor, las estadísticas, los proyectos recientes y favoritos, las preferencias de ventana y de marca y los presets globales están ahora en un único `settings.json` en la carpeta de datos de la app. Cada proyecto guarda dos archivos en `.maker-studio/`: `project.json`, con los mapas vecinos, los presets del proyecto y el ejecutable del juego, que compartes mediante control de versiones, y `local.json`, con tus estadísticas personales, que Git ignora. Tus archivos actuales se trasladan a ellos automáticamente la primera vez que abres la nueva versión.
+- 🗃️ **Ajustes en un solo archivo** — los ajustes del editor, las estadísticas, los proyectos recientes y favoritos, las preferencias de ventana y de marca y los presets globales están ahora en un único `settings.json` en la carpeta de datos de la app. Cada proyecto guarda dos archivos en `.maker-studio/`: `project.json`, con los mapas vecinos, los presets del proyecto y el ejecutable del juego, que compartes mediante control de versiones, y `local.json`, con tus estadísticas personales, que Git ignora. Tus archivos actuales se trasladan a ellos automáticamente la primera vez que abres la nueva versión. Los demás archivos del editor del proyecto también pasan de `Plugins/MakerStudio/003_Editor/` a `.maker-studio/`.
+- 🧠 **Condiciones avanzadas rediseñadas** — las filas se apilan en columnas estrechas, **ON / OFF** y las comparaciones son pares de botones, el botón verde **Añadir** abre un menú de tipos de fila, y quitar una fila pide confirmación mientras resalta lo que se borra.
+- 💧 **Mantener Alt muestra el cuentagotas** — sobre el mapa, el cursor se convierte en el cuentagotas mientras mantienes Alt, así sabes que Alt+clic elige un tile en lugar de pintar. El icono y el cursor del cuentagotas también tienen un nuevo dibujo de pipeta cerrada.
+- ⌨️ **K reproduce y pausa el Simulador de juego**, así Espacio queda libre para desplazar la vista.
+- 🔑 **Solo cuentan los días que usas la app sin conexión** — la licencia se comprueba en cada inicio y permite 14 días de uso sin conexión desde la última comprobación; los días con la app cerrada ya no cuentan.
+- 🏷️ **Autotiles y efectos de Maker Studio ahora se llama Funciones de Maker Studio** en el menú **Herramientas**.
 
 ## v1.11.1
 
