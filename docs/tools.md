@@ -251,6 +251,12 @@ folders for listening — no event needed. Switch between BGM, BGS, ME and SE, s
 play / pause / stop with volume and pitch. Pitch resamples like the game does: raising it plays the
 clip higher *and* faster.
 
+The repeat button under the transport cycles through **Repeat one** (the default — the track loops),
+**Repeat all** (when a track ends the next one in the list plays, wrapping back to the first) and
+**No repeat**. Turn on the **Keep playing after closing** switch at the bottom of the browser — or **Tools → Keep Audio Playing After Close** —
+to keep listening while you work. Reopening the browser brings you back to the track that is playing,
+with its volume and pitch; press Stop there, or switch the option off, to end it.
+
 Subfolders such as `Audio/SE/Cries/` show up as folders you can expand, in the Audio Browser and in
 every audio picker (Play SE, Play BGM, Map Audio…), so you can pick a nested file without browsing for it.
 
