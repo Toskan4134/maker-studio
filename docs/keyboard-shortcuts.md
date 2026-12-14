@@ -44,7 +44,7 @@ When a dialog is open, its shortcuts take over from the workspace. **Reset App**
 | W | Rotate brush clockwise |
 | A | Toggle custom brush — switch between your last-used [custom brush](tools.md#custom-shape-brush) and the default square brush |
 | Ctrl + B | [Use the map selection as your brush](tools.md#turning-a-selection-into-your-brush) |
-| Shift + paint | Paint without changing neighbouring autotiles (fixed gesture) |
+| Shift + paint / erase | Paint or erase without changing neighbouring autotiles (fixed gesture) |
 | Shift + drag (Rectangle / Ellipse) | Keep width and height equal (fixed gesture) |
 | Ctrl + drag | Lock painting to one axis (fixed gesture) |
 
