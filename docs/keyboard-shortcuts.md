@@ -31,6 +31,7 @@ When a dialog is open, its shortcuts take over from the workspace. **Reset App**
 | C | Collision overlay |
 | D | Dim mode |
 | Shift+C | Toggle the cell overlay for events |
+| P | Switch the map's render order between By Layers and By Priority |
 
 ## Brush
 
