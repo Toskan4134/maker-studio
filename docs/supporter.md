@@ -34,7 +34,7 @@ Ask the assistant to preview a map with its connected edges and reference images
 
 1. In Maker Studio, open **Settings → Supporter**.
 2. Choose **Buy lifetime license** or **Start 7-day free trial**. Both open the store.
-   - **Supporter Lifetime**: choose how much to pay (15 € or more) and select **Buy license**. If you have a discount or gift code, open **Have a code?** instead; a gift code needs no card.
+   - **Supporter Lifetime**: choose how much to pay (10 € or more) and select **Buy license**. If you have a discount or gift code, open **Have a code?** instead; a gift code needs no card.
    - **Free trial**: enter your email and select **Email me a key**. Each computer can use one trial.
 3. Copy the key from the email you receive (check your spam folder if it does not arrive within a few minutes). Return to **Settings → Supporter**, paste it into **License key** and select **Activate**.
 

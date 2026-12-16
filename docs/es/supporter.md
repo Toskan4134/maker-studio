@@ -34,7 +34,7 @@ Pide al asistente que previsualice un mapa con sus bordes conectados e imágenes
 
 1. En Maker Studio, abre **Ajustes → Supporter**.
 2. Selecciona **Comprar licencia de por vida** o **Probar gratis 7 días**. Las dos opciones abren la tienda.
-   - **Supporter Lifetime**: elige cuánto pagar (15 € o más) y pulsa **Comprar licencia**. Si tienes un código de descuento o de regalo, abre **¿Tienes un código?**; con un código de regalo no hace falta tarjeta.
+   - **Supporter Lifetime**: elige cuánto pagar (10 € o más) y pulsa **Comprar licencia**. Si tienes un código de descuento o de regalo, abre **¿Tienes un código?**; con un código de regalo no hace falta tarjeta.
    - **Prueba gratuita**: escribe tu correo y pulsa **Enviarme la clave**. Cada equipo puede usar una prueba.
 3. Copia la clave del correo que recibas (si no llega en unos minutos, revisa la carpeta de spam). En **Ajustes → Supporter**, pégala en **Clave de licencia** y pulsa **Activar**.
 
