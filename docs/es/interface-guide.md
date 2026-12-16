@@ -262,7 +262,7 @@ muestra el cuadro de activación: pega tu **Clave de licencia** y pulsa **Activa
 gratis 7 días** / **Comprar licencia de por vida**. Debajo, **Qué obtienes como supporter** enumera
 todas las funciones con su descripción y estado de acceso. El grupo Free Trial (etiquetado **Prueba
 gratuita** en español) y Supporter incluyen todas las funciones comunes, como MCP, icono de ventana,
-barra de título coloreada, personalización de la pantalla de inicio y proyectos favoritos. Supporter
+barra de título personalizable, personalización de la pantalla de inicio y proyectos favoritos. Supporter
 también incluye el título e insignias Supporter, la insignia de Discord, el rol de Discord e iniciar
 una sesión de [Live Share](live-share.md).
 Supporter puede recibir algunas funciones nuevas antes de que estén disponibles para todos.
@@ -310,9 +310,10 @@ supera el alto disponible.
   tema, y después Oro, Esmeralda, Zafiro, Rubí, Amatista y Escarcha), o **Elegir imagen** para
   usar cualquier imagen tuya; **Restablecer** vuelve al icono normal. Cambia a la vez el icono de la ventana y el de la barra de tareas, y la pantalla de inicio
   también lo muestra.
-- **Barra de título coloreada** — **Aplicar el tema actual a la barra de título** hace que la
+- **Barra de título personalizable** — **Aplicar el tema actual a la barra de título** hace que la
   barra de título tome los colores y la fuente de tu tema y los siga al cambiar de tema o de modo
-  claro/oscuro; sin ella, la barra mantiene los colores y la fuente estándar.
+  claro/oscuro; sin ella, la barra mantiene los colores y la fuente estándar. **Mostrar el patrón de la
+  barra de título bajo el ratón** enseña el patrón de cuadros alrededor del puntero mientras está sobre la barra.
 - **Título e insignias Supporter** — añade Supporter al título de la ventana de Maker Studio y a la
   pantalla de inicio, y muestra una insignia en la pantalla de inicio y en el cuadro Acerca de.
 - **Proyectos favoritos** — marca proyectos en la pantalla de inicio con una estrella, arrástralos

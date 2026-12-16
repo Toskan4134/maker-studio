@@ -21,7 +21,7 @@ Supporter incluye estas funciones. También puedes usarlas durante la prueba gra
 | **Proyectos favoritos** | Marca proyectos con una estrella en la pantalla de bienvenida y arrástralos para ordenar la lista. Ábrelos desde Inicio o la barra de tareas de Windows, el menú de aplicaciones de Linux o el Dock de macOS. |
 | **Pantalla de bienvenida** | Elige una imagen de fondo y ajusta su oscurecimiento y desenfoque. |
 | **Icono de la ventana** | Elige uno de los iconos incluidos o usa tu propia imagen. |
-| **Color de la barra de título (Windows)** | Aplica los colores del tema activo a la barra de título de la ventana. |
+| **Barra de título personalizable** | Aplica los colores de tu tema a la barra de título y muestra su patrón bajo el ratón. |
 | **Servidor MCP** | Conecta Codex, Claude Code u otro asistente local compatible para leer y editar tu proyecto. Desde la pestaña Supporter puedes copiar un comando de configuración o el JSON. |
 
 La edición de mapas y eventos forma parte del editor. El título, las insignias, el rol de Discord e iniciar una sesión de Live Share requieren una licencia Supporter.
