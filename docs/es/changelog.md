@@ -2,6 +2,29 @@
 
 Cambios de cara al usuario en la app de Maker Studio y su plugin del lado del juego.
 
+## v1.12.1
+
+Una versión de corrección: los proyectos con muchos tilesets se abren en menos de un segundo y usan mucha menos memoria, los archivos que cambia otro programa se recargan en el editor en vez de sobrescribirse, los tiles quedan alineados al píxel y los puentes en capas extendidas funcionan con los puentes automáticos de La Base de Sky 1.3.2. Además, el editor puede dibujar el mapa por prioridades, como se ve en el juego.
+
+### Novedades
+- 🧭 **Orden de renderizado** — **Mapa → Orden de renderizado** (o **P**, o el botón **Capas / Prioridad** de la barra de herramientas) cambia el editor de mapas entre **Por capas**, que dibuja las capas en orden con todos los eventos encima, y **Por prioridades**, que dibuja el mapa como se ve en el juego. Tu elección se recuerda.
+- 🔄 **Los archivos cambiados fuera de Maker Studio se recargan** — los mapas, tilesets y la base de datos que escribe otro programa, un script o el servidor MCP se recargan en el editor abierto en vez de sobrescribirse en el siguiente guardado. Si tienes cambios sin guardar en ellos, Maker Studio pregunta si cargar la versión del disco o quedarte con la tuya.
+- 🎯 **Ir al mapa actual** — un botón nuevo en el árbol de mapas muestra el mapa abierto.
+- 🧩 **Shift+borrar conserva los autotiles vecinos** — igual que Shift+pintar, borrar con Shift pulsado deja sin cambios los autotiles de alrededor.
+- 💶 **Supporter Lifetime desde 10 €** — el precio mínimo baja de 15 € a 10 €.
+
+### Correcciones
+- ⚡ **Los proyectos se abren más rápido y usan menos memoria** — los gráficos de tileset se cargan al abrir cada mapa en vez de todos a la vez al abrir el proyecto, así que un proyecto con 89 tilesets se abre en menos de un segundo en vez de cinco y usa cientos de MB menos.
+- 🧱 **Los tiles quedan alineados al píxel** — los tiles ya no saltan un píxel en el editor de mapas, y la vista previa de mapas vecinos no muestra costuras entre tiles, conserva cada píxel al hacer zoom y se abre sin saltos.
+- 🎮 **Correcciones en el juego** — los puentes pintados en capas extendidas funcionan con los puentes automáticos de La Base de Sky 1.3.2, y los eventos marcados para ir por encima de un puente se dibujan encima mientras el jugador pasa por debajo; el plugin carga en juegos de La Base de Sky que no incluyen la librería JSON de Ruby; los eventos de Botón de acción con un gráfico de tile de otro tileset se activan al hablarles; y la recarga en vivo aplica los cambios de paso, prioridad y terreno a los tiles de otros tilesets. Actualiza la integración (**Ayuda → Comprobar integración del juego…**) para recibir estas correcciones.
+- 🕹️ **El Simulador de juego dibuja los eventos de tile** con el tileset del mapa en vez de un marcador provisional.
+- 🗂️ **Los desplegables de prioridad y terreno del Editor de tilesets** muestran solo los valores predefinidos, con nombre y en uso, en vez de cientos de números sueltos cuando un mod añade uno alto.
+- 👁️ **Un segundo Alt+clic en el ojo de una capa vuelve a mostrar las demás.**
+- 📜 **La paleta de tiles conserva su desplazamiento** tras **Editar tileset**.
+- 🔽 **Los desplegables se quedan dentro de su panel**, y el selector de interruptor local ocupa toda su fila.
+- 🔧 **El diálogo de Git ya no se queda colgado** cuando git deja de responder, y se puede cerrar mientras carga.
+- 🖼️ **El servidor MCP vuelve a leer un gráfico cuando cambia en el disco**, así que las vistas previas de mapas ya no dibujan tiles equivocados tras reconstruir un tileset.
+
 ## v1.12.0
 
 Maker Studio 1.12.0 añade Live Share (beta) para editar un proyecto con otras personas en tiempo real, prioridad, terreno y paso por tile, nieblas y panoramas animados con presets, interruptores locales con nombre y un Explorador de audio que sigue sonando al cerrarlo. Las capas se pueden ocultar solo en el editor, las sombras cubren los tiles bloqueados, los ajustes ocupan menos archivos y las licencias Supporter pasan a una tienda nueva.

@@ -5,6 +5,29 @@ releases: see [GitHub Releases](https://github.com/Toskan4134/maker-studio/relea
 
 User guides and mod API reference: https://makerstudio.toskan.es/
 
+## v1.12.1
+
+A fix release: projects with many tilesets open in under a second and use far less memory, files changed by another program reload in the editor instead of being overwritten, tiles stay pixel-aligned, and bridges on extended layers work with the automatic bridges of La Base de Sky 1.3.2. The map editor can also draw the map by priority, as it looks in game.
+
+### Additions
+- 🧭 **Render order** — **Map → Render Order** (or **P**, or the **Layers / Priority** toolbar button) switches the map editor between **By Layers**, which draws the layers in order with every event on top, and **By Priority**, which draws the map as it looks in game. Your choice is remembered.
+- 🔄 **Files changed outside Maker Studio reload** — maps, tilesets and the database written by another program, a script or the MCP server reload in the open editor instead of being overwritten by its next save. If you have unsaved changes in them, Maker Studio asks whether to load the version on disk or keep yours.
+- 🎯 **Scroll to the current map** — a new button in the map tree brings the open map into view.
+- 🧩 **Shift+erase keeps neighbouring autotiles** — like Shift+paint, erasing with Shift held leaves the autotiles around it unchanged.
+- 💶 **Supporter Lifetime from 10 €** — the minimum price drops from 15 € to 10 €.
+
+### Fixes
+- ⚡ **Projects open faster and use less memory** — tileset graphics load when a map opens instead of all at once when the project opens, so a project with 89 tilesets opens in under a second instead of five and uses hundreds of MB less.
+- 🧱 **Tiles stay pixel-aligned** — tiles no longer jump by one pixel in the map editor, and the neighbor maps preview has no seams between tiles, keeps every pixel when you zoom in and opens without a jump.
+- 🎮 **In-game fixes** — bridges painted on extended layers work with the automatic bridges of La Base de Sky 1.3.2, and events marked to go above a bridge draw above it while the player walks underneath; the plugin loads on La Base de Sky games that ship without Ruby's JSON library; Action Button events with a tile graphic from another tileset trigger when you talk to them; and live reload applies passage, priority and terrain edits to tiles from other tilesets. Update the integration (**Help → Check Game Integration…**) to get these fixes.
+- 🕹️ **The Game Simulator draws tile events** with the map's tileset instead of a placeholder marker.
+- 🗂️ **Priority and terrain dropdowns in the Tileset Editor** list the built-in, named and used values only, instead of hundreds of bare numbers when a mod adds a high one.
+- 👁️ **A second Alt+click on a layer's eye shows the other layers again.**
+- 📜 **The tileset palette keeps its scroll position** after **Edit Tileset**.
+- 🔽 **Dropdowns stay inside their panel**, and the self switch selector fills its row.
+- 🔧 **The Git dialog no longer hangs** when git stops responding, and it can be closed while it loads.
+- 🖼️ **The MCP server reads a graphic again once it changes on disk**, so map previews no longer draw the wrong tiles after a tileset is rebuilt.
+
 ## v1.12.0
 
 Maker Studio 1.12.0 adds Live Share (beta) to edit a project with other people in real time, per-tile priority, terrain and passage, animated fogs and panoramas with presets, named self switches and an Audio Browser that keeps playing after you close it. Layers can be hidden only in the editor, shadows fall over blocked tiles, settings live in fewer files and Supporter licenses move to a new store.
