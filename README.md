@@ -7,7 +7,7 @@
 **Editor — direct download**
 
 [![Windows .exe](https://img.shields.io/badge/Windows-.exe_%28installer%29-0078D4?style=for-the-badge)](https://github.com/Toskan4134/maker-studio/releases/latest/download/Maker.Studio_x64-setup.exe)
-[![Windows .msi](https://img.shields.io/badge/Windows-.msi_%28alternative%29-0078D4?style=for-the-badge)](https://github.com/Toskan4134/maker-studio/releases/latest/download/Maker.Studio_x64_en-US.msi)
+[![Windows .msi](https://img.shields.io/badge/Windows-.msi_%28alternative%29-0078D4?style=for-the-badge)](https://github.com/Toskan4134/maker-studio/releases/latest/download/Maker.Studio_x64-setup.msi)
 [![macOS .dmg](https://img.shields.io/badge/macOS-.dmg_%28Apple_Silicon%29-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Toskan4134/maker-studio/releases/latest/download/Maker.Studio_aarch64.dmg)
 [![Linux .AppImage](https://img.shields.io/badge/Linux-.AppImage_%28universal%29-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/Toskan4134/maker-studio/releases/latest/download/Maker.Studio_x86_64.AppImage)
 [![Linux .deb](https://img.shields.io/badge/Linux-.deb_%28Debian%2FUbuntu%29-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/Toskan4134/maker-studio/releases/latest/download/Maker.Studio_amd64.deb)

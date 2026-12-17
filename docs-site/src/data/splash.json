@@ -17,7 +17,7 @@
         "icon": "windows",
         "meta": { "en": "Windows 10/11 · 64-bit", "es": "Windows 10/11 · 64 bits" },
         "primary": { "label": { "en": "Installer .exe", "es": "Instalador .exe" }, "file": "Maker.Studio_x64-setup.exe" },
-        "alt": [{ "label": { "en": ".msi package", "es": "Paquete .msi" }, "file": "Maker.Studio_x64_en-US.msi" }]
+        "alt": [{ "label": { "en": ".msi package", "es": "Paquete .msi" }, "file": "Maker.Studio_x64-setup.msi" }]
       },
       {
         "os": "macOS",
