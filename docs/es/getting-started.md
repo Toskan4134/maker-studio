@@ -121,7 +121,7 @@ Usa una carpeta `MakerStudioTransfer` en la raíz del proyecto para transferir m
 
 El panel del Árbol de mapas, a la izquierda, muestra todos los mapas de tu proyecto, organizados en la misma jerarquía que configuraste en RPG Maker XP. Haz doble clic en cualquier mapa para abrirlo en una pestaña nueva. Los mapas con un punto indicador junto a su nombre tienen cambios sin guardar.
 
-Al abrir un proyecto aparece una tarjeta de "Cargando proyecto..." en el área del editor de mapas que lista cada paso de carga (mapas, tilesets, datos del sistema, apertura del primer mapa y gráficos de tileset) con un contador de progreso. El resto de la interfaz permanece visible alrededor, y la tarjeta desaparece cuando todo —incluidos todos los gráficos de tileset— ha terminado de cargar, dejando el primer mapa listo para editar.
+Al abrir un proyecto aparece una tarjeta de "Cargando proyecto..." en el área del editor de mapas que lista cada paso de carga (mapas, tilesets, datos del sistema y apertura del primer mapa). El resto de la interfaz permanece visible alrededor, y la tarjeta desaparece cuando el primer mapa está listo para editar. Cada mapa carga sus gráficos de tileset al abrirlo, así que los proyectos abren rápido y usan menos memoria.
 
 ## Navegación
 

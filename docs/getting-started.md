@@ -121,7 +121,7 @@ Use an existing `MakerStudioTransfer` directory at the project root to transfer 
 
 The Map Tree panel on the left shows every map in your project, organized in the same hierarchy you set up in RPG Maker XP. Double-click any map to open it in a new editor tab. Maps with a dot indicator next to their name have unsaved changes.
 
-When you open a project, a "Loading project..." card appears in the map editor area listing each load step (maps, tilesets, system data, opening the first map, and tileset graphics) with a progress count. The rest of the layout stays visible around it, and the card disappears once everything -- including all tileset graphics -- has loaded, leaving the first map ready to edit.
+When you open a project, a "Loading project..." card appears in the map editor area listing each load step (maps, tilesets, system data, and opening the first map). The rest of the layout stays visible around it, and the card disappears once the first map is ready to edit. Each map loads its tileset graphics when you open it, so projects open quickly and use less memory.
 
 ## Navigation
 
