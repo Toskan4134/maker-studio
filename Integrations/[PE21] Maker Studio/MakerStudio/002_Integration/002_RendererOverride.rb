@@ -538,6 +538,9 @@ class TilemapRenderer
   # scales past its own cell (and a hard camera cut) still has a sprite ready.
   EXT_POOL_MARGIN = 2
 
+  # An active bridge deck sorts like the engine's: under the characters, above the shadows (z=1).
+  EXT_BRIDGE_DECK_Z = defined?(BRIDGE_DECK_Z) ? BRIDGE_DECK_Z : 2
+
   alias __mkst__initialize initialize unless private_method_defined?(:__mkst__initialize)
   def initialize(viewport)
     __mkst__initialize(viewport)
@@ -819,6 +822,14 @@ class TilemapRenderer
     (y * SOURCE_TILE_HEIGHT) + (band * SOURCE_TILE_HEIGHT) + SOURCE_TILE_HEIGHT + 1 - off
   end
 
+  # z of an overhead extended tile. A bridge tile drops to the deck while the bridge
+  # is up; otherwise it stays 1 px over native tiles, under the +3 the engine gives
+  # a character standing on the deck (LBDS 1.3.2).
+  def ms_ext_overhead_z(sprite, y, band)
+    return EXT_BRIDGE_DECK_Z + (sprite.ext_z_offset || 0) if sprite.bridge && $PokemonGlobal.bridge > 0
+    ms_overhead_tile_z(y, band) + (sprite.bridge ? 1 : (sprite.ext_z_offset || 0))
+  end
+
   #---------------------------------------------------------------------------
   # Load extended data for every map in the factory and build the sprites that
   # are NOT pooled (shadows, fog). Runs once per data change, not per frame.
@@ -934,7 +945,7 @@ class TilemapRenderer
               # Overhead tiles interleave with the player, so their z follows the
               # sprite's SCREEN row, not its map row — pixel-aligned like the
               # native path (see ms_overhead_tile_z).
-              z = ms_overhead_tile_z(j - EXT_POOL_MARGIN, band) + (sprite.ext_z_offset || 0)
+              z = ms_ext_overhead_z(sprite, j - EXT_POOL_MARGIN, band)
               sprite.z = z if sprite.z != z
             end
             @autotiles.set_src_rect(sprite, sprite.ms_src_id || sprite.tile_id) if sprite.animated
@@ -954,6 +965,7 @@ class TilemapRenderer
     sprite.ms_gen = @ext_gen
     sprite.ms_src_id = nil
     sprite.cell_band = nil
+    sprite.bridge = false
     # Cleared first: setup_extended_sprite_bitmap leaves the bitmap untouched when
     # it cannot resolve the tile, which would keep the previous cell's graphic.
     sprite.bitmap = nil
@@ -982,6 +994,7 @@ class TilemapRenderer
     z_offset = (slot + 1) * EXT_LAYER_Z_OFFSET
     sprite.ext_z_offset = z_offset
     sprite.cell_band = eff
+    sprite.bridge = !!map.extended_tile_terrain(tile_id, tile_data)&.bridge
     sprite.z = 2 + z_offset if eff == 0   # ground band, above shadows (z=1)
     sprite.visible = false                # positioned first, shown by the caller
   end

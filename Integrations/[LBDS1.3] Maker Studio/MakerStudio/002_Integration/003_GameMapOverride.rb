@@ -152,7 +152,6 @@ class Game_Map
       return GameData::TerrainTag.try_get(MakerStudio.terrain_id(@terrain_tags, tile_id, tile_data))
     end
   end
-  private :extended_tile_terrain
 
   #---------------------------------------------------------------------------
   # Resolve passage for a tile, checking per-tile override first.
@@ -532,6 +531,30 @@ class Game_Map
     return GameData::TerrainTag.try_get(0)
   end
   private :native_layer_terrain_tag
+
+  #---------------------------------------------------------------------------
+  # bridge_tile_id_at (LBDS 1.3.2+)
+  #
+  # The engine takes an event's bridge level and its depth over the deck from
+  # this method, which reads native layers only — an NPC on a bridge painted on
+  # an extended layer sorted under the planks.
+  #---------------------------------------------------------------------------
+  if method_defined?(:bridge_tile_id_at)
+    alias __mkst__bridge_tile_id_at bridge_tile_id_at unless method_defined?(:__mkst__bridge_tile_id_at)
+    def bridge_tile_id_at(x, y)
+      native = __mkst__bridge_tile_id_at(x, y)
+      return native if native || !MakerStudio::ENABLED || !valid?(x, y)
+      idx = y * width + x
+      MakerStudio.ext_layers_index_for(@map_id, width).reverse_each do |layer|
+        td = layer[:tiles][idx]
+        next unless td
+        tid = td["tile_id"].to_i
+        # Callers index this map's priority/passage tables with the id; an extra autotile has none.
+        return tid if tid > 0 && extended_tile_terrain(tid, td)&.bridge
+      end
+      nil
+    end
+  end
 
   #---------------------------------------------------------------------------
   # bush?

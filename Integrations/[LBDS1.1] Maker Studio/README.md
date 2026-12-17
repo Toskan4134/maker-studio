@@ -7,8 +7,8 @@ Essentials v21.1.
 
 This is the 1.1.x sibling of the `[LBDS1.2] Maker Studio` build. Both LBDS releases share the same
 Essentials v21.1 engine base — `TilemapRenderer`, `Debug_Passability`,
-`$PokemonSystem.autotile_animations`, `Plugins/` auto-loader, and a bundled Ruby stdlib (so
-`require 'json'` works). The two builds carry the same fixes and are split only so the download
+`$PokemonSystem.autotile_animations`, `Plugins/` auto-loader. Neither ships the `json` stdlib on every install, so
+the plugin bundles its own JSON parser instead of `require 'json'`. The two builds carry the same fixes and are split only so the download
 matches your installed LBDS line — the engine base is the same on both, so either build runs on
 either version; the folder name just marks which line it is named for.
 

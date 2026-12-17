@@ -30,8 +30,6 @@
 #===============================================================================
 
 module MakerStudio
-  @region_tilesets = {}
-
   def self.region_tile(event)
     name = event && (event.instance_variable_get(:@ms_region_name) || event.instance_variable_get(:@character_name))
     return nil unless name.to_s.start_with?("../Tilesets/")
@@ -39,6 +37,13 @@ module MakerStudio
     return nil unless rect && rect[2] == 32 && rect[3] == 32
     x, y = rect
     name = name.sub("../Tilesets/", "")
+    # Live reload and map versioning swap $data_tilesets for fresh objects;
+    # a cache of the old ones would keep pre-reload passages.
+    unless @region_tilesets_source.equal?($data_tilesets)
+      @region_tilesets = {}
+      @ms_region_tileset_columns = {}
+      @region_tilesets_source = $data_tilesets
+    end
     event_map = event.instance_variable_get(:@map)
     tileset = event_map if event_map && event_map.tileset_name == name
     unless tileset || @region_tilesets.key?(name)
@@ -47,7 +52,6 @@ module MakerStudio
     end
     tileset ||= @region_tilesets[name]
     return nil unless tileset
-    @ms_region_tileset_columns ||= {}
     columns = @ms_region_tileset_columns[name]
     if !columns
       bitmap = RPG::Cache.tileset(name) if defined?(RPG::Cache) && RPG::Cache.respond_to?(:tileset)
@@ -331,10 +335,16 @@ class Game_Event
     def over_trigger?
       return __mkst_region_over_trigger unless MakerStudio.region_tile(self)
       name = @character_name
+      region_name = @ms_region_name
+      # The engine tests this cell's passage here; region_tile still needs the name.
+      @ms_region_name = name unless region_name
       @character_name = ""
       __mkst_region_over_trigger
     ensure
-      @character_name = name if name
+      if name
+        @character_name = name
+        @ms_region_name = region_name
+      end
     end
   end
 

@@ -152,7 +152,6 @@ class Game_Map
       return GameData::TerrainTag.try_get(MakerStudio.terrain_id(@terrain_tags, tile_id, tile_data))
     end
   end
-  private :extended_tile_terrain
 
   #---------------------------------------------------------------------------
   # Resolve passage for a tile, checking per-tile override first.
