@@ -301,7 +301,7 @@ when their content exceeds the available height.
   result as you drag the sliders, or *No background* when none is set.
 - **Window icon** — pick one of the variants (Maker Studio, in your theme's accent colours, then Gold,
   Emerald, Sapphire, Ruby, Amethyst, Frost), or **Choose image** to use any picture of your own;
-  **Reset** goes back to the standard icon. It changes the icon of the window and the taskbar at once, and the welcome screen shows it too.
+  **Reset** goes back to the standard icon. It changes the icon of the window and the taskbar at once, and the title bar and welcome screen show it too. It also changes the icon outside Maker Studio: on Windows, the shortcuts on the desktop, in the Start menu and pinned to the taskbar; on Linux, the application menu, dock favourites and desktop launchers; on macOS, the Dock and the app in Finder. If an icon does not update straight away, it does after signing out and back in.
 - **Customizable title bar** — two options for the Maker Studio title bar. **Apply the current
   theme to the title bar** makes it follow your current theme's colours, font and your colour edits;
   without it the bar keeps the standard colours and font. **Reveal the title bar pattern under the mouse** shows the checker pattern
