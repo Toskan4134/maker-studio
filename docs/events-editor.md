@@ -356,10 +356,11 @@ Pick a saved snippet and the right side shows its **name** on top and its **code
 
 You can also **select several snippets** — Ctrl+click to add one, Shift+click for a range, or click a **folder's name** to take everything inside it — and then **Move to** a folder, **Export** or **Delete** the lot in one action. **Export** / **Import** write and read snippet files, and exporting with a selection writes only the snippets you picked, so you can share a handful instead of your whole library.
 
-Four places share **one** snippet library, so anything you save in one shows up in the others:
+Five places share **one** snippet library, so anything you save in one shows up in the others:
 
 - the **Script** command,
 - the **Script** action inside Set Move Route,
+- the **Script** condition of a Conditional Branch,
 - the script box of a mod command that doesn't define its own fields,
 - the **Scripts** editor (Tools → Scripts), which has the same **Snippets** button in its toolbar.
 
