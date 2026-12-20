@@ -66,6 +66,7 @@ When a dialog is open, its shortcuts take over from the workspace. **Reset App**
 | Alt+1–9 | Toggle visibility for the numbered layer indices (1 for index 0 through 9 for index 8) |
 | Alt+V | Toggle Events layer visibility |
 | Alt + click a layer's eye icon | Show only that layer. Alt+click again restores the others (fixed gesture). |
+| Ctrl + click the Events eye icon | Hide only the events with a graphic; Ctrl+click again to hide only those without one, switching between the two (fixed gesture). |
 
 Tile layer navigation skips Events, Shadows, Fog, Panorama, and custom graphic groups. Extended layer indices can have gaps after deletion, so a number key selects by layer order while its Alt combination uses the layer index. See [Layers](layers.md#layer-panel).
 
