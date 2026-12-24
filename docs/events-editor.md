@@ -100,6 +100,7 @@ Events can have multiple pages, each with its own conditions, graphic, and comma
 
 - Click + to add a page.
 - Click x to remove a page. At least one page is always required.
+- Reopening an event takes you back to the page you last had open in it, until you close Maker Studio.
 - **Right-click a page tab** for **Copy Page** / **Cut Page** / **Paste Page**, above **Clone Page** /
   **Delete Page**. Unlike Clone (which duplicates a page within the same event), Copy/Cut/Paste works
   across events — copy a page from one event, open a different event, and paste it in as a new page.

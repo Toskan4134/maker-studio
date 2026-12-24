@@ -101,6 +101,7 @@ Los eventos pueden tener varias páginas, cada una con sus propias condiciones, 
 
 - Haz clic en + para añadir una página.
 - Haz clic en x para quitar una página. Siempre se requiere al menos una página.
+- Al reabrir un evento vuelves a la última página que tenías abierta en él, hasta que cierres Maker Studio.
 - **Clic derecho en una pestaña de página** para **Copiar página** / **Cortar página** / **Pegar
   página**, encima de **Clone Page** / **Delete Page**. A diferencia de Clone (que duplica una página
   dentro del mismo evento), Copiar/Cortar/Pegar funciona entre eventos distintos — copia una página
