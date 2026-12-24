@@ -6,9 +6,9 @@
 |------|-----|-------------|
 | Brush | B | Paint tiles. A translucent preview of the tile(s) you're about to place follows the cursor. Supports multi-tile stamps and adjustable brush size. Shift+paint places tiles without changing the neighbouring autotiles. Ctrl+drag locks painting to a single axis. |
 | Eraser | E | Erase tiles back to empty. Has its own adjustable eraser size. Ctrl+drag locks erasing to a single axis. |
-| Fill | F | Flood-fill a contiguous area with the selected tile — or with the selected multi-tile pattern, repeated across the filled area. |
-| Wand | Shift+S | Select matching tiles on the active layer. Ctrl/Meta adds matches to the current selection; Shift removes them; no modifier replaces it. Continuous selects only the connected region; turn it off to select every match on that layer. |
-| Magic Eraser | Shift+E | Erase tiles matching the tile under the cursor on every selected tile layer. Continuous limits each layer to the connected region; turn it off to erase all matches on each layer. |
+| Fill | F | Flood-fill a contiguous area with the selected tile — or with the selected multi-tile pattern, repeated across the filled area. On an autotile, only the clicked edge or corner shape is filled; Ctrl+click fills the whole autotile. |
+| Wand | Shift+S | Select matching tiles on the active layer. Ctrl/Meta adds matches to the current selection — Ctrl+click an already selected autotile to add all its shapes, edges and corners included; Shift removes them; no modifier replaces it. Continuous selects only the connected region; turn it off to select every match on that layer. |
+| Magic Eraser | Shift+E | Erase tiles matching the tile under the cursor on every selected tile layer. On an autotile, only the clicked edge or corner shape is erased; Ctrl+click erases the whole autotile. Continuous limits each layer to the connected region; turn it off to erase all matches on each layer. |
 | Rectangle | R | Click and drag to fill a rectangular area. Tile pattern preview shown while dragging. Turn off **Filled** in the toolbar to draw only a 1-tile outline. Hold Shift while dragging for a square. |
 | Ellipse | O | Click and drag to paint an ellipse inside the dragged box. Works like Rectangle, including the **Filled** option. Hold Shift while dragging for a circle. |
 | Line | L | Click and drag to paint a straight 1-tile-thick line, diagonals included. Brush size does not apply. |
@@ -83,7 +83,7 @@ Use the `[` and `]` keys to decrease or increase the brush size while the brush 
 
 ## Painting Without Touching Neighbours (Shift)
 
-Hold Shift while painting with the Brush and the autotiles around what you paint keep their current shape: only the cells you paint pick their borders. Use it to place a corner or edge piece next to an existing autotile without it reconnecting.
+Hold Shift while painting with the Brush, or while clicking with the Eraser, Fill or Magic Eraser, and the autotiles around what you paint keep their current shape: only the cells you paint pick their borders. Use it to place a corner or edge piece next to an existing autotile without it reconnecting.
 
 ## Axis-Locked Painting (Ctrl+Drag)
 

@@ -1,6 +1,6 @@
 # Keyboard Shortcuts
 
-Use the keyboard button in the workspace toolbar, panels, and dialogs to see the shortcuts for that surface and their current assignments. Available commands follow the active editor mode. The list opens next to the button and can extend beyond a narrow panel.
+Use the keyboard button in the workspace toolbar, panels, and dialogs to see the shortcuts for that surface and their current assignments. Available commands follow the active editor mode. The list opens next to the button and can extend beyond a narrow panel. In the workspace toolbar it also lists the Ctrl and Shift mouse gestures of the active tool.
 
 Open **Help → Keyboard Shortcuts…** to see and reassign the built-in actions. Search by action, category, or current shortcut. `Ctrl` in the tables also accepts `Command` on macOS for configurable actions. Fixed controls and mouse gestures are marked in the sections where they apply.
 
@@ -44,7 +44,7 @@ When a dialog is open, its shortcuts take over from the workspace. **Reset App**
 | W | Rotate brush clockwise |
 | A | Toggle custom brush — switch between your last-used [custom brush](tools.md#custom-shape-brush) and the default square brush |
 | Ctrl + B | [Use the map selection as your brush](tools.md#turning-a-selection-into-your-brush) |
-| Shift + paint / erase | Paint or erase without changing neighbouring autotiles (fixed gesture) |
+| Shift + paint / erase / fill | Paint, erase, fill or magic-erase without changing neighbouring autotiles (fixed gesture) |
 | Shift + drag (Rectangle / Ellipse) | Keep width and height equal (fixed gesture) |
 | Ctrl + drag | Lock painting to one axis (fixed gesture) |
 
@@ -55,6 +55,14 @@ When a dialog is open, its shortcuts take over from the workspace. **Reset App**
 | [ | Decrease eraser size |
 | ] | Increase eraser size |
 | Ctrl + drag | Lock erasing to one axis (fixed gesture) |
+
+## Fill and Magic Eraser
+
+| Default Key | Action |
+|-------------|--------|
+| Click an autotile | Fill or erase only the clicked edge or corner shape |
+| Ctrl + click an autotile | Fill or erase the whole autotile, edges and corners included (fixed gesture) |
+| Shift + click | Fill or erase without changing neighbouring autotiles (fixed gesture) |
 
 ## Layers
 
@@ -155,6 +163,7 @@ If you press **Ctrl+R** while a dialog or the simulator is open, a native warnin
 | Ctrl+Shift+X | Cut all visible layers |
 | Ctrl + click/drag | Add tiles to selection (fixed gesture) |
 | Shift + click/drag | Remove tiles from selection (fixed gesture) |
+| Ctrl + click a selected autotile (Wand) | Add every shape of that autotile, edges and corners included (fixed gesture) |
 | Delete | Clear the selected cells on the selected tile layers |
 | Escape | Cancel a shape or selection drag, cancel a paste preview, or clear the selection |
 
