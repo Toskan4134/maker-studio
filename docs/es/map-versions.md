@@ -53,7 +53,7 @@ El estado vive en la variable/switch, así que se guarda con el archivo de guard
 
 - **Mismo tamaño:** todas las versiones comparten las dimensiones del mapa base. Redimensiona el mapa base antes de añadir muchas versiones.
 - **Los self-switches se comparten:** como cada versión es el mismo `map_id`, el self-switch de un evento (A/B/C/D) se comparte entre versiones. Útil para estado persistente de puertas/cofres, pero tenlo en cuenta.
-- **Los eventos en marcha se detienen al cambiar:** cuando el mapa cambia de versión, cualquier evento autorun/parallel de la versión antigua se detiene para que no siga corriendo sobre un evento que ya no existe.
+- **Los eventos en curso terminan al cambiar:** un evento que se está ejecutando cuando el mapa cambia de versión sigue hasta el final, así que una cinemática puede provocar el cambio. Los eventos a los que se refiera por número son ya los de la nueva versión. Los eventos paralelos se sustituyen por los de la nueva versión.
 - **Quedarse atascado:** si una nueva versión añade una pared donde está el jugador, podría quedar atrapado — diseña las transiciones para que el tile del jugador siga siendo transitable, o muévelo con el evento que dispara el cambio.
 - **Tamaño de archivo:** cada versión guarda una copia completa del mapa dentro del archivo, así que un mapa con muchas versiones grandes hace un `.rxdata` mayor. Es normal.
 

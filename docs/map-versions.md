@@ -77,8 +77,9 @@ save that was in the "destroyed" version and the map comes back destroyed.
   versions.
 - **Self‑switches are shared:** because every version is the same `map_id`, an event's self‑switch
   (A/B/C/D) is shared across versions. Handy for persistent door/chest state, but keep it in mind.
-- **Running events stop on swap:** when the map changes version, any autorun/parallel event from the old
-  version is stopped so it can't keep running on an event that no longer exists.
+- **Running events finish on swap:** an event that is running when the map changes version keeps going to its
+  end, so a cutscene can trigger the change itself. Any event it refers to by number is now the new version's.
+  Parallel events are replaced by the new version's.
 - **Getting stuck:** if a new version adds a wall where the player is standing, they could be trapped —
   design transitions so the player's tile stays walkable, or move them with the event that triggers the
   change.
