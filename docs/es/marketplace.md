@@ -11,6 +11,8 @@ Abre el menú **Mods** y haz clic en **Mod Manager**. La ventana tiene dos pesta
 
 Cambia a **Marketplace** para explorar.
 
+Una página web también puede abrirlo con un enlace `maker-studio://`: `maker-studio://marketplace` abre el catálogo, y `maker-studio://marketplace/` seguido del id de un mod lo abre con ese mod en el buscador. El enlace va a la ventana de Maker Studio que abriste en último lugar, o inicia Maker Studio si está cerrado. Nunca instala nada: tú sigues pulsando **Install** y aceptando los permisos.
+
 ## Explorar
 
 El Marketplace muestra una tarjeta por cada mod disponible con un icono, nombre, autor, número de estrellas, descripción corta y tags.

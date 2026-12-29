@@ -124,7 +124,7 @@ Controlan cuándo se activa una página. Todas las condiciones que marques deben
 
 - **Interruptor** (las dos primeras filas): exigen que un interruptor concreto esté **ON** u **OFF** — el desplegable que hay tras el nombre del interruptor elige cuál.
 - **Variable**: compara una variable de juego con un valor (≥).
-- **Interruptor local**: comprueba un interruptor local (A a Z — A–D son el estándar de RPG Maker XP; E–Z funcionan en tiempo de ejecución en Pokémon Essentials), también **ON** u **OFF**.
+- **Interruptor local**: comprueba un interruptor local, también **ON** u **OFF**. A–D son el estándar de RPG Maker XP. Abre la lista y elige **Añadir nuevo** para crear los tuyos: escribe su nombre y la lista lo mostrará así. Renómbralo o elimínalo con los botones de su fila, igual que las etiquetas de Terreno y Prioridad del Editor de tilesets. Renombrar solo cambia la etiqueta, así que los eventos que lo usan siguen funcionando. Los interruptores locales que tus eventos ya usan más allá de A–D aparecen solos.
 
 Los selectores de interruptores y variables recuerdan la última entrada que utilizaste o renombraste en el proyecto actual y la preseleccionan la próxima vez que se abren. `↑` / `↓` recorre la lista filtrada.
 
@@ -141,17 +141,21 @@ Condiciones— rompe ese techo con un *árbol* de condiciones: tantas comprobaci
 mezclando Y / O y anidadas en grupos. Jefe derrotado **o** interruptor de trucos activado. Haber
 hablado con cualquiera de cinco NPC. Rival derrotado **y** no (medalla 3 **o** modo depuración).
 
-Despliega la sección y añade filas:
+Despliega la sección y elige un tipo de fila en el menú del botón verde **Añadir**, al final de cada grupo:
 
 - **Interruptor** — un interruptor, **ON** u **OFF**.
 - **Variable** — una variable, **≥** o **<** que un valor.
-- **Interruptor local** — una letra de interruptor local, **ON** u **OFF**.
+- **Interruptor local** — un interruptor local, **ON** u **OFF**.
 - **Grupo** — un bloque anidado con su propio conector, hasta 4 niveles de profundidad.
 
-Cada grupo lleva su conector en un desplegable: **Cumplir TODAS estas** (Y) o **Cumplir ALGUNA de
-estas** (O). Anidar grupos es como se escribe la lógica mixta: mete un grupo ALGUNA dentro del grupo
-TODAS y tienes «esto y aquello y (cualquiera de estas)». La **x** de una fila la borra; borra la última
-fila y el árbol desaparece.
+Cada grupo lleva su conector, dos botones en su parte superior: **Todas** (Y: se cumplen todas) o
+**Cualquiera** (O: se cumple alguna). Anidar grupos es como se escribe la lógica mixta: mete un grupo
+Cualquiera dentro del grupo Todas y tienes «esto y aquello y (cualquiera de estas)». La **x** de una fila
+la borra; borra la última fila y el árbol desaparece. Cuando la columna izquierda del editor es estrecha,
+cada fila muestra su tipo como una pequeña etiqueta junto a la **x**, con los controles del valor debajo,
+para que no se corte nada. Al pasar el ratón por una fila se resalta; al pasarlo por su **x**, la cruz se
+pone roja y se tiñe de rojo la fila, o el grupo entero, que borraría. Al hacer clic se pide confirmación.
+**ON / OFF** y **≥ / <** son parejas de botones: pulsa el que quieras.
 
 El árbol se combina **con Y sobre** las cuatro condiciones de arriba. Solo restringe más la página,
 nunca las sustituye — así una página puede seguir usando el Switch 1 normal para el caso obvio y el
@@ -161,8 +165,8 @@ Mientras está plegada, la cabecera de la sección muestra un resumen en lenguaj
 construido (`0005: Boss Defeated ON OR (0003: Door A ON AND 0004: Door B ON)`), para que confirmes la
 lógica sin desplegar nada.
 
-Un grupo **Cumplir ALGUNA** vacío siempre es falso y dejaría la página muerta sin avisar, así que el
-editor lo señala ahí mismo. Un grupo **Cumplir TODAS** vacío es inofensivo: no hay nada que fallar.
+Un grupo **Cualquiera** vacío siempre es falso y dejaría la página muerta sin avisar, así que el
+editor lo señala ahí mismo. Un grupo **Todas** vacío es inofensivo: no hay nada que fallar.
 
 > Las Condiciones avanzadas llevan la insignia **MS**: el árbol solo surte efecto en el juego con el
 > plugin MakerStudio instalado (consulta [Indicadores de funciones exclusivas de MS](interface-guide.md#indicadores-de-funciones-exclusivas-de-ms)).
@@ -290,6 +294,8 @@ Haz doble clic en un comando para editar sus parámetros. Muchos comandos tienen
 
 **Control Variables — origen Character.** Elige **Character** para leer un campo de un personaje. Pulsa el campo del objetivo para abrir el diálogo del selector de eventos, donde aparecen **Player**, **This Event** y los eventos del mapa actual; los eventos muestran su id con ceros y su nombre, por ejemplo `003: Guardia`. El objetivo inicial es **Player** (`-1`) y el campo es **Map X**; `0` significa **This Event** y `1+` significa un evento del mapa actual. Estos valores también se restauran al cambiar a Character, para que el valor del origen anterior no se reutilice como id de evento.
 
+**Preajustes de tono de color.** Change Screen Color Tone, Change Fog Color Tone y Change Picture Color Tone tienen preajustes de un clic encima de los deslizadores: **Normal**, **Negro**, **Grises**, **Oscuro**, **Sepia**, **Atardecer** y **Noche**. Un Change Screen Color Tone o Change Picture Color Tone nuevo empieza con 20 frames, así que un fundido a negro es **Negro** y Aceptar, y la vuelta es **Normal**.
+
 **Seleccionar varios comandos con el teclado**: mantén **Shift** y pulsa ↑ / ↓ para
 ampliar o reducir la selección desde donde empezaste, igual que con Shift+clic. Copiar,
 cortar, pegar, borrar y reordenar con Alt+↑/↓ actúan entonces sobre todo el bloque.
@@ -356,10 +362,11 @@ Al elegir un fragmento guardado, la parte derecha muestra su **nombre** arriba y
 
 También puedes **seleccionar varios fragmentos** — Ctrl+clic para añadir uno, Mayús+clic para un rango, o clic en el **nombre de una carpeta** para coger todo lo que contiene — y luego **Mover a** una carpeta, **Exportar** o **Eliminar** todo de una vez. **Exportar** / **Importar** escriben y leen archivos de fragmentos, y exportar con una selección escribe solo los fragmentos elegidos, así compartes un puñado en vez de toda tu biblioteca.
 
-Cuatro sitios comparten **una misma** biblioteca de fragmentos, así que lo que guardes en uno aparece en los demás:
+Cinco sitios comparten **una misma** biblioteca de fragmentos, así que lo que guardes en uno aparece en los demás:
 
 - el comando **Script**,
 - la acción **Script** dentro de Set Move Route,
+- la condición **Script** de una Rama condicional,
 - el cuadro de script de un comando de mod que no define sus propios campos,
 - el editor de **Scripts** (Herramientas → Scripts), que tiene el mismo botón **Snippets** en su barra.
 

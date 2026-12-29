@@ -15,7 +15,8 @@ Cada elemento de menú muestra ahora un pequeño icono junto a su etiqueta para 
   - El **Cross-Project Clipboard** está desactivado por defecto. Cuando está marcado, copiar tiles, eventos o comandos de evento también los coloca en el portapapeles del sistema para que una **segunda ventana de Maker Studio abierta** pueda pegarlos. Actívalo en *cada* ventana entre las que quieras compartir. (Borrar una selección de tiles sigue funcionando con la tecla **Supr**; solo se reemplazó la antigua entrada de menú por este conmutador.)
 - **View**: submenú **Panels** (Maps, Tile Palette, Patrones de autotile, Layers, Tile Properties, Tile Info, Events, Minimap — al hacer clic en una entrada se **enfoca** ese panel, trayéndolo al frente o reabriéndolo como ventana flotante si estaba cerrado; nunca cierra un panel, y la marca de verificación sigue indicando qué paneles están abiertos), Show Grid, Show Collision, submenú **Events** (Show Events, **Mostrar casilla de los eventos** — ver abajo), Dim Inactive Layers, **Show MS-Exclusive Indicators** (ver abajo), Zoom In/Out/100%, Dark Mode, submenú **Language** (ver abajo), submenú **Layout** (Refresh Layout, Import/Export Configuration)
   - **Mostrar casilla de los eventos** está desactivado por defecto. Los eventos sin gráfico siempre muestran un recuadro en su tile; con esto activado, los eventos que **sí** tienen gráfico también se marcan — un borde fino alrededor de su casilla más un cuadradito en la esquina —, así se ve exactamente en qué tile está cada evento sin tapar su sprite. Se deshabilita mientras Show Events esté apagado. Tu elección se recuerda entre sesiones.
-- **Map**: New Map, **Duplicate Map**, **Map Versions**, Resize / Shift Map, Change Tileset, **Change Battleback**, **Map Audio**, Import Map from JSON, submenú **Export Map** (Export as JSON / PNG / GIF / WebP)
+- **Map**: New Map, **Duplicate Map**, **Map Versions**, Resize / Shift Map, Change Tileset, **Change Battleback**, **Map Audio**, submenú **Orden de renderizado**, Import Map from JSON, submenú **Export Map** (Export as JSON / PNG / GIF / WebP)
+  - **Orden de renderizado** decide cómo apila el editor de mapas los tiles y los eventos. **Por capas** (por defecto) dibuja las capas en orden e ignora la prioridad de los tiles: un tile de una capa superior siempre tapa al de debajo, y todos los eventos van encima. **Por prioridades** dibuja el mapa como se ve en el juego: los tiles con más prioridad tapan a los que tienen menos, sea cual sea su capa, y los tiles con prioridad mayor que 0, como copas de árboles y tejados, tapan a los eventos que pasarían por detrás. Los marcadores de eventos, el contorno de la selección y las imágenes de referencia situadas por encima de todos los tiles siguen visibles. Pulsa **P** o el botón **Capas / Prioridad** de la barra de herramientas para cambiar entre ambos. Tu elección se recuerda entre sesiones.
 - **Tools**: **Funciones de Maker Studio**, selección de herramienta (Brush/Eraser/Borrador mágico/Fill/Rectangle/Elipse/Línea/Eyedropper/Select/Varita/Pan), Rotate CW/CCW, Flip Horizontal/Vertical, **Crear eventos con doble clic** (ver abajo), **Brush Editor**, Database, Scripts
   - **Crear eventos con doble clic** está activado por defecto, igual que en RPG Maker: con el Brush en la capa de eventos, un clic en un tile vacío lo selecciona y el **doble clic** crea ahí el evento. Desactívalo si prefieres que un solo clic cree el evento directamente.
 - **Mods**: Mod Manager (+ cualquier elemento de menú y panel aportado por mods)
@@ -61,6 +62,7 @@ De izquierda a derecha, los grupos de la barra son:
 - **Database / Scripts** — abren la ventana de [Database](database.md) y el [editor de Scripts](scripts.md). (También disponibles en el menú **Tools**.) Switches, Variables y Tilesets ya no tienen sus propios botones en la barra — ahora son pestañas **dentro de la Database** (donde aún puedes renombrar entradas en línea, añadir más ranuras y editar tilesets).
 - **Versions** — muestra la [versión de mapa](map-versions.md) actual como una insignia (p. ej. `V2/3`) y abre el Version Manager. Relevante cuando un mapa tiene versiones extra.
 - **Grid / Col / Dim** — botones conmutadores con icono + texto para Show Grid, Show Collision y Dim Inactive Layers.
+- **Capas / Prioridad** — muestra el **Orden de renderizado** actual del mapa y lo cambia al hacer clic (**P**). Aparece resaltado mientras el mapa se dibuja Por prioridades.
 - **Theme** — interruptor sol/luna. Pulgar a la izquierda = modo claro (☀ visible a la derecha); pulgar a la derecha = modo oscuro (☾ visible a la izquierda). Tu elección se recuerda entre sesiones. (Los temas y los colores individuales están en **Ayuda → Ajustes… → Apariencia**, más abajo.)
 - **Refresh Layout** — disponible en View y luego Layout (restaura la disposición de paneles por defecto).
 
@@ -308,8 +310,11 @@ supera el alto disponible.
   ninguno.
 - **Icono de ventana** — elige una de las variantes (Maker Studio, con los colores de acento de tu
   tema, y después Oro, Esmeralda, Zafiro, Rubí, Amatista y Escarcha), o **Elegir imagen** para
-  usar cualquier imagen tuya; **Restablecer** vuelve al icono normal. Cambia a la vez el icono de la ventana y el de la barra de tareas, y la pantalla de inicio
-  también lo muestra.
+  usar cualquier imagen tuya; **Restablecer** vuelve al icono normal. Cambia a la vez el icono de la ventana y el de la barra de tareas, y también lo muestran
+  la barra de título y la pantalla de inicio. Además cambia el icono fuera de Maker Studio: en Windows, los accesos directos del
+  escritorio, del menú Inicio y anclados a la barra de tareas; en Linux, el menú de aplicaciones, los favoritos del dock y los
+  lanzadores del escritorio; en macOS, el Dock y la aplicación en Finder. Si un icono no se actualiza al momento, lo hará al
+  cerrar sesión y volver a entrar.
 - **Barra de título personalizable** — **Aplicar el tema actual a la barra de título** hace que la
   barra de título tome los colores y la fuente de tu tema y los siga al cambiar de tema o de modo
   claro/oscuro; sin ella, la barra mantiene los colores y la fuente estándar. **Mostrar el patrón de la

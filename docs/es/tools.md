@@ -6,9 +6,9 @@
 |------|-----|-------------|
 | Brush | B | Pinta tiles. Una vista previa translúcida del/los tile(s) que vas a colocar sigue al cursor. Admite estampas multi-tile y tamaño de pincel ajustable. Shift+pintar coloca tiles sin cambiar los autotiles vecinos. Ctrl+arrastrar bloquea el pintado a un solo eje. |
 | Eraser | E | Borra tiles dejándolos vacíos. Tiene su propio tamaño de borrador ajustable. Ctrl+arrastrar bloquea el borrado a un solo eje. |
-| Fill | F | Rellena por inundación un área contigua con el tile seleccionado — o con el patrón multi-tile seleccionado, repetido por toda el área. |
-| Wand | Shift+S | Selecciona los tiles coincidentes en la capa activa. Ctrl/Meta añade las coincidencias a la selección actual; Shift las elimina; sin modificador, la reemplaza. Con Continuo, selecciona solo la región conectada; desactívalo para seleccionar todas las coincidencias de esa capa. |
-| Borrador mágico | Shift+E | Borra los tiles que coinciden con el situado bajo el cursor en todas las capas de tiles seleccionadas. Con Continuo, limita cada capa a la región conectada; desactívalo para borrar todas las coincidencias de cada capa. |
+| Fill | F | Rellena por inundación un área contigua con el tile seleccionado — o con el patrón multi-tile seleccionado, repetido por toda el área. En un autotile solo se rellena la forma de borde o esquina en la que haces clic; Ctrl+clic rellena el autotile entero. |
+| Wand | Shift+S | Selecciona los tiles coincidentes en la capa activa. Ctrl/Meta añade las coincidencias a la selección actual — Ctrl+clic en un autotile ya seleccionado añade todas sus formas, bordes y esquinas incluidos; Shift las elimina; sin modificador, la reemplaza. Con Continuo, selecciona solo la región conectada; desactívalo para seleccionar todas las coincidencias de esa capa. |
+| Borrador mágico | Shift+E | Borra los tiles que coinciden con el situado bajo el cursor en todas las capas de tiles seleccionadas. En un autotile solo se borra la forma de borde o esquina en la que haces clic; Ctrl+clic borra el autotile entero. Con Continuo, limita cada capa a la región conectada; desactívalo para borrar todas las coincidencias de cada capa. |
 | Rectangle | R | Haz clic y arrastra para rellenar un área rectangular. Se muestra una vista previa del patrón de tiles mientras arrastras. Desactiva **Relleno** en la barra para dibujar solo un contorno de 1 tile. Mantén Shift mientras arrastras para un cuadrado. |
 | Elipse | O | Haz clic y arrastra para pintar una elipse dentro del recuadro arrastrado. Funciona como Rectangle, incluida la opción **Relleno**. Mantén Shift mientras arrastras para un círculo. |
 | Línea | L | Haz clic y arrastra para pintar una línea recta de 1 tile de grosor, también en diagonal. El tamaño de pincel no se aplica. |
@@ -83,7 +83,7 @@ Usa las teclas `[` y `]` para reducir o aumentar el tamaño del pincel mientras 
 
 ## Pintar sin tocar los vecinos (Shift)
 
-Mantén Shift mientras pintas con el Brush y los autotiles de alrededor conservan su forma actual: solo las celdas que pintas eligen sus bordes. Sirve para colocar una esquina o un borde junto a un autotile existente sin que se reconecte.
+Mantén Shift mientras pintas con el Brush, o mientras haces clic con Eraser, Fill o Borrador mágico, y los autotiles de alrededor conservan su forma actual: solo las celdas que pintas eligen sus bordes. Sirve para colocar una esquina o un borde junto a un autotile existente sin que se reconecte.
 
 ## Pintado bloqueado por eje (Ctrl+Arrastrar)
 
@@ -164,7 +164,7 @@ Debajo de la cuadrícula del tileset, la sección **Autotiles** lista cada autot
 - **Búsqueda**: escribe en el cuadro de búsqueda encima de la cuadrícula de autotiles para filtrar la lista por nombre (sin distinguir mayúsculas, coincide con cualquier parte del nombre). Haz clic en el botón **×** para limpiar la búsqueda y mostrar todos los autotiles de nuevo.
 - **Nombres al pasar el ratón**: pasa sobre cualquier autotile de la cuadrícula y un pequeño tooltip muestra su nombre.
 - **Seleccionar para pintar**: haz clic en un autotile para seleccionarlo para las herramientas Brush, Fill, Rectangle, Elipse y Línea.
-- **Patrones de autotile** muestra los 48 patrones de un gráfico. Ábrelo desde **Vista → Paneles → Patrones de autotile**, o haz clic derecho en un gráfico de la paleta y elige **Abrir patrones de autotile**. En modo agrupado también puedes abrirlo con doble clic y elegir un patrón para pintar como pieza fija. Las pestañas abiertas, su orden y la pestaña activa se recuerdan por proyecto. Cambia de gráfico con las pestañas y arrástralas para reordenarlas y arrastra la pestaña para acoplarla o sacarla a otra ventana.
+- **Patrones de autotile** muestra los 48 patrones de un gráfico. Ábrelo desde **Vista → Paneles → Patrones de autotile**, o haz clic derecho en un gráfico de la paleta y elige **Abrir patrones de autotile**. En modo agrupado también puedes abrirlo con doble clic y elegir un patrón para pintar como pieza fija. El botón a la derecha de las pestañas alterna entre los 48 patrones y la imagen original; en la imagen original, un clic en un tile elige el patrón que muestra, y Ctrl+rueda o +/- hacen zoom (**Ajustar** restablece la vista). Las pestañas abiertas, su orden y la pestaña activa se recuerdan por proyecto. Cambia de gráfico con las pestañas y arrástralas para reordenarlas y arrastra la pestaña para acoplarla o sacarla a otra ventana.
 - **Redimensionar la lista**: arrastra el borde inferior de la cuadrícula de autotiles para hacer la sección más alta o más baja. La altura que elijas se recuerda, como tu disposición de paneles.
 - **Sigue tu selección**: la sección se abre sola cuando se selecciona un autotile — incluido al cogerlo del mapa con el Eyedropper o con ALT+clic — y se pliega de nuevo en cuanto seleccionas un tile normal.
 - **Los autotiles cogidos viajan entre mapas**: el Eyedropper los identifica por gráfico y conserva el tileset de origen. Al pintar usa la ranura nativa de ese origen cuando existe; si no, mantiene el autotile con nombre, así que una ranura o nombre coincidente de otro tileset no cambia sus gráficos ni sus propiedades.
@@ -248,3 +248,17 @@ Cuando mueves una selección, el marco de selección sigue el movimiento al Desh
 carpetas de audio de tu proyecto para escucharlas, sin necesidad de ningún evento. Cambia entre BGM,
 BGS, ME y SE, busca por nombre y reproduce / pausa / detén con volumen y pitch. El pitch resamplea
 igual que el juego: subirlo suena más agudo *y* más rápido.
+
+El botón de repetición, bajo los controles, alterna entre **Repetir una** (por defecto: la pista se
+repite), **Repetir todas** (al terminar una pista suena la siguiente de la lista y, tras la última, la
+primera) y **Sin repetición**. Activa **Seguir reproduciendo al cerrar** en la parte inferior del
+explorador, o **Herramientas → Seguir reproduciendo el audio al cerrar**, para seguir escuchando mientras
+trabajas. Al reabrir el explorador vuelves a la pista que está sonando, con su volumen y su pitch; pulsa
+Detener ahí, o desactiva la opción, para pararla.
+
+Las subcarpetas como `Audio/SE/Cries/` aparecen como carpetas que puedes desplegar, en el Explorador de
+audio y en todos los selectores de audio (Play SE, Play BGM, Audio del mapa…), así que puedes elegir un
+archivo anidado sin buscarlo en el disco.
+
+Cuando el mismo nombre existe en más de un formato (`fog2.ogg` y `fog2.mp3`), cada archivo tiene su
+propia fila con su extensión, para que elijas exactamente cuál suena.

@@ -109,6 +109,8 @@ In **Help → Settings → Supporter → MCP server**, copy a setup command for 
 
 When working with the MCP, `edit_map` applies and saves by default. Use `mode: "preview"` to review the changes first. If the map already has unsaved changes, use `includeUnsaved: true` only when you want to save them together.
 
+The MCP can edit every part of an event, one page, field or command at a time, and work on any map version as well as the base map. It can also change a map's tileset, music, panorama and battleback.
+
 Run `validate_project` to audit saved maps and versions for broken transfers and missing local assets. Request `includeDependencies: true` for project-relative asset paths. The simulator accepts starting switch and variable values and can check the final state of a scenario.
 
 In active-project mode, the MCP follows the focused Maker Studio window. Use `project_session` with `action: "list"` to see open projects, then `action: "select"` with the listed `path` to keep working on that project in the background. Use `action: "followFocus"` to switch back automatically.

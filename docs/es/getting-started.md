@@ -109,6 +109,8 @@ En **Ayuda → Ajustes → Supporter → Servidor MCP**, copia un comando de con
 
 Con el MCP, `edit_map` aplica y guarda por defecto. Usa `mode: "preview"` para revisar los cambios primero. Si el mapa ya tiene cambios pendientes, usa `includeUnsaved: true` solo cuando quieras guardarlos juntos.
 
+El MCP puede editar cualquier parte de un evento, por páginas, campos o comandos sueltos, y trabajar con cualquier versión de un mapa además del mapa base. También puede cambiar el tileset, la música, el panorama y el fondo de batalla de un mapa.
+
 Usa `validate_project` para detectar transferencias rotas y recursos locales ausentes en mapas y versiones guardados. Con `includeDependencies: true` obtienes las rutas de los recursos del proyecto. El simulador acepta valores iniciales de interruptores y variables y puede comprobar el estado final de un escenario.
 
 En modo de proyecto activo, el MCP sigue la ventana enfocada de Maker Studio. Usa `project_session` con `action: "list"` para ver los proyectos abiertos y `action: "select"` con el `path` de la lista para seguir trabajando en ese proyecto aunque quede en segundo plano. Usa `action: "followFocus"` para volver a seguir el foco automáticamente.

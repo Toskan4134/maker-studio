@@ -2,7 +2,7 @@
 
 Pulsa el botón de teclado de la barra de herramientas, los paneles y los diálogos para ver sus atajos y las teclas configuradas. La lista se abre junto al botón y puede extenderse fuera de un panel estrecho.
 
-Abre **Ayuda → Atajos de teclado** para consultar y reasignar las acciones integradas. Puedes buscar por acción, categoría o atajo actual. En las tablas, `Ctrl` también admite `Comando` en macOS para las acciones reasignables. Los controles fijos y los gestos del ratón se indican donde corresponden.
+Abre **Ayuda → Atajos de teclado** para consultar y reasignar las acciones integradas. Puedes buscar por acción, categoría o atajo actual. En las tablas, `Ctrl` también admite `Comando` en macOS para las acciones reasignables. Los controles fijos y los gestos del ratón se indican donde corresponden. En la barra de herramientas, el botón del teclado también muestra los gestos con Ctrl y Shift de la herramienta activa.
 
 Cuando hay un diálogo abierto, sus atajos tienen prioridad sobre los del espacio de trabajo. **Reiniciar aplicación** (Ctrl+R) y **Alternar DevTools** (F12) siguen disponibles en diálogos, campos de texto y el simulador. **Cerrar diálogo** (Escape) se puede reasignar en **Aplicación** y cierra el diálogo o la ventana superpuesta que esté encima. **Ctrl/Comando+Enter** es un atajo fijo que confirma el diálogo superior cuando ofrece una acción de confirmación. Enter puede enviar un diálogo de una sola línea y añade un salto de línea en un campo multilínea. Los formularios de comandos de evento con cambios sin guardar piden confirmación al cerrarse. Consulta el [Editor de eventos](events-editor.md).
 
@@ -31,6 +31,7 @@ Cuando hay un diálogo abierto, sus atajos tienen prioridad sobre los del espaci
 | C | Overlay de colisión |
 | D | Modo Dim |
 | Shift+C | Alternar la visualización de las casillas de eventos |
+| P | Cambiar el orden de renderizado del mapa entre Por capas y Por prioridades |
 
 ## Brush
 
@@ -43,7 +44,7 @@ Cuando hay un diálogo abierto, sus atajos tienen prioridad sobre los del espaci
 | W | Rotar pincel en sentido horario |
 | A | Alternar pincel personalizado — cambia entre tu último [pincel personalizado](tools.md#custom-shape-brush) usado y el pincel cuadrado por defecto |
 | Ctrl + B | [Usar la selección del mapa como pincel](tools.md#convertir-una-selección-en-tu-pincel) |
-| Shift + pintar | Pintar sin cambiar los autotiles vecinos (gesto fijo) |
+| Shift + pintar / borrar / rellenar | Pintar, borrar, rellenar o usar el Borrador mágico sin cambiar los autotiles vecinos (gesto fijo) |
 | Shift + arrastrar (Rectángulo / Elipse) | Mantener ancho y alto iguales (gesto fijo) |
 | Ctrl + arrastrar | Bloquear el pintado a un eje (gesto fijo) |
 
@@ -55,6 +56,14 @@ Cuando hay un diálogo abierto, sus atajos tienen prioridad sobre los del espaci
 | ] | Aumentar tamaño de borrador |
 | Ctrl + arrastrar | Bloquear el borrado a un eje (gesto fijo) |
 
+## Fill y Borrador mágico
+
+| Tecla por defecto | Acción |
+|-------------|--------|
+| Clic en un autotile | Rellenar o borrar solo la forma de borde o esquina en la que haces clic |
+| Ctrl + clic en un autotile | Rellenar o borrar el autotile entero, bordes y esquinas incluidos (gesto fijo) |
+| Shift + clic | Rellenar o borrar sin cambiar los autotiles vecinos (gesto fijo) |
+
 ## Capas
 
 | Tecla por defecto | Acción |
@@ -65,6 +74,7 @@ Cuando hay un diálogo abierto, sus atajos tienen prioridad sobre los del espaci
 | Alt+1–9 | Alternar la visibilidad por índice de capa (1 para el índice 0 y así hasta 9 para el índice 8) |
 | Alt+V | Alternar visibilidad de la capa de eventos |
 | Alt + clic en el icono de ojo de una capa | Mostrar solo esa capa. Alt+clic de nuevo restaura las demás (gesto fijo). |
+| Ctrl + clic en el icono de ojo de Eventos | Ocultar solo los eventos con gráfico; otro Ctrl+clic oculta solo los que no tienen, y así alterna entre ambos (gesto fijo). |
 
 La navegación entre capas de tiles omite Eventos, Sombras, Niebla, Panorama y grupos gráficos personalizados. Al borrar capas extendidas pueden quedar huecos entre sus índices, así que los números seleccionan por orden de capa y las combinaciones con Alt usan el índice. Consulta [Capas](layers.md#panel-de-capas).
 
@@ -152,6 +162,7 @@ Si pulsas **Ctrl+R** mientras hay un diálogo o el simulador abierto, un aviso n
 | Ctrl+Shift+V | Pegar en las capas seleccionadas, de abajo arriba, siguiendo por las capas de encima de la selección |
 | Ctrl+Shift+X | Cortar todas las capas visibles |
 | Ctrl + clic/arrastrar | Añadir tiles a la selección (gesto fijo) |
+| Ctrl + clic en un autotile seleccionado (Wand) | Añadir todas las formas de ese autotile, bordes y esquinas incluidos (gesto fijo) |
 | Shift + clic/arrastrar | Quitar tiles de la selección (gesto fijo) |
 | Delete | Vaciar las casillas seleccionadas de las capas de tiles seleccionadas |
 | Escape | Cancelar un arrastre de forma o selección, cancelar la vista previa de pegado o quitar la selección |
@@ -167,11 +178,11 @@ Puedes reasignar **Desplazar (mantener)**. El lienzo del mapa usa la tecla princ
 | Tecla | Acción |
 |-----|--------|
 | Espacio (mantener) + arrastrar | Desplazar |
-| Arrastrar con clic central | Pan |
+| Arrastrar con clic central | Pan (la rueda no hace nada mientras mantienes pulsado el botón central) |
 | Rueda del ratón | Desplazar viewport |
 | Shift + rueda | Desplazar en horizontal |
 | Ctrl + rueda | Zoom |
-| Alt + clic | Cuentagotas y cambia a Pincel (Relleno, Rectángulo, Elipse y Línea se mantienen) |
+| Alt + clic | Cuentagotas y cambia a Pincel (Relleno, Rectángulo, Elipse y Línea se mantienen). El cursor muestra el cuentagotas mientras mantienes Alt. |
 
 ## Editor de propiedades de tileset
 
