@@ -11,7 +11,7 @@
 # exact 'MakerStudio-Build:' / 'MakerStudio-Version:' prefixes; the release
 # workflow rewrites the version line.
 # MakerStudio-Build: PE17
-# MakerStudio-Version: 1.12.1
+# MakerStudio-Version: 1.12.2
 ###############################################################################
 
 
@@ -2548,7 +2548,7 @@ class Game_Map
 
   def ms_each_region_event_tile(x, y)
     return unless @events
-    @events.each_value do |event|
+    MakerStudio.region_events(@events).each do |event|
       next unless event.x == x && event.y == y
       tile = MakerStudio.region_tile(event)
       yield tile[0], tile[1] if tile
@@ -4909,6 +4909,15 @@ end
 #===============================================================================
 
 module MakerStudio
+  # Rebuilt each frame: plugins write @character_name directly, so no hook sees every change.
+  def self.region_events(events)
+    if @region_events_frame != Graphics.frame_count
+      @region_events_frame = Graphics.frame_count
+      @region_events = {}
+    end
+    @region_events[[events.object_id, events.size]] ||= events.values.select { |event| region_tile(event) }
+  end
+
   def self.region_tile(event)
     name = event && (event.instance_variable_get(:@ms_region_name) || event.instance_variable_get(:@character_name))
     return nil unless name.to_s[0, 12] == "../Tilesets/"
@@ -5231,6 +5240,8 @@ class Game_Event
       return 999 if @always_on_top
       return MakerStudio::ALWAYS_ON_BOTTOM_Z if respond_to?(:ms_always_on_bottom?) && ms_always_on_bottom?
       tile = MakerStudio.region_tile(self)
+      # A tile below the rows its tileset tables cover has no priority, and the engine raises on it.
+      tile ||= [self.map, @tile_id] if @tile_id > 0 && self.map.priorities[@tile_id].nil?
       return __mkst_region_screen_z(*args) unless tile
       tileset, tile_id = tile
       priority = tileset.priorities[tile_id] || 0

@@ -63,7 +63,7 @@ class Game_Map
 
   def ms_each_region_event_tile(x, y)
     return unless @events
-    @events.each_value do |event|
+    MakerStudio.region_events(@events).each do |event|
       next unless event.at_coordinate?(x, y)
       tile = MakerStudio.region_tile(event)
       yield tile[0], tile[1] if tile

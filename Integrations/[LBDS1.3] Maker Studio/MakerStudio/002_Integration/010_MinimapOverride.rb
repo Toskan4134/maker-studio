@@ -43,7 +43,7 @@ module MakerStudio
   #---------------------------------------------------------------------------
   # Build the full minimap Bitmap for `mapid`. Returns nil on any failure.
   #---------------------------------------------------------------------------
-  def build_minimap(mapid)
+  def build_minimap(mapid, scale = MINIMAP_TILE_SCALE, border = true)
     return nil unless defined?(TileDrawingHelper)
     map = load_data(sprintf("Data/Map%03d.rxdata", mapid)) rescue nil
     return nil unless map && map.respond_to?(:data) && map.data
@@ -53,7 +53,6 @@ module MakerStudio
     tileset = tilesets[map.tileset_id]
     return nil unless tileset
 
-    scale = MINIMAP_TILE_SCALE
     out = minimap_new_bitmap(map.width * scale, map.height * scale)
 
     # Map's own-tileset helper (also handles its 7 autotiles). Built once; the
@@ -146,7 +145,7 @@ module MakerStudio
     tmp.dispose rescue nil
     fx_cache.each_value { |b| b.dispose rescue nil }
     to_dispose.each { |b| b.dispose rescue nil }
-    minimap_border(out)
+    minimap_border(out) if border
     out
   rescue => e
     Console.echo_error("MakerStudio: build_minimap failed: #{e.message}") if defined?(Console)

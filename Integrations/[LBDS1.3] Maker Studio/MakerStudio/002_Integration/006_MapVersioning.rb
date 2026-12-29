@@ -33,7 +33,6 @@
 #===============================================================================
 module MakerStudio
   @active_version    = {}  # map_id => last applied version index
-  @pending_version   = {}  # map_id => version index queued for the next safe-point swap
   @base_map_cache    = {}  # map_id => base RPG::Map loaded from disk (manifest source)
   @versions_cache    = {}  # map_id => index-sorted Array of version entry hashes
 
@@ -170,17 +169,8 @@ module MakerStudio
       $game_map.instance_variable_set(:@common_events, new_common)
     end
 
-    # Kill any running map interpreter so an autorun / parallel process from the
-    # previous version can't keep executing against an event that no longer
-    # exists. Fresh Game_Event objects re-arm their own parallel pages on refresh.
-    mi = ($game_system.map_interpreter rescue nil)
-    if mi
-      if mi.respond_to?(:clear)
-        mi.clear
-      elsif mi.respond_to?(:setup)
-        mi.setup(nil, 0)
-      end
-    end
+    # Leave the running interpreter alone: Interpreter#clear zeroes its map and
+    # event ids but not its command list, so the event would run on into Map000.
     $game_map.refresh if $game_map.respond_to?(:refresh)
 
     # Reload MakerStudio extended layers (fog / shadow / extended / native props)
@@ -214,44 +204,17 @@ module MakerStudio
   end
 
   #---------------------------------------------------------------------------
-  # Per-frame DETECT (cheap): if the selector now resolves to a different version
-  # than the one applied, record it as pending. The actual swap is applied later
-  # by apply_pending_version at a SAFE point (Scene_Map#update, before the frame
-  # loop) — NOT here. apply_map_version calls disposeSpritesets/createSpritesets
-  # + Game_Event.new, which corrupt the scene if run from inside Game_Map#update
-  # (deep in Scene_Map's updateMaps loop): events stop rendering and lose
-  # collision/triggers, tiles glitch. The engine itself only does dispose/create
-  # at safe points (transfer_player runs after the update loop breaks), so we
-  # mirror that. Allocation-free on no-op frames (cached manifest + int/bool).
+  # Swap the current map when its selector resolves to another version. Runs once
+  # per frame and after a transfer, never from Game_Map#update: rebuilding the
+  # spritesets and events while the maps are being updated corrupts the scene
+  # (events stop rendering and lose collision). Allocation-free when nothing changed.
   #---------------------------------------------------------------------------
-  def self.check_version_swap(map_id)
-    return unless $game_map && $game_map.map_id == map_id
-    return if versions_manifest(map_id).empty?
-    want = active_version_index(map_id)
-    cur  = @active_version[map_id]
-    if cur.nil?
-      # Fresh setup: the engine already loaded the base (v0). Mark v0 applied;
-      # only queue a swap if a non-base version is active right now.
-      @active_version[map_id] = 0
-      @pending_version[map_id] = want if want != 0
-    elsif cur != want && @pending_version[map_id] != want
-      @pending_version[map_id] = want
-    end
-  end
-
-  #---------------------------------------------------------------------------
-  # Apply any queued version swap for the current map. Called from the aliased
-  # Scene_Map#update at the top of the frame, BEFORE the update loop — the same
-  # safe point the engine uses for player transfers. No-op when nothing pending.
-  #---------------------------------------------------------------------------
-  def self.apply_pending_version
+  def self.sync_active_version
     return unless $game_map
     map_id = $game_map.map_id
-    want = @pending_version[map_id]
-    return if want.nil?
-    @pending_version.delete(map_id)
-    return if @active_version[map_id] == want
-    apply_map_version(map_id, want)
+    return if versions_manifest(map_id).empty?
+    want = active_version_index(map_id)
+    apply_map_version(map_id, want) if want != active_version_for(map_id)
   end
 
   #---------------------------------------------------------------------------
@@ -268,7 +231,6 @@ module MakerStudio
   #---------------------------------------------------------------------------
   def self.reset_version_state(map_id)
     @active_version.delete(map_id) if @active_version
-    @pending_version.delete(map_id) if @pending_version
     @versions_cache.delete(map_id) if @versions_cache
     @base_map_cache.delete(map_id) if @base_map_cache
   end
@@ -277,8 +239,7 @@ module MakerStudio
   # Drop all applied-version markers (e.g. on save -> Continue / new game).
   #---------------------------------------------------------------------------
   def self.reset_all_version_state
-    @active_version  = {}
-    @pending_version = {}
+    @active_version = {}
   end
 end
 
@@ -361,14 +322,6 @@ EventHandlers.add(:on_game_map_setup, :maker_studio_versioning,
   }
 )
 
-# Clear the applied marker when leaving a map.
-EventHandlers.add(:on_leave_map, :maker_studio_versioning_cleanup,
-  proc { |new_map_id, new_map|
-    next unless MakerStudio::ENABLED
-    MakerStudio.reset_version_state($game_map.map_id) if $game_map
-  }
-)
-
 #-------------------------------------------------------------------------------
 # Save -> Continue refresh: 002_Integration/001_Hooks.rb already aliases
 # Game.load_map to reload the BASE map. Chain a second alias so version markers
@@ -391,69 +344,42 @@ module Game
 end
 
 #-------------------------------------------------------------------------------
-# DETECT each frame: Game_Map#update only records a pending swap (cheap selector
-# compare) — it must NOT swap here. Only the active $game_map is polled (connected
-# maps in $map_factory also receive update); versioning is current-map only.
-# Pattern A: alias once (guarded), def unconditionally so an mkxp F12 soft-reset
-# re-applies the override.
-#-------------------------------------------------------------------------------
-class Game_Map
-  unless method_defined?(:__mkst_ver__update) || private_method_defined?(:__mkst_ver__update)
-    alias_method :__mkst_ver__update, :update
-  end
-  def update(*args)
-    __mkst_ver__update(*args)
-    return unless MakerStudio::ENABLED
-    MakerStudio.check_version_swap(@map_id) if $game_map && $game_map.equal?(self)
-  end
-end
-
-#-------------------------------------------------------------------------------
-# APPLY at a safe point: Scene_Map#update runs the queued swap at the TOP of the
-# frame, before pbMapInterpreter / player / map updates — the same safe point the
-# engine uses for transfer_player. Swapping here (vs. inside Game_Map#update)
-# means disposeSpritesets/createSpritesets + Game_Event.new run between frames,
-# so the new version's events render and keep collision/triggers, and tiles
-# don't glitch. Pattern A.
+# Swap points. Both run before the map interpreter, so an autorun of the base map
+# never starts on a map whose version is already active: the engine loops back to
+# the interpreter in the same frame as a transfer, and a new game or Continue goes
+# straight to the first update. Pattern A.
 #-------------------------------------------------------------------------------
 class Scene_Map
   unless method_defined?(:__mkst_ver__scene_update) || private_method_defined?(:__mkst_ver__scene_update)
     alias_method :__mkst_ver__scene_update, :update
   end
   def update(*args)
-    MakerStudio.apply_pending_version if MakerStudio::ENABLED
+    MakerStudio.sync_active_version if MakerStudio::ENABLED
     __mkst_ver__scene_update(*args)
+  end
+
+  unless method_defined?(:__mkst_ver__transfer_player) || private_method_defined?(:__mkst_ver__transfer_player)
+    alias_method :__mkst_ver__transfer_player, :transfer_player
+  end
+  def transfer_player(*args)
+    __mkst_ver__transfer_player(*args)
+    MakerStudio.sync_active_version if MakerStudio::ENABLED
   end
 end
 
 #-------------------------------------------------------------------------------
-# "Reload Map Data" (debug menu) re-applies the active version.
-#
-# pbReloadCurrentMapData (002_Integration/001_Hooks.rb) reloads the BASE map
-# into $game_map but leaves MakerStudio's @active_version untouched. So after a
-# reload the live map is the base (or whatever was loaded), while @active_version
-# still says e.g. v2 — and the per-frame poll sees cur == want and never re-
-# applies, leaving you stuck on the wrong version (it "reloads from version 1").
-#
-# Fix: after the base reload, drop the version state for the current map and
-# immediately re-resolve + apply the version for the CURRENT switch/variable
-# state. Done as a Kernel-level alias of the top-level method. Pattern A.
+# A reload from disk (editor save while the game runs, "Reload Map Data", Continue
+# in debug) puts the BASE map into $game_map. Forget the applied version and apply
+# it again, or the player is left on the base map's tiles and collisions. Pattern A.
 #-------------------------------------------------------------------------------
-if defined?(pbReloadCurrentMapData)
-  unless defined?(__mkst_ver__pbReloadCurrentMapData)
-    alias __mkst_ver__pbReloadCurrentMapData pbReloadCurrentMapData
+if defined?(pbRefreshLiveMapData)
+  unless defined?(__mkst_ver__pbRefreshLiveMapData)
+    alias __mkst_ver__pbRefreshLiveMapData pbRefreshLiveMapData
   end
-  def pbReloadCurrentMapData
-    __mkst_ver__pbReloadCurrentMapData
+  def pbRefreshLiveMapData(map_id)
+    __mkst_ver__pbRefreshLiveMapData(map_id)
     return unless MakerStudio::ENABLED
-    return unless $game_map
-    map_id = $game_map.map_id
-    # Forget cached version state so the manifest + active index are recomputed
-    # from the freshly reloaded base map and the CURRENT selector values.
     MakerStudio.reset_version_state(map_id)
-    next_index = MakerStudio.active_version_index(map_id)
-    # Mark base applied, then apply the resolved version in place if non-base.
-    MakerStudio.instance_variable_get(:@active_version)[map_id] = 0
-    MakerStudio.apply_map_version(map_id, next_index) if next_index != 0
+    MakerStudio.sync_active_version
   end
 end
