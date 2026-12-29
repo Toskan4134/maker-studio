@@ -5,6 +5,28 @@ releases: see [GitHub Releases](https://github.com/Toskan4134/maker-studio/relea
 
 User guides and mod API reference: https://makerstudio.toskan.es/
 
+## v1.12.2
+
+A fix and polish release: map versions stay applied while the game runs and no longer cut off the event in progress, the Wand, Fill and Magic Eraser tell the edges and corners of an autotile apart, and events reopen on the page you left. Mods can be opened from a link on a web page, and the MCP server can edit every part of an event.
+
+### Additions
+- 🪄 **Wand, Fill and Magic Eraser match autotile shapes** — clicking an autotile selects, fills or erases only the edge or corner shape you click; **Ctrl+click** takes the whole autotile. **Shift+click** with Fill and Magic Eraser keeps the neighbouring autotiles unchanged, and the toolbar's **Controls** button lists the active tool's Ctrl and Shift gestures.
+- 👁️ **Hide events with or without a graphic** — **Ctrl+click** the eye of the Events layer to hide only the events with a graphic, and again to hide only those without one.
+- 📑 **Events reopen on their last page** — opening an event takes you back to the page you last had open in it, until you close Maker Studio.
+- 🧩 **Snippets in Conditional Branch** — the **Script** condition has the **Snippets** button and the code editor.
+- 🔗 **Links to the Marketplace** — `maker-studio://marketplace/<mod id>` on a web page opens the Marketplace with that mod in the search box. Installing still asks for your permission.
+- 🖼️ **The window icon reaches the whole system** (Supporter) — it also shows in the title bar and on the Windows shortcuts, the Linux app menu and the macOS Dock.
+- 🤖 **The MCP server edits every part of an event** — single pages, fields and commands, advanced conditions and move routes. It also works on map versions and changes a map's tileset, music, panorama and battleback.
+
+### Fixes
+- 🎮 **In-game fixes** — an event that is running when a map changes version keeps going to its end, instead of stopping halfway or crashing on La Base de Sky 1.3; a map keeps its version after a live reload and when you walk back into it from a connected map; events with a tile graphic past the end of their tileset no longer crash the game; maps with many events run faster; and exporting a map from the debug menu of La Base de Sky 1.3 includes the extended layers, effects and shadows. Update the integration (**Help → Check Game Integration…**) to get these fixes.
+- 🎵 **Saving a map version keeps its music and encounters.**
+- 📁 **A moved or deleted project no longer comes back as an empty folder** when you open it from a favorite or a shortcut.
+- 🔄 **Events that use a tile as their graphic refresh** when the tileset file changes.
+- 🧭 **Draw path starts on the right tile** when the route has forward or backward steps before it, and draws those steps.
+- 🕹️ **In the Game Simulator, events with Through stay inside the map.**
+- 🌍 **Event command options and button names are translated into Spanish.**
+
 ## v1.12.1
 
 A fix release: projects with many tilesets open in under a second and use far less memory, files changed by another program reload in the editor instead of being overwritten, tiles stay pixel-aligned, and bridges on extended layers work with the automatic bridges of La Base de Sky 1.3.2. The map editor can also draw the map by priority, as it looks in game.

@@ -2,6 +2,28 @@
 
 Cambios de cara al usuario en la app de Maker Studio y su plugin del lado del juego.
 
+## v1.12.2
+
+Una versión de correcciones y mejoras: las versiones de mapa se mantienen aplicadas mientras el juego está en marcha y ya no cortan el evento en curso, la Varita, el Relleno y el Borrador mágico distinguen los bordes y las esquinas de un autotile, y los eventos se reabren en la página donde los dejaste. Los mods se pueden abrir desde un enlace en una página web, y el servidor MCP puede editar cualquier parte de un evento.
+
+### Novedades
+- 🪄 **Varita, Relleno y Borrador mágico reconocen las formas de autotile** — un clic en un autotile selecciona, rellena o borra solo la forma de borde o esquina en la que haces clic; **Ctrl+clic** abarca el autotile entero. **Shift+clic** con Relleno y Borrador mágico deja sin cambios los autotiles vecinos, y el botón **Controles** de la barra de herramientas muestra los gestos con Ctrl y Shift de la herramienta activa.
+- 👁️ **Ocultar eventos con o sin gráfico** — **Ctrl+clic** en el ojo de la capa de Eventos oculta solo los eventos con gráfico, y otro Ctrl+clic solo los que no tienen.
+- 📑 **Los eventos se reabren en su última página** — al abrir un evento vuelves a la última página que tenías abierta en él, hasta que cierres Maker Studio.
+- 🧩 **Fragmentos en Rama condicional** — la condición **Script** tiene el botón **Fragmentos** y el editor de código.
+- 🔗 **Enlaces al Marketplace** — `maker-studio://marketplace/<id del mod>` en una página web abre el Marketplace con ese mod en el buscador. Instalarlo sigue pidiendo tu permiso.
+- 🖼️ **El icono de ventana llega a todo el sistema** (Supporter) — también se ve en la barra de título y en los accesos directos de Windows, el menú de aplicaciones de Linux y el Dock de macOS.
+- 🤖 **El servidor MCP edita cualquier parte de un evento** — páginas, campos y comandos sueltos, condiciones avanzadas y rutas de movimiento. También trabaja con versiones de mapa y cambia el tileset, la música, el panorama y el fondo de batalla de un mapa.
+
+### Correcciones
+- 🎮 **Correcciones en el juego** — un evento que se está ejecutando cuando el mapa cambia de versión sigue hasta el final, en vez de pararse a medias o fallar en La Base de Sky 1.3; el mapa conserva su versión tras una recarga en vivo y al volver a él desde un mapa conectado; los eventos con un gráfico de tile más allá del final de su tileset ya no cierran el juego; los mapas con muchos eventos van más fluidos; y exportar un mapa desde el menú de depuración de La Base de Sky 1.3 incluye las capas extendidas, los efectos y las sombras. Actualiza la integración (**Ayuda → Comprobar integración del juego…**) para recibir estas correcciones.
+- 🎵 **Guardar una versión de mapa conserva su música y sus encuentros.**
+- 📁 **Un proyecto movido o borrado ya no reaparece como una carpeta vacía** al abrirlo desde un favorito o un acceso directo.
+- 🔄 **Los eventos que usan un tile como gráfico se actualizan** cuando cambia el archivo del tileset.
+- 🧭 **Dibujar ruta empieza en la casilla correcta** cuando la ruta tiene antes pasos hacia delante o hacia atrás, y dibuja esos pasos.
+- 🕹️ **En el Simulador de juego, los eventos con Atravesar no salen del mapa.**
+- 🌍 **Las opciones de los comandos de evento y los nombres de los botones están traducidos al español.**
+
 ## v1.12.1
 
 Una versión de corrección: los proyectos con muchos tilesets se abren en menos de un segundo y usan mucha menos memoria, los archivos que cambia otro programa se recargan en el editor en vez de sobrescribirse, los tiles quedan alineados al píxel y los puentes en capas extendidas funcionan con los puentes automáticos de La Base de Sky 1.3.2. Además, el editor puede dibujar el mapa por prioridades, como se ve en el juego.
